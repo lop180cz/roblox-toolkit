@@ -486,8 +486,13 @@ const englishStaticText={
  "Čeština": "Czech",
  "O projektu": "About",
  "Vytvořeno pro tvůrce.": "Made for creators.",
- "Hra": "Game"
-
+ "Hra": "Game",
+ "Plná verze":"Full version","plná verze":"full version","Placená verze":"Paid version","placená verze":"paid version",
+ "Placené předplatné":"Paid subscription","placené předplatné":"paid subscription",
+ "ZDARMA":"FREE","Zdarma":"Free","zdarma":"free","Bezplatně":"Free of charge","bezplatně":"free of charge",
+ "Bezplatný":"Free","bezplatný":"free","Bezplatná":"Free","bezplatná":"free",
+ "Placené":"Paid","placené":"paid","Placená":"Paid","placená":"paid","Placený":"Paid","placený":"paid"
+ 
 };
 function applyEnglishStatic(){
  document.querySelectorAll("[data-cs][data-en]").forEach(el=>{
@@ -497,10 +502,14 @@ function applyEnglishStatic(){
  });
  const reverseEnglishText=Object.fromEntries(Object.entries(englishStaticText).map(([cs,en])=>[en,cs]));
  const dictionary=language==="en"?englishStaticText:reverseEnglishText;
+ const replacements=Object.entries(dictionary).sort((a,b)=>b[0].length-a[0].length);
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
  let node;while((node=walker.nextNode())){
-  const raw=node.nodeValue,trim=raw.trim();
-  if(dictionary[trim])node.nodeValue=raw.replace(trim,dictionary[trim]);
+  let value=node.nodeValue;
+  for(const [from,to] of replacements){
+   if(value.includes(from))value=value.replaceAll(from,to);
+  }
+  if(value!==node.nodeValue)node.nodeValue=value;
  }
 }
 
