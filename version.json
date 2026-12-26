@@ -1,5 +1,5 @@
 {
-  "version": "0.9.2",
+  "version": "0.9.3",
   "releaseDate": "2026-12-26",
-  "notes": "Přidán účet, registrace a přihlášení přes Supabase Auth, zapamatování relace a správa hesla."
+  "notes": "Added Czech/English interface language selection with saved preference and expanded English UI translations."
 }
