@@ -1,5 +1,5 @@
 {
-  "version": "0.9.0",
+  "version": "0.9.1",
   "releaseDate": "2026-12-26",
-  "notes": "Plánovač celé hry, 20 nových herních systémů, přehled Free a Plné verze, zamčené ukázky pokročilých funkcí a rozšířená knihovna."
+  "notes": "Přepracovaná knihovna s vlastním posouváním, přehlednějším výběrem skriptů, lepšími popisky a sjednoceným vzhledem."
 }
