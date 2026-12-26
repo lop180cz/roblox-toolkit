@@ -1,5 +1,5 @@
 {
-  "version": "0.9.3",
+  "version": "0.9.4",
   "releaseDate": "2026-12-26",
-  "notes": "Added Czech/English interface language selection with saved preference and expanded English UI translations."
+  "notes": "Expanded and fixed English translations across the full interface, tools, planner, account and library."
 }
