@@ -373,6 +373,7 @@ function localizedWhere(s){
  if(s.whereEn) return s.whereEn;
  let value=s.whereCs||s.where||"ServerScriptService";
  const exactEnglish={
+  "Do Frame, který chceš přesouvat":"Inside the Frame you want to drag",
   "Do LocalScriptu v ScreenGui; vytvoř tlačítka a panely se shodnými názvy":"Inside a LocalScript in a ScreenGui; create buttons and panels with matching names",
   "Do Frame obsahujícího TextBox nebo TextLabel jménem ValueLabel a UI element posuvníku":"Inside a Frame containing a TextBox or TextLabel named ValueLabel and a slider UI element",
   "Do Frame s vnitřním Frame jménem Fill":"Inside a Frame with an inner Frame named Fill",
