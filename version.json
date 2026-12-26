@@ -1,5 +1,5 @@
 {
-  "version": "0.7.1",
+  "version": "0.8.0",
   "releaseDate": "2026-12-26",
-  "notes": "236 categorized examples: 140 Script, 59 LocalScript and 37 ModuleScript. Czech-first library, bilingual setup guides, 8 interactive developer tools and animated interface."
+  "notes": "253 příkladů pro Script, LocalScript a ModuleScript. Česká verze rozhraní, samostatná sekce a 13 interaktivních generátorů kódu."
 }
