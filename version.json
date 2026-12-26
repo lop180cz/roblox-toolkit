@@ -1,5 +1,5 @@
 {
-  "version": "0.9.4",
+  "version": "0.9.5",
   "releaseDate": "2026-12-26",
-  "notes": "Expanded and fixed English translations across the full interface, tools, planner, account and library."
+  "notes": "Fixed remaining Czech labels and improved phrase-level translation when switching to English."
 }
