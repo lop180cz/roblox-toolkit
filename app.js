@@ -220,62 +220,121 @@ applyLanguage();showPage("home");renderStats();
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 
 
-// ROBLOX TOOLKIT ONLINE UPDATER
+// ROBLOX TOOLKIT ONE-CLICK ONLINE UPDATER
 (() => {
   const CURRENT_VERSION = "0.6.0";
   const VERSION_URL = "./version.json";
   const button = document.getElementById("updateButton");
   const label = document.getElementById("updateLabel");
   if (!button || !label) return;
+
   let checking = false;
-  const setLabel = (value) => { label.textContent = value; };
-  async function checkForUpdates(manual = false) {
-    if (checking) return;
+  let updating = false;
+  let updateAvailable = false;
+  button.hidden = true;
+
+  const newer = (remote, current) => {
+    const a = String(remote).split(".").map(Number);
+    const b = String(current).split(".").map(Number);
+    for (let i = 0; i < Math.max(a.length, b.length); i++) {
+      const x = a[i] || 0, y = b[i] || 0;
+      if (x > y) return true;
+      if (x < y) return false;
+    }
+    return false;
+  };
+  const setLabel = value => { label.textContent = value; };
+
+  async function checkForUpdates() {
+    if (checking || updating) return;
     checking = true;
-    setLabel("Kontroluji…");
     try {
-      const response = await fetch(VERSION_URL + "?t=" + Date.now(), { cache: "no-store" });
-      if (!response.ok) throw new Error("Version endpoint unavailable");
+      const response = await fetch(VERSION_URL + "?t=" + Date.now(), {cache:"no-store"});
+      if (!response.ok) throw new Error("Version check failed");
       const data = await response.json();
-      if (data.version && data.version !== CURRENT_VERSION) {
-        setLabel("Nová verze " + data.version + " – aktualizovat");
+      updateAvailable = !!data.version && newer(data.version, CURRENT_VERSION);
+      if (updateAvailable) {
+        button.hidden = false;
         button.classList.add("update-available");
-        button.onclick = async () => {
-          setLabel("Instaluji aktualizaci…");
-          try {
-            if ("serviceWorker" in navigator) {
-              const reg = await navigator.serviceWorker.getRegistration();
-              if (reg) {
-                await reg.update();
-                if (reg.installing) {
-                  await new Promise(resolve => {
-                    const worker = reg.installing;
-                    if (!worker) return resolve();
-                    worker.addEventListener("statechange", () => {
-                      if (worker.state === "installed" || worker.state === "activated" || worker.state === "redundant") resolve();
-                    });
-                  });
-                }
-                if (reg.waiting) reg.waiting.postMessage({ type: "SKIP_WAITING" });
-                else location.reload();
-              } else location.reload();
-            } else location.reload();
-          } catch { location.reload(); }
-        };
+        setLabel(language === "en" ? "Update available · " + data.version : "Je dostupná aktualizace · " + data.version);
+        button.title = data.notes || "";
       } else {
-        setLabel("Aktuální verze " + CURRENT_VERSION);
+        button.hidden = true;
         button.classList.remove("update-available");
-        if (manual) setTimeout(() => setLabel("Zkontrolovat aktualizace"), 3500);
       }
     } catch (error) {
-      setLabel(location.protocol === "file:" ? "Otevři online verzi webu" : "Kontrola se nezdařila");
-      if (manual) console.warn("Roblox Toolkit update check:", error);
-    } finally { checking = false; }
+      console.warn("Roblox Toolkit update check:", error);
+    } finally {
+      checking = false;
+    }
   }
-  button.addEventListener("click", () => checkForUpdates(true));
-  checkForUpdates(false);
-  setInterval(() => checkForUpdates(false), 5 * 60 * 1000);
-  if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.addEventListener("controllerchange", () => location.reload());
+
+  function waitForState(worker, targetState) {
+    return new Promise(resolve => {
+      if (!worker || worker.state === targetState) return resolve(true);
+      const timeout = setTimeout(() => resolve(false), 20000);
+      const listener = () => {
+        if (worker.state === targetState || worker.state === "redundant") {
+          clearTimeout(timeout);
+          worker.removeEventListener("statechange", listener);
+          resolve(worker.state === targetState);
+        }
+      };
+      worker.addEventListener("statechange", listener);
+    });
   }
+
+  async function installUpdate() {
+    if (!updateAvailable || updating) return;
+    updating = true;
+    button.disabled = true;
+    setLabel(language === "en" ? "Downloading update…" : "Stahuji aktualizaci…");
+    try {
+      if (!("serviceWorker" in navigator)) {
+        location.reload();
+        return;
+      }
+
+      const registration = await navigator.serviceWorker.getRegistration("./") ||
+        await navigator.serviceWorker.register("./sw.js");
+
+      await registration.update();
+
+      let worker = registration.installing;
+      if (worker) {
+        setLabel(language === "en" ? "Installing update…" : "Instaluji aktualizaci…");
+        await waitForState(worker, "installed");
+      }
+
+      if (registration.waiting) {
+        registration.waiting.postMessage({type:"SKIP_WAITING"});
+      } else if (registration.installing) {
+        await waitForState(registration.installing, "installed");
+        if (registration.waiting) registration.waiting.postMessage({type:"SKIP_WAITING"});
+      }
+
+      setLabel(language === "en" ? "Reloading…" : "Obnovuji stránku…");
+      const controllerChanged = new Promise(resolve => {
+        const timeout = setTimeout(resolve, 12000);
+        navigator.serviceWorker.addEventListener("controllerchange", () => {
+          clearTimeout(timeout);
+          resolve();
+        }, {once:true});
+      });
+      await controllerChanged;
+      location.reload();
+    } catch (error) {
+      console.error("Update installation failed:", error);
+      setLabel(language === "en" ? "Reloading latest version…" : "Načítám nejnovější verzi…");
+      location.reload();
+    }
+  }
+
+  button.addEventListener("click", installUpdate);
+  checkForUpdates();
+  setInterval(checkForUpdates, 30000);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) checkForUpdates();
+  });
+  window.addEventListener("focus", checkForUpdates);
 })();
