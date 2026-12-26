@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0",
+  "version": "0.4.0",
   "releaseDate": "2026-12-26",
-  "notes": "Online update checker and versioned cache."
+  "notes": "Added Lua Explorer, more script examples, and working favorites."
 }
