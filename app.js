@@ -348,46 +348,90 @@ function buildScript(){
 document.getElementById("generateButton").addEventListener("click",()=>{document.getElementById("generatedCode").textContent=buildScript();document.getElementById("generatedMessage").textContent=t("generated")});
 document.getElementById("copyGenerated").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(document.getElementById("generatedCode").textContent);document.getElementById("generatedMessage").textContent=t("copied")}catch{document.getElementById("generatedMessage").textContent=t("copyFailed")}});
 let activeLibraryCategory="All";
-
 let activeLibraryType="All";
-function renderExamples(query=""){
- const host=document.getElementById("scriptItems");if(!host)return;host.innerHTML="";
+function renderExamples(query="",resetScroll=false){
+ const host=document.getElementById("scriptItems");
+ if(!host)return;
+ const listPanel=host.closest(".library-list");
+ const previousScroll=resetScroll?0:(listPanel?.scrollTop||0);
+ host.innerHTML="";
  const categories=["All",...new Set(examples.map(s=>s.category||"Other"))];
  const typeBar=document.getElementById("libraryTypes");
  if(typeBar){
   typeBar.innerHTML="";
-  const types=["All","Script","LocalScript","ModuleScript"];
-  types.forEach(type=>{
-   const b=document.createElement("button");b.type="button";b.className="type-tab"+(activeLibraryType===type?" active":"");
-   b.textContent=type==="All"?(language==="en"?"All types":"Všechny typy"):type;
-   b.addEventListener("click",()=>{activeLibraryType=type;renderExamples(document.getElementById("scriptSearch").value)});typeBar.appendChild(b);
+  ["All","Script","LocalScript","ModuleScript"].forEach(type=>{
+   const button=document.createElement("button");
+   button.type="button";
+   button.className="type-tab"+(activeLibraryType===type?" active":"");
+   button.textContent=type==="All"?(language==="en"?"All types":"Všechny typy"):type;
+   button.addEventListener("click",()=>{activeLibraryType=type;renderExamples(document.getElementById("scriptSearch").value,true);});
+   typeBar.appendChild(button);
   });
  }
- const bar=document.getElementById("libraryCategories");
- if(bar){
-  bar.innerHTML="";
+ const categoryBar=document.getElementById("libraryCategories");
+ if(categoryBar){
+  categoryBar.innerHTML="";
   categories.forEach(category=>{
-   const b=document.createElement("button");b.type="button";b.className="category-chip"+(activeLibraryCategory===category?" active":"");
-   b.textContent=category==="All"?(language==="en"?"All categories":"Všechny kategorie"):localizedCategory({category});
-   b.addEventListener("click",()=>{activeLibraryCategory=category;renderExamples(document.getElementById("scriptSearch").value)});bar.appendChild(b);
+   const button=document.createElement("button");
+   button.type="button";
+   button.className="category-chip"+(activeLibraryCategory===category?" active":"");
+   button.textContent=category==="All"?(language==="en"?"All categories":"Všechny kategorie"):localizedCategory({category});
+   button.addEventListener("click",()=>{activeLibraryCategory=category;renderExamples(document.getElementById("scriptSearch").value,true);});
+   categoryBar.appendChild(button);
   });
  }
- const q=query.toLowerCase();
- const found=examples.filter(s=>(activeLibraryType==="All"||s.type===activeLibraryType)&&(activeLibraryCategory==="All"||activeLibraryCategory===(s.category||"Other"))&&(localizedName(s)+" "+s.name+" "+localizedCategory(s)+" "+s.code).toLowerCase().includes(q));
+ const q=query.trim().toLocaleLowerCase();
+ const found=examples.filter(s=>
+  (activeLibraryType==="All"||s.type===activeLibraryType)&&
+  (activeLibraryCategory==="All"||activeLibraryCategory===(s.category||"Other"))&&
+  (localizedName(s)+" "+s.name+" "+localizedCategory(s)+" "+s.code).toLocaleLowerCase().includes(q)
+ );
  const count=document.getElementById("libraryCount");
  if(count)count.textContent=language==="en"?found.length+" of "+examples.length+" scripts":found.length+" z "+examples.length+" skriptů";
- if(!found.length){host.textContent=t("noResults");return}
- found.forEach(s=>{
-  const b=document.createElement("button");b.className="script-item";b.dataset.name=s.name;
-  const title=document.createElement("span");title.className="script-item-name";title.textContent=localizedName(s);
-  const meta=document.createElement("span");meta.className="script-item-meta";meta.textContent=localizedCategory(s)+" · "+(s.type||"Script");
-  if(s.plan==="pro"){b.classList.add("pro-locked");const lock=document.createElement("span");lock.className="plan-tag pro-tag";lock.textContent="✦ PLNÁ VERZE";b.append(title,meta,lock);b.addEventListener("click",()=>showPage("pro"));}
-  else{const free=document.createElement("span");free.className="plan-tag free-tag";free.textContent="FREE";b.append(title,meta,free);b.addEventListener("click",()=>selectExample(s));}
-  host.appendChild(b);
- });
- if(!found.includes(selectedExample))selectExample(found[0]);else selectExample(selectedExample);
+ if(!found.length){
+  host.innerHTML='<div class="library-empty">Žádný skript neodpovídá hledání. Zkus jiné slovo nebo filtr.</div>';
+ }else{
+  found.forEach(s=>{
+   const button=document.createElement("button");
+   button.type="button";
+   button.className="script-item";
+   button.dataset.name=s.name;
+   const title=document.createElement("span");
+   title.className="script-item-name";
+   title.textContent=localizedName(s);
+   const meta=document.createElement("span");
+   meta.className="script-item-meta";
+   meta.textContent=localizedCategory(s)+" · "+(s.type||"Script");
+   if(s.plan==="pro"){
+    button.classList.add("pro-locked");
+    const lock=document.createElement("span");
+    lock.className="plan-tag pro-tag";
+    lock.textContent="✦ PLNÁ VERZE";
+    button.append(title,meta,lock);
+    button.addEventListener("click",()=>showPage("pro"));
+   }else{
+    const free=document.createElement("span");
+    free.className="plan-tag free-tag";
+    free.textContent="ZDARMA";
+    button.append(title,meta,free);
+    button.addEventListener("click",()=>selectExample(s));
+   }
+   host.appendChild(button);
+  });
+ }
+ const freeExamples=found.filter(s=>s.plan!=="pro");
+ if(!freeExamples.length){
+  document.getElementById("codeTitle").textContent="V tomto filtru nejsou bezplatné skripty";
+  document.getElementById("codeContent").textContent="Vybrané položky patří do Plné verze. Můžeš si je prohlédnout v přehledu Plné verze.";
+  document.getElementById("exampleGuide").innerHTML="";
+  document.getElementById("favoriteExample").disabled=true;
+ }else{
+  document.getElementById("favoriteExample").disabled=false;
+  if(!freeExamples.includes(selectedExample))selectExample(freeExamples[0]);
+  else selectExample(selectedExample);
+ }
+ if(listPanel)requestAnimationFrame(()=>{listPanel.scrollTop=Math.min(previousScroll,listPanel.scrollHeight-listPanel.clientHeight);});
 }
-
 const exampleGuides={"Simple Leaderstats":{"type":"Script (serverový)","where":"ServerScriptService","steps":["Otevři Explorer → ServerScriptService.","Klikni na + a vlož Script (ne LocalScript).","Vlož kód a spusť Play. Coins se zobrazí v seznamu hráčů."],"values":"Coins.Value = 0 je počáteční počet mincí. Název Coins musí souhlasit s názvem používaným v dalších skriptech."},"Part Color Changer":{"type":"Script (serverový)","where":"Dovnitř Partu ve Workspace","steps":["Otevři Workspace a vyber Part.","Klikni na + u Partu a vlož Script.","Pokud se Part nejmenuje Part, změň workspace.Part na jeho přesný název.","Vlož kód a spusť Play."],"values":"Color3.fromRGB(255,0,0) = červená. RGB čísla jsou vždy 0–255: (0,255,0) zelená, (0,0,255) modrá, (255,255,0) žlutá, (255,255,255) bílá, (0,0,0) černá. Měň jednotlivá čísla."},"Player WalkSpeed":{"type":"LocalScript (klientský)","where":"StarterPlayer → StarterPlayerScripts","steps":["Otevři StarterPlayer → StarterPlayerScripts.","Klikni na + a vlož LocalScript.","Vlož kód a spusť Play."],"values":"WalkSpeed = 24 určuje rychlost. Výchozí Roblox rychlost je 16. Tento příklad mění rychlost na klientovi; důležité herní hodnoty ověřuj na serveru."},"Kill Brick":{"type":"Script (serverový)","where":"Dovnitř zabijáckého Partu ve Workspace","steps":["Vyber Part, který má hráče zabít.","Vlož Script přímo dovnitř tohoto Partu.","script.Parent znamená Part, ve kterém je Script.","Spusť Play a dotkni se kostky."],"values":"Humanoid je část postavy, která řídí zdraví. humanoid.Health = 0 nastaví zdraví na nulu."},"Speed Pad":{"type":"Script (serverový)","where":"Dovnitř rychlostní podložky (Part) ve Workspace","steps":["Vytvoř Part ve Workspace.","Vlož do něj obyčejný Script.","Vlož kód a spusť Play.","Dotkni se podložky."],"values":"BOOST_SPEED = 32 určuje rychlost. BOOST_TIME = 5 určuje dobu v sekundách. Můžeš změnit obě čísla."},"Coin Pickup":{"type":"Script (serverový)","where":"Dovnitř mince (Part) ve Workspace","steps":["Vytvoř Part jako minci ve Workspace.","V hráči musí existovat leaderstats a uvnitř IntValue s názvem Coins.","Vlož Script dovnitř mince.","Spusť Play a dotkni se mince."],"values":"coins.Value += 1 přidá jednu minci. Název Coins musí přesně odpovídat názvu statistiky. coin:Destroy() minci odstraní."},"Checkpoint":{"type":"Script (serverový)","where":"Dovnitř checkpoint Partu ve Workspace","steps":["Vytvoř Part ve Workspace a pojmenuj ho třeba Checkpoint.","Vlož obyčejný Script dovnitř Partu.","Spusť Play a dotkni se checkpointu."],"values":"Tato ukázka uloží název checkpointu do atributu hráče. Sama ještě hráče po smrti nevrátí na checkpoint."},"Open Door with ProximityPrompt":{"type":"Script (serverový)","where":"Dovnitř dveří (Part) ve Workspace; ProximityPrompt musí být také uvnitř dveří","steps":["Vyber dveře (Part) ve Workspace.","Přidej do nich ProximityPrompt přes tlačítko +.","Přidej do dveří také Script.","Vlož kód. Spusť Play a přijdi ke dveřím."],"values":"Transparency 0 = neprůhledné, 1 = úplně průhledné. CanCollide false = lze projít. isOpen přepíná stav dveří."}};
 const exampleGuidesEN={
 "Simple Leaderstats":{title:"Where to put the script and how to set it up",type:"Script (server-side)",where:"ServerScriptService",steps:["Open Explorer → ServerScriptService.","Click the + button and insert a Script (not a LocalScript).","Paste the code and press Play. Coins will appear in the player list."],values:'Coins.Value = 0 sets the starting number of coins. The name "Coins" must match the name used by your other scripts.'},
@@ -436,7 +480,7 @@ function updateFavoriteButton(){const b=document.getElementById("favoriteExample
 function toggleFavorite(name){if(favorites.includes(name))favorites=favorites.filter(x=>x!==name);else favorites.push(name);localStorage.setItem("rt-favorites",JSON.stringify(favorites));updateFavoriteButton();renderFavorites()}
 function renderFavorites(){const host=document.getElementById("favoritesList");if(!host)return;host.innerHTML="";const saved=examples.filter(s=>favorites.includes(s.name)&&s.plan!=="pro");if(!saved.length){host.innerHTML='<div class="empty-state panel"><div class="empty-icon">☆</div><h3>'+(language==="en"?"Nothing saved yet":"Zatím tu nic není")+'</h3><p>'+(language==="en"?"Save an example from the library and it will appear here.":"V knihovně klikni na „Uložit“ a skript se objeví tady.")+'</p></div>';return;}saved.forEach(s=>{const card=document.createElement("div");card.className="favorite-card panel";const title=document.createElement("strong");title.textContent=localizedName(s);const open=document.createElement("button");open.className="secondary-button small";open.textContent=language==="en"?"Open":"Otevřít";open.addEventListener("click",()=>{showPage("library");selectExample(s)});const remove=document.createElement("button");remove.className="remove-button";remove.textContent="×";remove.title=language==="en"?"Remove from favorites":"Odebrat z oblíbených";remove.addEventListener("click",()=>toggleFavorite(s.name));card.append(title,open,remove);host.appendChild(card)})}
 document.getElementById("favoriteExample").addEventListener("click",()=>toggleFavorite(selectedExample.name));
-document.getElementById("scriptSearch").addEventListener("input",e=>renderExamples(e.target.value));
+document.getElementById("scriptSearch").addEventListener("input",e=>renderExamples(e.target.value,true));
 const apiItems=[
 {name:"Players",kind:"Service",desc:"Spravuje hráče připojené do hry.",code:'local Players = game:GetService("Players")\nPlayers.PlayerAdded:Connect(function(player)\n    print(player.Name .. " joined")\nend)'},
 {name:"Workspace",kind:"Service",desc:"Obsahuje objekty herního světa.",code:'local part = workspace:WaitForChild("Part")\npart.Anchored = true'},
@@ -493,7 +537,7 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http"))addEvent
 
 // ROBLOX TOOLKIT ONE-CLICK ONLINE UPDATER
 (() => {
-  const CURRENT_VERSION = "0.9.0";
+  const CURRENT_VERSION = "0.9.1";
   const VERSION_URL = "./version.json";
   const button = document.getElementById("updateButton");
   const label = document.getElementById("updateLabel");
