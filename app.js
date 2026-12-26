@@ -15,8 +15,8 @@ const categoryNames = {
 "Interaction":["Interakce","Interaction"],"Animation":["Animace","Animation"],"Effects":["Efekty","Effects"],"Audio":["Zvuk","Audio"],"GUI":["Uživatelské rozhraní","User interface"],"Player":["Hráč","Player"],"Items":["Předměty","Items"],"World":["Svět","World"],"Game Systems":["Herní systémy","Game systems"],"NPC":["Postavy NPC","NPC"],"Data":["Ukládání dat","Data storage"],"Code Basics":["Základy programování","Coding basics"],"Networking":["Komunikace","Networking"],"Building":["Stavění","Building"],"Camera":["Kamera","Camera"],"Základy kódu":["Základy programování","Coding basics"],"Bezpečnost hry":["Zabezpečení hry","Game security"],"Obchod":["Obchod","Shop"],"Výkon":["Výkon","Performance"],"Předměty":["Předměty","Items"],"Uživatelské rozhraní":["Uživatelské rozhraní","User interface"],"Animace":["Animace","Animation"],"Efekty":["Efekty","Effects"],"Zvuk":["Zvuk","Audio"],"Herní systémy":["Herní systémy","Game systems"],"Hráč":["Hráč","Player"],"Svět":["Svět","World"],"Stavění":["Stavění","Building"],"NPC":["Postavy NPC","NPC"],"Data":["Ukládání dat","Data storage"],"Komunikace":["Komunikace","Networking"],"Interakce":["Interakce","Interaction"]
 };
 function renderToolLabels(){
- document.querySelectorAll("[data-cs][data-en]").forEach(el=>{
-  const value=language==="en"?el.dataset.en:el.dataset.cs;
+ document.querySelectorAll("[data-cs]").forEach(el=>{
+  const value=el.dataset.cs;
   if(el.tagName==="INPUT"||el.tagName==="TEXTAREA")el.placeholder=value;
   else {
    const control=el.querySelector("input,select,textarea");
@@ -63,7 +63,7 @@ function setupDeveloperTools(){
  const copy=async(id,buttonId)=>{
   const text=byId(id)?.textContent||"";
   const button=byId(buttonId);
-  try{await navigator.clipboard.writeText(text);if(button){button.textContent="Zkopírováno!";setTimeout(()=>renderToolLabels(),1200)}}
+  try{await navigator.clipboard.writeText(text);if(button){button.textContent="Zkopírováno!";setTimeout(()=>{if(button)button.textContent="Kopírovat"},1200)}}
   catch{if(button)button.textContent="Kopírování selhalo"}
  };
  [["rgbOutput","copyRgb"],["vecOutput","copyVec"],["udimOutput","copyUdim"],["tweenOutput","copyTween"],["pathOutput","copyPath"],["instanceOutput","copyInstance"],["eventOutput","copyEvent"]].forEach(([out,button])=>byId(button)?.addEventListener("click",()=>copy(out,button)));
@@ -72,7 +72,7 @@ function setupDeveloperTools(){
  const clamp01=n=>Math.max(0,Math.min(1,n));
  const updateCFrame=()=>set("cfOutput","CFrame.new("+[num("cfX"),num("cfY"),num("cfZ")].join(", ")+") * CFrame.Angles(math.rad("+num("cfRX")+"), math.rad("+num("cfRY")+"), math.rad("+num("cfRZ")+"))");
  const updateRange=()=>{let min=num("rangeMin"),max=num("rangeMax");if(min>max)[min,max]=[max,min];set("rangeOutput","NumberRange.new("+min+", "+max+")");};
- const updateHSV=()=>{const v=["hsvH","hsvS","hsvV"].map(id=>clamp01(num(id)));set("hsvOutput","Color3.fromHSV("+v.join(", ")+")");if(byId("hsvPreview"))byId("hsvPreview").style.background="hsv("+v[0]*360+"deg "+v[1]*100+"% "+v[2]*100+"%)";};
+ const updateHSV=()=>{const v=["hsvH","hsvS","hsvV"].map(id=>clamp01(num(id)));set("hsvOutput","Color3.fromHSV("+v.join(", ")+")");if(byId("hsvPreview"))byId("hsvPreview").style.background="hsl("+v[0]*360+"deg "+v[1]*100+"% "+v[2]*50+"%)";};
  const updatePart=()=>{const name=value("partName").replace(/[^A-Za-z0-9_]/g,"")||"Part";set("partOutput",'local part = Instance.new("Part")\npart.Name = "'+name+'"\npart.Size = Vector3.new('+[Math.max(.1,num("partSX")),Math.max(.1,num("partSY")),Math.max(.1,num("partSZ"))].join(", ")+')\npart.Anchored = '+(byId("partAnchored")?.checked?"true":"false")+'\npart.Parent = workspace');};
  const updateGui=()=>{const name=value("guiName").replace(/[^A-Za-z0-9_]/g,"")||"Button";const label=value("guiText").replace(/["\\\\]/g,"");set("guiOutput",'local button = Instance.new("TextButton")\nbutton.Name = "'+name+'"\nbutton.Text = "'+label+'"\nbutton.Size = UDim2.fromScale('+clamp01(num("guiW"))+', '+clamp01(num("guiH"))+')\nbutton.Parent = script.Parent');};
  const refreshAll=()=>{updateCFrame();updateRange();updateHSV();updatePart();updateGui();};
