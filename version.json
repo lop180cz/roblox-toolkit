@@ -1,5 +1,5 @@
 {
-  "version": "0.9.5",
+  "version": "0.9.6",
   "releaseDate": "2026-12-26",
-  "notes": "Fixed remaining Czech labels and improved phrase-level translation when switching to English."
+  "notes": "Completed English translations in the script library and code generators, including dynamic labels and copy feedback."
 }
