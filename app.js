@@ -15,7 +15,7 @@ const categoryNames = {
 };
 function renderToolLabels(){
  document.querySelectorAll("[data-cs]").forEach(el=>{
-  const value=el.dataset.cs;
+  const value=language==="en"?(el.dataset.en||el.dataset.cs):el.dataset.cs;
   if(el.tagName==="INPUT"||el.tagName==="TEXTAREA")el.placeholder=value;
   else {
    const control=el.querySelector("input,select,textarea");
