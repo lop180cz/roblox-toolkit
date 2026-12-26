@@ -1,4 +1,4 @@
-const CACHE_NAME = "roblox-toolkit-0.9.5";
+const CACHE_NAME = "roblox-toolkit-0.9.6";
 const CORE_FILES = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.json", "./version.json"];
 self.addEventListener("install", event => { event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE_FILES)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", event => { event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith("roblox-toolkit-") && key !== CACHE_NAME).map(key => caches.delete(key)))).then(() => self.clients.claim())); });
