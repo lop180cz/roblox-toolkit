@@ -1,5 +1,5 @@
 {
-  "version": "0.8.0",
+  "version": "0.9.0",
   "releaseDate": "2026-12-26",
-  "notes": "253 příkladů pro Script, LocalScript a ModuleScript. Česká verze rozhraní, samostatná sekce a 13 interaktivních generátorů kódu."
+  "notes": "Plánovač celé hry, 20 nových herních systémů, přehled Free a Plné verze, zamčené ukázky pokročilých funkcí a rozšířená knihovna."
 }
