@@ -48,3 +48,17 @@
 
 /* VERZE 0.8.0 – samostatná sekce generátorů */
 .tool-help{margin:-5px 0 2px;color:#929db2;font-size:11px;line-height:1.55}.tool-check{display:flex;align-items:center;gap:8px;color:#bdc7d8;font-size:11px}.tool-check input{accent-color:#8277ed}.tools-section-head{padding:16px;border:1px solid #30364a;border-radius:12px;background:linear-gradient(110deg,#1d2032,#182334);margin-bottom:15px}.tool-card:focus-within{border-color:#655fc0;box-shadow:0 8px 26px #05081155}.tool-card button{align-self:flex-start}.tool-card code{min-height:42px}
+
+/* 0.9.0 – plánovač hry a přehledné uzamčení rozšířených funkcí */
+.plan-tag{display:inline-flex;align-self:flex-start;margin-top:5px;padding:3px 7px;border-radius:20px;font-size:9px;font-weight:800;letter-spacing:.06em}
+.free-tag{background:#183c32;color:#79e0b0}.pro-tag{background:#392d50;color:#d4b5ff}
+.script-item.pro-locked{opacity:.82;border-style:dashed}.script-item.pro-locked:hover{border-color:#9b79e8;background:#211c30}
+.roadmap-grid,.plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.roadmap-card{padding:18px;display:flex;flex-direction:column;gap:10px}
+.roadmap-card h3,.plan-card h2{margin:0}.roadmap-card label{display:flex;gap:9px;align-items:flex-start;color:var(--text-secondary,#aab2c5);font-size:13px;line-height:1.45}
+.roadmap-card input[type=checkbox]{accent-color:#8b7cf6;margin-top:3px}
+.roadmap-pro{border-color:#68519a;background:linear-gradient(145deg,#211c31,#171d2a)}
+.roadmap-progress{padding:16px;margin-top:15px}.progress-track{height:8px;background:#282d3c;border-radius:20px;overflow:hidden;margin-top:10px}.progress-track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#6e70f2,#9b78ee);transition:width .25s}
+.plan-card{padding:22px;display:flex;flex-direction:column;gap:12px}.plan-card ul{padding-left:20px;color:var(--text-secondary,#aab2c5);line-height:1.9}.plan-price{font-size:25px;font-weight:800;margin:0}.plan-featured{border-color:#8b70d8;background:linear-gradient(150deg,#28203e,#191e2d)}.plan-current{font-size:12px;color:#79e0b0}.plan-card button:disabled{opacity:.65;cursor:not-allowed}.plan-note{padding:16px;margin-top:15px;color:var(--text-secondary,#aab2c5);line-height:1.6}
+.locked-tool{position:relative;overflow:hidden}.locked-tool>*:not(.pro-overlay){filter:blur(2px);pointer-events:none;user-select:none}.pro-overlay{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:inherit;background:#111522df;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;text-align:center;padding:18px;backdrop-filter:blur(3px)}.pro-overlay-icon{font-size:26px;color:#c5a5ff}.pro-overlay small{max-width:230px;color:#c0c6d6}.pro-overlay-link{font-size:12px;font-weight:800;color:#d7c2ff;margin-top:4px}
+@media(max-width:760px){.roadmap-grid,.plan-grid{grid-template-columns:1fr}}
