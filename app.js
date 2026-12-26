@@ -258,10 +258,94 @@ const legacyNamesCS = {
 const categoryNames = {
 "Interaction":["Interakce","Interaction"],"Animation":["Animace","Animation"],"Effects":["Efekty","Effects"],"Audio":["Zvuk","Audio"],"GUI":["Uživatelské rozhraní","User interface"],"Player":["Hráč","Player"],"Items":["Předměty","Items"],"World":["Svět","World"],"Game Systems":["Herní systémy","Game systems"],"NPC":["Postavy NPC","NPC"],"Data":["Ukládání dat","Data storage"],"Code Basics":["Základy programování","Coding basics"],"Networking":["Komunikace","Networking"],"Building":["Stavění","Building"],"Camera":["Kamera","Camera"],"Základy kódu":["Základy programování","Coding basics"],"Bezpečnost hry":["Zabezpečení hry","Game security"],"Obchod":["Obchod","Shop"],"Výkon":["Výkon","Performance"],"Předměty":["Předměty","Items"],"Uživatelské rozhraní":["Uživatelské rozhraní","User interface"],"Animace":["Animace","Animation"],"Efekty":["Efekty","Effects"],"Zvuk":["Zvuk","Audio"],"Herní systémy":["Herní systémy","Game systems"],"Hráč":["Hráč","Player"],"Svět":["Svět","World"],"Stavění":["Stavění","Building"],"NPC":["Postavy NPC","NPC"],"Data":["Ukládání dat","Data storage"],"Komunikace":["Komunikace","Networking"],"Interakce":["Interakce","Interaction"]
 };
+function renderToolLabels(){
+ document.querySelectorAll("[data-cs][data-en]").forEach(el=>{
+  const value=language==="en"?el.dataset.en:el.dataset.cs;
+  if(el.tagName==="INPUT"||el.tagName==="TEXTAREA")el.placeholder=value;
+  else el.textContent=value;
+ });
+ const search=document.getElementById("apiSearch");
+ if(search)search.placeholder=language==="en"?"Search Players, Part, Humanoid...":"Hledat například Players, Part, Humanoid...";
+}
+function setupDeveloperTools(){
+ const byId=id=>document.getElementById(id);
+ const value=id=>byId(id)?.value ?? "";
+ const set=(id,text)=>{if(byId(id))byId(id).textContent=text};
+ const updateRGB=()=>{
+  const vals=["rgbR","rgbG","rgbB"].map(id=>Math.max(0,Math.min(255,Number(value(id))||0)));
+  const code="Color3.fromRGB("+vals.join(", ")+")";
+  set("rgbOutput",code);
+  if(byId("rgbPreview"))byId("rgbPreview").style.background="rgb("+vals.join(",")+")";
+ };
+ const updateVector=()=>set("vecOutput","Vector3.new("+["vecX","vecY","vecZ"].map(id=>Number(value(id))||0).join(", ")+")");
+ const updateUdim=()=>set("udimOutput","UDim2.fromScale("+[Number(value("udimW"))||0,Number(value("udimH"))||0].join(", ")+")");
+ const updateTween=()=>set("tweenOutput","TweenInfo.new("+Math.max(.05,Number(value("tweenDuration"))||.05)+", Enum.EasingStyle."+value("tweenStyle")+")");
+ const updatePath=()=>set("pathOutput",'game:GetService("'+value("pathService").replace(/[^A-Za-z0-9_]/g,"")+'"):WaitForChild("'+value("pathObject").replace(/["\\]/g,"")+'")');
+ const updateInstance=()=>set("instanceOutput",'local object = Instance.new("'+value("instanceClass").replace(/[^A-Za-z0-9_]/g,"")+'")\nobject.Name = "'+value("instanceName").replace(/["\\]/g,"")+'"\nobject.Parent = '+(value("instanceParent").replace(/[^A-Za-z0-9_.]/g,"")||"workspace"));
+ const updateEvent=()=>{
+  const object=value("eventObject").replace(/[^A-Za-z0-9_]/g,"")||"object";
+  const event=value("eventName").replace(/[^A-Za-z0-9_]/g,"");
+  const arg=event==="Touched"?"hit":event==="PlayerAdded"?"player":event==="CharacterAdded"?"character":"";
+  const body=arg?'\n    print('+arg+'.Name)':'\n    print("Událost spuštěna")';
+  set("eventOutput",object+"."+event+":Connect(function("+arg+")"+body+"\nend)");
+ };
+ const updateVariable=()=>{
+  const name=value("variableName");
+  const valid=/^[A-Za-z_][A-Za-z0-9_]*$/.test(name)&&!["and","break","do","else","elseif","end","false","for","function","if","in","local","nil","not","or","repeat","return","then","true","until","while"].includes(name);
+  const el=byId("variableResult");
+  if(el){el.textContent=valid?(language==="en"?"Valid variable name.":"Název proměnné je platný."):(language==="en"?"Invalid Lua name. Use letters, numbers and _, and do not start with a number.":"Neplatný název. Použij písmena, čísla a _, nezačínej číslem.");el.style.color=valid?"#a8e8cc":"#ff9eae";}
+ };
+ const pairs=[["rgbR","rgbG","rgbB"].flat(),["vecX","vecY","vecZ"].flat(),["udimW","udimH"],["tweenDuration","tweenStyle"],["pathService","pathObject"],["instanceClass","instanceName","instanceParent"],["eventObject","eventName"],["variableName"]];
+ for(const ids of pairs)for(const id of ids){const el=byId(id);if(el)el.addEventListener("input",()=>{updateRGB();updateVector();updateUdim();updateTween();updatePath();updateInstance();updateEvent();updateVariable()});}
+ const copy=async(id,buttonId)=>{
+  const text=byId(id)?.textContent||"";
+  const button=byId(buttonId);
+  try{await navigator.clipboard.writeText(text);if(button){button.textContent=language==="en"?"Copied!":"Zkopírováno!";setTimeout(()=>renderToolLabels(),1200)}}
+  catch{if(button)button.textContent=language==="en"?"Copy failed":"Kopírování selhalo"}
+ };
+ [["rgbOutput","copyRgb"],["vecOutput","copyVec"],["udimOutput","copyUdim"],["tweenOutput","copyTween"],["pathOutput","copyPath"],["instanceOutput","copyInstance"],["eventOutput","copyEvent"]].forEach(([out,button])=>byId(button)?.addEventListener("click",()=>copy(out,button)));
+ ["rgbR","rgbG","rgbB","vecX","vecY","vecZ","udimW","udimH","tweenDuration","tweenStyle","pathService","pathObject","instanceClass","instanceName","instanceParent","eventObject","eventName","variableName"].forEach(id=>byId(id)?.addEventListener("change",()=>{updateRGB();updateVector();updateUdim();updateTween();updatePath();updateInstance();updateEvent();updateVariable()}));
+ updateRGB();updateVector();updateUdim();updateTween();updatePath();updateInstance();updateEvent();updateVariable();
+}
 function localizedName(s){return language==="en"?(s.nameEn||s.name):(s.nameCs||legacyNamesCS[s.name]||s.name);}
 function localizedCategory(s){const pair=categoryNames[s.category]||[s.category||"Ostatní",s.category||"Other"];return language==="en"?pair[1]:pair[0];}
 function localizedWhere(s){
- if(language==="cs") return s.whereCs||s.where||"ServerScriptService";
+ if(language==="cs"){
+  let value=s.whereCs||s.where||"ServerScriptService";
+  const map={
+   "Inside a Part in Workspace":"Dovnitř Partu ve Workspace",
+   "Inside the Part in Workspace":"Dovnitř Partu ve Workspace",
+   "Inside the kill Part in Workspace":"Dovnitř zabijáckého Partu ve Workspace",
+   "Inside the speed pad (Part) in Workspace":"Dovnitř rychlostní podložky (Part) ve Workspace",
+   "Inside the coin (Part) in Workspace":"Dovnitř mince (Part) ve Workspace",
+   "Inside the checkpoint Part in Workspace":"Dovnitř checkpoint Partu ve Workspace",
+   "Inside the door (Part) in Workspace; the ProximityPrompt must also be inside the door":"Dovnitř dveří (Part) ve Workspace; ProximityPrompt musí být také uvnitř dveří",
+   "Inside the door Part in Workspace":"Dovnitř Partu dveří ve Workspace",
+   "Inside a TextButton in StarterGui → ScreenGui":"Dovnitř TextButtonu v StarterGui → ScreenGui",
+   "Inside a TextButton in StarterGui → ScreenGui; the panel must be a sibling Frame named Panel":"Dovnitř TextButtonu v StarterGui → ScreenGui; panel musí být sourozenecký Frame s názvem Panel",
+   "Inside a TextButton; add a TextLabel named StatusLabel under the same ScreenGui":"Dovnitř TextButtonu; do stejného ScreenGui přidej TextLabel s názvem StatusLabel",
+   "Inside a Tool in StarterPack":"Dovnitř Toolu ve StarterPack",
+   "Inside an anchored Part in Workspace":"Dovnitř ukotveného Partu ve Workspace",
+   "Inside a SpawnLocation in Workspace":"Dovnitř SpawnLocation ve Workspace",
+   "Inside an NPC Part with a ProximityPrompt":"Dovnitř Partu NPC s ProximityPrompt",
+   "Inside an NPC Model that has a HumanoidRootPart":"Dovnitř Modelu NPC s HumanoidRootPart",
+   "Inside a door Part in Workspace; add a ProximityPrompt under the same Part":"Dovnitř Partu dveří ve Workspace; přidej ProximityPrompt pod stejný Part",
+   "Inside a large Part below the map in Workspace":"Dovnitř velkého Partu pod mapou ve Workspace",
+   "Inside a Part in Workspace; create a destination Part named Destination":"Dovnitř Partu ve Workspace; vytvoř cílový Part s názvem Destination",
+   "Inside a Part in Workspace; add a PointLight under the Part":"Dovnitř Partu ve Workspace; přidej pod něj PointLight",
+   "Inside a star Part in Workspace; player needs leaderstats with IntValue named Stars":"Dovnitř hvězdy (Part) ve Workspace; hráč potřebuje leaderstats s IntValue Stars",
+   "Inside a Part in Workspace; player needs leaderstats with IntValue named Coins":"Dovnitř Partu ve Workspace; hráč potřebuje leaderstats s IntValue Coins",
+   "Inside a ScreenGui in StarterGui":"Dovnitř ScreenGui ve StarterGui",
+   "Inside a TextLabel in StarterGui → ScreenGui":"Dovnitř TextLabelu ve StarterGui → ScreenGui",
+   "Inside a temporary Part in Workspace":"Dovnitř dočasného Partu ve Workspace",
+   "Inside a Part":"Dovnitř Partu",
+   "Inside a Frame":"Dovnitř Frame",
+   "Inside a TextButton":"Dovnitř TextButtonu",
+   "Inside a TextLabel":"Dovnitř TextLabelu",
+   "Inside an ImageButton":"Dovnitř ImageButtonu"
+  };
+  return map[value]||value;
+ }
  if(s.whereEn) return s.whereEn;
  let value=s.whereCs||s.where||"ServerScriptService";
  const replacements=[
@@ -488,7 +572,7 @@ const apiItems=[
 ];
 function renderApi(query=""){const host=document.getElementById("apiExplorer");if(!host)return;host.innerHTML="";const items=apiItems.filter(x=>(x.name+" "+x.kind+" "+x.desc).toLowerCase().includes(query.toLowerCase()));if(!items.length){host.textContent="Nic jsme nenašli.";return;}items.forEach(item=>{const card=document.createElement("article");card.className="api-card panel";const top=document.createElement("div");top.className="api-card-top";const title=document.createElement("strong");title.textContent=item.name;const tag=document.createElement("span");tag.className="pill";tag.textContent=item.kind;top.append(title,tag);const desc=document.createElement("p");desc.textContent=item.desc;const guide=document.createElement("p");guide.className="api-guide";guide.textContent=item.name==="Part"?"Umístění: Part obvykle vytvoř ve Workspace. Script pro tento díl vlož přímo dovnitř Partu. Barvy RGB: (255,0,0) červená; (0,255,0) zelená; (0,0,255) modrá; (255,255,0) žlutá; (255,255,255) bílá; (0,0,0) černá. Každé číslo je 0 až 255.":item.name==="ServerScriptService"?"Sem patří obyčejné Script pro server.":item.name==="Workspace"?"Sem patří herní svět, například Part a Model. Skript může být vložen přímo do Partu.":item.name==="ReplicatedStorage"?"Sem patří sdílené objekty, například RemoteEvent.":item.name==="Humanoid"?"Najdeš ho uvnitř postavy. Řídí zdraví, rychlost a další vlastnosti postavy.":item.kind==="Service"?"Služba se získává pomocí game:GetService(). Vyber umístění skriptu podle toho, zda jde o Script nebo LocalScript.":"Třída popisuje typ objektu. Instance.new vytvoří objekt a Parent určuje, kam se vloží.";const pre=document.createElement("pre");const code=document.createElement("code");code.textContent=item.code;pre.appendChild(code);const copy=document.createElement("button");copy.className="secondary-button small";copy.textContent="Kopírovat ukázku";copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(item.code);copy.textContent="Zkopírováno ✓";setTimeout(()=>copy.textContent="Kopírovat ukázku",1800)}catch{copy.textContent="Kopírování selhalo"}});card.append(top,desc,guide,pre,copy);host.appendChild(card)})}
 document.getElementById("apiSearch").addEventListener("input",e=>renderApi(e.target.value));
-renderApi();renderFavorites();
+renderApi();renderFavorites();setupDeveloperTools();renderToolLabels();
 document.getElementById("copyCode").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(selectedExample.code);document.getElementById("copyMessage").textContent=t("copied")}catch{document.getElementById("copyMessage").textContent=t("copyFailed")}});
 applyLanguage();showPage("home");renderStats();
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
