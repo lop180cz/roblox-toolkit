@@ -1,0 +1,113 @@
+const translations = {
+cs:{
+workspace:"PRACOVNÍ PROSTOR",home:"Přehled",library:"Knihovna",tools:"Nástroje",favorites:"Oblíbené",settings:"Nastavení",freePlan:"Bezplatný účet",allSystems:"Vše běží",upgrade:"Pro verze ↗",creatorWorkspace:"TVŮJ TVŮRČÍ PROSTOR",heroTitle:"Vytvářej víc.",heroAccent:"Bez zbytečné práce.",heroText:"Jedno místo pro Roblox vývoj, užitečné nástroje a vlastní skripty. Tohle je začátek.",openEditor:"Otevřít Leaderstats Editor",exploreLibrary:"Prozkoumat knihovnu",quickAccess:"RYCHLÝ PŘÍSTUP",startHere:"Začni tady",leaderstatsDesc:"Vytvářej statistiky a ukládání dat bez ručního psaní.",scriptLibrary:"Knihovna skriptů",scriptLibraryDesc:"Ukázky a užitečné kódy na jednom místě.",devTools:"Vývojářské nástroje",devToolsDesc:"Malé pomocníky pro každodenní práci.",buildingTogether:"Tohle je teprve začátek.",buildingText:"Platformu budeme stavět postupně. Další funkce přibudou podle tvých nápadů.",editorIntro:"Nastav statistiky, viditelnost a ukládání. Potom vygeneruj hotový serverový Lua skript.",configuration:"NASTAVENÍ",statsSettings:"Nastavení statistik",folderName:"Název viditelné složky",folderHint:"Aby Roblox zobrazoval statistiky v hráčském leaderboardu, složka se musí jmenovat přesně leaderstats.",enableSaving:"Ukládat data",enableSavingHint:"Načíst a uložit statistiky přes DataStoreService",storeName:"Název DataStore",autosave:"Automatické ukládání (sekundy)",addDefault:"Vytvořit statistiky při prvním připojení",addDefaultHint:"Výchozí hodnoty použité, pokud hráč nemá uložená data",generateCode:"Vygenerovat Lua skript →",yourStats:"TVOJE STATISTIKY",statistics:"Statistiky",addStat:"Přidat statistiku",statName:"Název",type:"Typ",defaultValue:"Výchozí hodnota",visibility:"Viditelnost",visibilityNote:"Viditelné statistiky se vytvoří ve složce leaderstats. Skryté statistiky se uloží do PlayerData a nebudou v Roblox leaderboardu.",generatedScript:"Vygenerovaný skript",copyCode:"Kopírovat kód",studioSetupTitle:"Před použitím v Roblox Studiu",studioSetupText:"Vlož skript jako Script do ServerScriptService. Hru publikuj a v Game Settings → Security povol Enable Studio Access to API Services pro testování v Studiu. DataStore testuj opatrně; testovací a živá data mohou být oddělená.",libraryIntro:"Přehled ukázkových skriptů. Vyber položku a zobraz její kód.",searchPlaceholder:"Hledat skript...",toolsIntro:"Základní místo pro budoucí vývojářské pomocníky.",comingSoon:"Připravujeme – brzy přidáme.",favoritesIntro:"Tady budou tvoje uložené skripty a nástroje.",nothingSaved:"Zatím tu nic není",nothingSavedDesc:"Až přidáme ukládání oblíbených položek, najdeš je tady.",settingsIntro:"Uprav si základní nastavení platformy.",languageSetting:"Jazyk rozhraní",languageDesc:"Vyber jazyk, ve kterém chceš platformu používat.",about:"O projektu",madeForCreators:"Vytvořeno pro tvůrce.",copied:"Kód zkopírován!",copyFailed:"Kopírování se nepodařilo.",noResults:"Nic jsme nenašli.",chooseScript:"Vyber skript",visible:"Viditelné",hidden:"Skryté",remove:"Odebrat",newStat:"Nová statistika",visibleFolder:"Viditelná složka",hiddenFolder:"Skrytá složka",needStat:"Přidej alespoň jednu statistiku.",invalidName:"Použij název složky bez mezer a speciálních znaků.",storeRequired:"Zadej název DataStore.",generated:"Skript byl vygenerován."},
+en:{
+workspace:"WORKSPACE",home:"Dashboard",library:"Library",tools:"Tools",favorites:"Favorites",settings:"Settings",freePlan:"Free account",allSystems:"All systems normal",upgrade:"Go Pro ↗",creatorWorkspace:"YOUR CREATOR WORKSPACE",heroTitle:"Create more.",heroAccent:"Skip the busywork.",heroText:"One place for Roblox development, useful tools and your own scripts. This is just the beginning.",openEditor:"Open Leaderstats Editor",exploreLibrary:"Explore library",quickAccess:"QUICK ACCESS",startHere:"Start here",leaderstatsDesc:"Build stats and data saving without writing everything by hand.",scriptLibrary:"Script library",scriptLibraryDesc:"Examples and useful code in one place.",devTools:"Developer tools",devToolsDesc:"Small helpers for your everyday workflow.",buildingTogether:"This is only the beginning.",buildingText:"We will build the platform step by step. New features will follow your ideas.",editorIntro:"Configure stats, visibility and saving. Then generate a complete server-side Lua script.",configuration:"CONFIGURATION",statsSettings:"Statistics settings",folderName:"Visible folder name",folderHint:"For Roblox to show stats in the player list, the folder must be named exactly leaderstats.",enableSaving:"Save data",enableSavingHint:"Load and save stats using DataStoreService",storeName:"DataStore name",autosave:"Autosave interval (seconds)",addDefault:"Create stats on first join",addDefaultHint:"Default values used when the player has no saved data",generateCode:"Generate Lua script →",yourStats:"YOUR STATS",statistics:"Statistics",addStat:"Add statistic",statName:"Name",type:"Type",defaultValue:"Default value",visibility:"Visibility",visibilityNote:"Visible stats are created inside leaderstats. Hidden stats are stored in PlayerData and do not appear in the Roblox player list.",generatedScript:"Generated script",copyCode:"Copy code",studioSetupTitle:"Before using in Roblox Studio",studioSetupText:"Insert the script as a Script inside ServerScriptService. Publish the game and enable Studio Access to API Services in Game Settings → Security for Studio testing. Test DataStores carefully; test and live data may be separate.",libraryIntro:"Browse example scripts. Select an item to view its code.",searchPlaceholder:"Search scripts...",toolsIntro:"A home for future developer utilities.",comingSoon:"In development – coming soon.",favoritesIntro:"Your saved scripts and tools will appear here.",nothingSaved:"Nothing here yet",nothingSavedDesc:"Your saved favorites will appear here once that feature is added.",settingsIntro:"Adjust the basic platform settings.",languageSetting:"Interface language",languageDesc:"Choose the language you want to use.",about:"About",madeForCreators:"Made for creators.",copied:"Code copied!",copyFailed:"Could not copy the code.",noResults:"No results found.",chooseScript:"Choose a script",visible:"Visible",hidden:"Hidden",remove:"Remove",newStat:"New stat",visibleFolder:"Visible folder",hiddenFolder:"Hidden folder",needStat:"Add at least one statistic.",invalidName:"Use a folder name without spaces or special characters.",storeRequired:"Enter a DataStore name.",generated:"Script generated."}
+};
+const examples=[
+{name:"Simple Leaderstats",code:`game.Players.PlayerAdded:Connect(function(player)\n    local leaderstats = Instance.new("Folder")\n    leaderstats.Name = "leaderstats"\n    leaderstats.Parent = player\n\n    local coins = Instance.new("IntValue")\n    coins.Name = "Coins"\n    coins.Value = 0\n    coins.Parent = leaderstats\nend)`},
+{name:"Part Color Changer",code:`local part = workspace.Part\npart.Color = Color3.fromRGB(255, 0, 0)`},
+{name:"Player WalkSpeed",code:`local Players = game:GetService("Players")\nlocal player = Players.LocalPlayer\nlocal character = player.Character or player.CharacterAdded:Wait()\nlocal humanoid = character:WaitForChild("Humanoid")\nhumanoid.WalkSpeed = 24`}
+];
+let language=localStorage.getItem("rt-language")||"cs", selectedExample=examples[0];
+let stats=[{name:"Coins",type:"IntValue",value:"0",visible:true},{name:"Level",type:"IntValue",value:"1",visible:true},{name:"SecretXP",type:"IntValue",value:"0",visible:false}];
+const t=k=>translations[language][k]||k;
+function applyLanguage(){
+ document.documentElement.lang=language;
+ document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=t(el.dataset.i18n)});
+ document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>el.placeholder=t(el.dataset.i18nPlaceholder));
+ document.getElementById("languageButton").textContent=language.toUpperCase();
+ document.getElementById("languageSelect").value=language;
+ const active=document.querySelector(".nav-item.active");if(active)document.getElementById("pageName").textContent=active.innerText.trim();
+ renderStats();renderExamples(document.getElementById("scriptSearch").value);
+}
+function showPage(name){
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===`page-${name}`));
+ document.querySelectorAll(".nav-item[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+ const active=document.querySelector(`.nav-item[data-page="${name}"]`);document.getElementById("pageName").textContent=active?active.innerText.trim():name;
+ document.getElementById("sidebar").classList.remove("open");
+}
+document.querySelectorAll(".nav-item[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.go)));
+document.getElementById("mobileMenu").addEventListener("click",()=>document.getElementById("sidebar").classList.toggle("open"));
+document.getElementById("languageButton").addEventListener("click",()=>{language=language==="cs"?"en":"cs";localStorage.setItem("rt-language",language);applyLanguage()});
+document.getElementById("languageSelect").addEventListener("change",e=>{language=e.target.value;localStorage.setItem("rt-language",language);applyLanguage()});
+document.getElementById("upgradeButton").addEventListener("click",()=>alert(language==="cs"?"Placená verze zatím není aktivní.":"The paid version is not available yet."));
+document.getElementById("enableSaving").addEventListener("change",e=>document.getElementById("savingOptions").classList.toggle("disabled",!e.target.checked));
+
+function renderStats(){
+ const host=document.getElementById("statsRows");host.innerHTML="";
+ stats.forEach((s,i)=>{
+  const row=document.createElement("div");row.className="stat-row";
+  const name=document.createElement("input");name.className="field compact";name.value=s.name;name.maxLength=40;name.setAttribute("aria-label",t("statName"));name.addEventListener("input",()=>stats[i].name=name.value);
+  const type=document.createElement("select");type.className="field compact";["IntValue","NumberValue","StringValue","BoolValue"].forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;type.appendChild(o)});type.value=s.type;type.addEventListener("change",()=>{stats[i].type=type.value;if(type.value==="StringValue")value.value="";else if(type.value==="BoolValue")value.value="false";else value.value="0";stats[i].value=value.value});
+  const value=document.createElement("input");value.className="field compact";value.value=s.value;value.setAttribute("aria-label",t("defaultValue"));value.addEventListener("input",()=>stats[i].value=value.value);
+  const vis=document.createElement("select");vis.className="field compact";[{v:"true",label:t("visible")},{v:"false",label:t("hidden")}].forEach(x=>{const o=document.createElement("option");o.value=x.v;o.textContent=x.label;vis.appendChild(o)});vis.value=String(s.visible);vis.addEventListener("change",()=>{stats[i].visible=vis.value==="true"});
+  const del=document.createElement("button");del.className="remove-button";del.textContent="×";del.title=t("remove");del.addEventListener("click",()=>{stats.splice(i,1);renderStats()});
+  row.append(name,type,value,vis,del);host.appendChild(row);
+ });
+}
+document.getElementById("addStat").addEventListener("click",()=>{stats.push({name:"NewStat",type:"IntValue",value:"0",visible:true});renderStats()});
+function luaString(s){return '"'+String(s).replace(/\\/g,"\\\\").replace(/"/g,'\\"').replace(/\n/g,"\\n")+'"'}
+function validIdentifier(s){return /^[A-Za-z_][A-Za-z0-9_]*$/.test(s)}
+function buildScript(){
+ const folder=document.getElementById("folderName").value.trim();
+ const save=document.getElementById("enableSaving").checked;
+ const store=document.getElementById("storeName").value.trim();
+ const autosave=Math.max(60,Math.min(900,Number(document.getElementById("autoSave").value)||120));
+ if(!stats.length){alert(t("needStat"));return}
+ if(!validIdentifier(folder)){alert(t("invalidName"));return}
+ if(save&&!store){alert(t("storeRequired"));return}
+ for(const s of stats){if(!validIdentifier(s.name)){alert((language==="cs"?"Neplatný název statistiky: ":"Invalid stat name: ")+s.name);return}}
+ const visible=stats.filter(s=>s.visible),hidden=stats.filter(s=>!s.visible);
+ const lines=[];
+ lines.push('-- Generated by Roblox Toolkit');
+ lines.push('local Players = game:GetService("Players")');
+ if(save) lines.push('local DataStoreService = game:GetService("DataStoreService")',`local StatsStore = DataStoreService:GetDataStore(${luaString(store)})`);
+ lines.push('',`local VISIBLE_FOLDER_NAME = ${luaString(folder)}`,'');
+ lines.push('local DEFAULT_DATA = {');
+ stats.forEach(s=>lines.push(`    [${luaString(s.name)}] = ${s.type==="StringValue"?luaString(s.value):s.type==="BoolValue"?(s.value.toLowerCase()==="true"?"true":"false"):(Number(s.value)||0)},`));
+ lines.push('}','');
+ lines.push('local function createValue(parent, name, className, value)');
+ lines.push('    local object = Instance.new(className)');
+ lines.push('    object.Name = name');
+ lines.push('    object.Value = value');
+ lines.push('    object.Parent = parent');
+ lines.push('    return object');
+ lines.push('end','');
+ lines.push('local function setupPlayer(player)');
+ if(save) lines.push('    local loadedData = {}','    local success, result = pcall(function()','        return StatsStore:GetAsync("Player_" .. player.UserId)','    end)','    if success and type(result) == "table" then','        loadedData = result','    elseif not success then','        warn("Could not load data for " .. player.Name .. ": " .. tostring(result))','    end','');
+ lines.push('    local visibleFolder = Instance.new("Folder")',`    visibleFolder.Name = VISIBLE_FOLDER_NAME`,'    visibleFolder.Parent = player','');
+ if(hidden.length) lines.push('    local hiddenFolder = Instance.new("Folder")','    hiddenFolder.Name = "PlayerData"','    hiddenFolder.Parent = player','');
+ stats.forEach(s=>{
+  const parent=s.visible?"visibleFolder":"hiddenFolder";
+  let fallback=s.type==="StringValue"?luaString(s.value):s.type==="BoolValue"?(s.value.toLowerCase()==="true"?"true":"false"):(Number(s.value)||0);
+  lines.push(`    local ${"value_"+s.name} = createValue(${parent}, ${luaString(s.name)}, ${luaString(s.type)}, ${fallback})`);
+  if(save) lines.push(`    if loadedData[${luaString(s.name)}] ~= nil and typeof(loadedData[${luaString(s.name)}]) == ${luaString(s.type==="StringValue"?"string":s.type==="BoolValue"?"boolean":"number")} then`, `        ${"value_"+s.name}.Value = loadedData[${luaString(s.name)}]`, '    end');
+ });
+ lines.push('','    player:SetAttribute("DataLoaded", true)','end','');
+ if(save){
+  lines.push('local function savePlayer(player)','    if player:GetAttribute("DataLoaded") ~= true then return end','    local data = {}');
+  stats.forEach(s=>lines.push(`    local ${"folder_"+s.name} = player:FindFirstChild(${luaString(s.visible?folder:"PlayerData")})`, `    local ${"stat_"+s.name} = ${"folder_"+s.name} and ${"folder_"+s.name}:FindFirstChild(${luaString(s.name)})`, `    if ${"stat_"+s.name} then data[${luaString(s.name)}] = ${"stat_"+s.name}.Value end`));
+  lines.push('    local success, err = pcall(function()','        StatsStore:SetAsync("Player_" .. player.UserId, data)','    end)','    if not success then warn("Could not save data for " .. player.Name .. ": " .. tostring(err)) end','end','');
+ }
+ lines.push('Players.PlayerAdded:Connect(setupPlayer)');
+ if(save){
+  lines.push('Players.PlayerRemoving:Connect(savePlayer)','','task.spawn(function()','    while true do',`        task.wait(${autosave})`,'        for _, player in ipairs(Players:GetPlayers()) do','            task.spawn(savePlayer, player)','        end','    end','end)','','game:BindToClose(function()','    local players = Players:GetPlayers()','    local remaining = #players','    if remaining == 0 then return end','    for _, player in ipairs(players) do','        task.spawn(function()','            savePlayer(player)','            remaining -= 1','        end)','    end','    local startTime = os.clock()','    while remaining > 0 and os.clock() - startTime < 25 do','        task.wait(0.1)','    end','end)');
+ }
+ return lines.join("\n");
+}
+document.getElementById("generateButton").addEventListener("click",()=>{document.getElementById("generatedCode").textContent=buildScript();document.getElementById("generatedMessage").textContent=t("generated")});
+document.getElementById("copyGenerated").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(document.getElementById("generatedCode").textContent);document.getElementById("generatedMessage").textContent=t("copied")}catch{document.getElementById("generatedMessage").textContent=t("copyFailed")}});
+function renderExamples(query=""){
+ const host=document.getElementById("scriptItems");host.innerHTML="";
+ const found=examples.filter(s=>s.name.toLowerCase().includes(query.toLowerCase()));
+ if(!found.length){host.textContent=t("noResults");return}
+ found.forEach(s=>{const b=document.createElement("button");b.className="script-item";b.textContent=s.name;b.addEventListener("click",()=>selectExample(s));host.appendChild(b)});
+ if(!found.includes(selectedExample))selectExample(found[0]);else selectExample(selectedExample);
+}
+function selectExample(s){selectedExample=s;document.getElementById("codeTitle").textContent=s.name;document.getElementById("codeContent").textContent=s.code;document.querySelectorAll(".script-item").forEach(b=>b.classList.toggle("selected",b.textContent===s.name))}
+document.getElementById("scriptSearch").addEventListener("input",e=>renderExamples(e.target.value));
+document.getElementById("copyCode").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(selectedExample.code);document.getElementById("copyMessage").textContent=t("copied")}catch{document.getElementById("copyMessage").textContent=t("copyFailed")}});
+applyLanguage();showPage("home");renderStats();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));

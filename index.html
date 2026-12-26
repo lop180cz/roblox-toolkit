@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10131b"><meta name="description" content="Roblox Toolkit – tools for Roblox developers.">
+  <title>Roblox Toolkit</title><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">R</span><span>ROBLOX<span class="brand-muted"> TOOLKIT</span></span></a>
+    <div class="nav-label" data-i18n="workspace">PRACOVNÍ PROSTOR</div>
+    <nav class="nav">
+      <button class="nav-item active" data-page="home"><span>⌂</span><span data-i18n="home">Přehled</span></button>
+      <button class="nav-item" data-page="leaderstats"><span>▤</span><span>Leaderstats Editor</span></button>
+      <button class="nav-item" data-page="library"><span>⌘</span><span data-i18n="library">Knihovna</span></button>
+      <button class="nav-item" data-page="tools"><span>⚒</span><span data-i18n="tools">Nástroje</span></button>
+      <button class="nav-item" data-page="favorites"><span>☆</span><span data-i18n="favorites">Oblíbené</span></button>
+    </nav>
+    <div class="sidebar-bottom">
+      <button class="nav-item" data-page="settings"><span>⚙</span><span data-i18n="settings">Nastavení</span></button>
+      <div class="user-card"><div class="avatar">RT</div><div><strong>Guest</strong><small data-i18n="freePlan">Bezplatný účet</small></div><span class="online-dot"></span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu" id="mobileMenu" aria-label="Menu">☰</button>
+      <div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="pageName">Přehled</strong></div>
+      <div class="top-actions"><span class="status"><i></i><span data-i18n="allSystems">Vše běží</span></span><button class="icon-button" id="languageButton">CZ</button><button class="upgrade-button" id="upgradeButton" data-i18n="upgrade">Pro verze ↗</button></div>
+    </header>
+
+    <section class="page active" id="page-home">
+      <div class="hero">
+        <div class="hero-copy"><div class="eyebrow"><span class="spark">✦</span><span data-i18n="creatorWorkspace">TVŮJ TVŮRČÍ PROSTOR</span></div>
+          <h1><span data-i18n="heroTitle">Vytvářej víc.</span><br><span class="gradient-text" data-i18n="heroAccent">Bez zbytečné práce.</span></h1>
+          <p data-i18n="heroText">Jedno místo pro Roblox vývoj, užitečné nástroje a vlastní skripty. Tohle je začátek.</p>
+          <div class="hero-buttons"><button class="primary-button" data-go="leaderstats" data-i18n="openEditor">Otevřít Leaderstats Editor <span>→</span></button><button class="secondary-button" data-go="library" data-i18n="exploreLibrary">Prozkoumat knihovnu</button></div>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="glass-card"><div class="code-top"><i></i><i></i><i></i><span>leaderstats.lua</span></div><div class="code-lines"><b>local</b> DataStoreService = game:GetService(<strong>"DataStoreService"</strong>)<br><em>-- save player data safely</em><br><b>local</b> playerData = {}<br><br><span class="code-cursor"></span></div></div><div class="floating-chip">✦ BUILT FOR CREATORS</div></div>
+      </div>
+      <div class="section-heading"><div><span class="eyebrow" data-i18n="quickAccess">RYCHLÝ PŘÍSTUP</span><h2 data-i18n="startHere">Začni tady</h2></div><span class="muted">Starter edition</span></div>
+      <div class="feature-grid">
+        <button class="feature-card" data-go="leaderstats"><span class="feature-icon purple">▤</span><span class="feature-title">Leaderstats Editor</span><span class="feature-description" data-i18n="leaderstatsDesc">Vytvářej statistiky a ukládání dat bez ručního psaní.</span><span class="card-arrow">↗</span></button>
+        <button class="feature-card" data-go="library"><span class="feature-icon blue">⌘</span><span class="feature-title" data-i18n="scriptLibrary">Knihovna skriptů</span><span class="feature-description" data-i18n="scriptLibraryDesc">Ukázky a užitečné kódy na jednom místě.</span><span class="card-arrow">↗</span></button>
+        <button class="feature-card" data-go="tools"><span class="feature-icon orange">⚒</span><span class="feature-title" data-i18n="devTools">Vývojářské nástroje</span><span class="feature-description" data-i18n="devToolsDesc">Malé pomocníky pro každodenní práci.</span><span class="card-arrow">↗</span></button>
+      </div>
+      <div class="bottom-banner"><div><span class="eyebrow">EARLY ACCESS</span><h3 data-i18n="buildingTogether">Tohle je teprve začátek.</h3><p data-i18n="buildingText">Platformu budeme stavět postupně. Další funkce přibudou podle tvých nápadů.</p></div><span class="banner-star">✳</span></div>
+    </section>
+
+    <section class="page" id="page-leaderstats">
+      <div class="page-intro"><span class="eyebrow">ROBLOX STUDIO / SERVER SCRIPT</span><h1>Leaderstats Editor</h1><p data-i18n="editorIntro">Nastav statistiky, viditelnost a ukládání. Potom vygeneruj hotový serverový Lua skript.</p></div>
+      <div class="editor-grid">
+        <div class="panel editor-settings">
+          <div class="panel-heading"><div><span class="eyebrow" data-i18n="configuration">CONFIGURATION</span><h3 data-i18n="statsSettings">Nastavení statistik</h3></div><span class="pill">BUILDER</span></div>
+          <label class="field-label" for="folderName" data-i18n="folderName">Název viditelné složky</label>
+          <input id="folderName" class="field" value="leaderstats" maxlength="40">
+          <p class="hint" data-i18n="folderHint">Aby Roblox zobrazoval statistiky v hráčském leaderboardu, složka se musí jmenovat přesně leaderstats.</p>
+          <div class="setting-row"><div><strong data-i18n="enableSaving">Ukládat data</strong><small data-i18n="enableSavingHint">Načíst a uložit statistiky přes DataStoreService</small></div><label class="switch"><input type="checkbox" id="enableSaving" checked><span></span></label></div>
+          <div id="savingOptions"><label class="field-label" for="storeName" data-i18n="storeName">Název DataStore</label><input id="storeName" class="field" value="PlayerStats_v1" maxlength="50"><label class="field-label" for="autoSave" data-i18n="autosave">Automatické ukládání (sekundy)</label><input id="autoSave" class="field" type="number" min="60" max="900" value="120"></div>
+          <button class="primary-button generate-button" id="generateButton" data-i18n="generateCode">Vygenerovat Lua skript →</button>
+        </div>
+        <div class="panel stats-panel">
+          <div class="panel-heading"><div><span class="eyebrow" data-i18n="yourStats">YOUR STATS</span><h3 data-i18n="statistics">Statistiky</h3></div><button class="secondary-button small" id="addStat">＋ <span data-i18n="addStat">Přidat statistiku</span></button></div>
+          <div class="stats-table-head"><span data-i18n="statName">Název</span><span data-i18n="type">Typ</span><span data-i18n="defaultValue">Výchozí hodnota</span><span data-i18n="visibility">Viditelnost</span><span></span></div>
+          <div id="statsRows"></div>
+          <div class="visibility-note"><span class="note-icon">ⓘ</span><span data-i18n="visibilityNote"><b>Viditelné</b> statistiky se vytvoří ve složce leaderstats. <b>Skryté</b> statistiky se uloží do PlayerData a nebudou v Roblox leaderboardu.</span></div>
+        </div>
+      </div>
+      <div class="panel output-panel"><div class="panel-heading"><div><span class="eyebrow">GENERATED OUTPUT</span><h3 data-i18n="generatedScript">Vygenerovaný skript</h3></div><button class="secondary-button small" id="copyGenerated" data-i18n="copyCode">Kopírovat kód</button></div><pre><code id="generatedCode">-- Klikni na „Vygenerovat Lua skript“.</code></pre><div id="generatedMessage" class="copy-message" aria-live="polite"></div></div>
+      <div class="warning-box"><strong data-i18n="studioSetupTitle">Před použitím v Roblox Studiu</strong><p data-i18n="studioSetupText">Vlož skript jako Script do ServerScriptService. Hru publikuj a v Game Settings → Security povol Enable Studio Access to API Services pro testování v Studiu. DataStore testuj opatrně; testovací a živá data mohou být oddělená.</p></div>
+    </section>
+
+    <section class="page" id="page-library"><div class="page-intro"><span class="eyebrow">RESOURCES</span><h1 data-i18n="library">Knihovna</h1><p data-i18n="libraryIntro">Přehled ukázkových skriptů. Vyber položku a zobraz její kód.</p></div><div class="library-layout"><div class="library-list panel"><input id="scriptSearch" class="search-input" type="search" placeholder="Hledat skript..." data-i18n-placeholder="searchPlaceholder"><div id="scriptItems"></div></div><div class="code-panel panel"><div class="code-panel-head"><div><span class="eyebrow">LUA / EXAMPLE</span><h3 id="codeTitle">Vyber skript</h3></div><button id="copyCode" class="secondary-button small" data-i18n="copyCode">Kopírovat kód</button></div><pre><code id="codeContent">-- Vyber skript z knihovny vlevo.</code></pre><div id="copyMessage" class="copy-message"></div></div></div></section>
+
+    <section class="page" id="page-tools"><div class="page-intro"><span class="eyebrow">WORKSPACE TOOLS</span><h1 data-i18n="tools">Nástroje</h1><p data-i18n="toolsIntro">Základní místo pro budoucí vývojářské pomocníky.</p></div><div class="feature-grid"><div class="feature-card static-card"><span class="feature-icon purple">Aa</span><span class="feature-title">Text &amp; Code Formatter</span><span class="feature-description" data-i18n="comingSoon">Připravujeme – brzy přidáme.</span><span class="pill">COMING SOON</span></div><div class="feature-card static-card"><span class="feature-icon blue">⌕</span><span class="feature-title">Lua Explorer</span><span class="feature-description" data-i18n="comingSoon">Připravujeme – brzy přidáme.</span><span class="pill">COMING SOON</span></div><div class="feature-card static-card"><span class="feature-icon orange">▦</span><span class="feature-title">UI Builder</span><span class="feature-description" data-i18n="comingSoon">Připravujeme – brzy přidáme.</span><span class="pill">COMING SOON</span></div></div></section>
+    <section class="page" id="page-favorites"><div class="page-intro"><span class="eyebrow">SAVED ITEMS</span><h1 data-i18n="favorites">Oblíbené</h1><p data-i18n="favoritesIntro">Tady budou tvoje uložené skripty a nástroje.</p></div><div class="empty-state panel"><div class="empty-icon">☆</div><h3 data-i18n="nothingSaved">Zatím tu nic není</h3><p data-i18n="nothingSavedDesc">Až přidáme ukládání oblíbených položek, najdeš je tady.</p></div></section>
+    <section class="page" id="page-settings"><div class="page-intro"><span class="eyebrow">PREFERENCES</span><h1 data-i18n="settings">Nastavení</h1><p data-i18n="settingsIntro">Uprav si základní nastavení platformy.</p></div><div class="settings-card panel"><div><strong data-i18n="languageSetting">Jazyk rozhraní</strong><p data-i18n="languageDesc">Vyber jazyk, ve kterém chceš platformu používat.</p></div><select id="languageSelect"><option value="cs">Čeština</option><option value="en">English</option></select></div><div class="settings-card panel"><div><strong data-i18n="about">O projektu</strong><p>Roblox Toolkit · Version 0.2.0</p></div><span class="pill">BETA</span></div></section>
+    <footer><span>ROBLOX TOOLKIT <span class="muted">© 2026</span></span><span data-i18n="madeForCreators">Vytvořeno pro tvůrce.</span></footer>
+  </main>
+</div>
+<script src="app.js"></script>
+</body></html>
