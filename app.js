@@ -62,8 +62,8 @@ function setupDeveloperTools(){
  const copy=async(id,buttonId)=>{
   const text=byId(id)?.textContent||"";
   const button=byId(buttonId);
-  try{await navigator.clipboard.writeText(text);if(button){button.textContent="Zkopírováno!";setTimeout(()=>{if(button)button.textContent="Kopírovat"},1200)}}
-  catch{if(button)button.textContent="Kopírování selhalo"}
+  try{await navigator.clipboard.writeText(text);if(button){button.textContent=language==="en"?"Copied!":"Zkopírováno!";setTimeout(()=>{if(button)button.textContent=language==="en"?"Copy":"Kopírovat"},1200)}}
+  catch{if(button)button.textContent=language==="en"?"Copy failed":"Kopírování selhalo"}
  };
  [["rgbOutput","copyRgb"],["vecOutput","copyVec"],["udimOutput","copyUdim"],["tweenOutput","copyTween"],["pathOutput","copyPath"],["instanceOutput","copyInstance"],["eventOutput","copyEvent"]].forEach(([out,button])=>byId(button)?.addEventListener("click",()=>copy(out,button)));
  ["rgbR","rgbG","rgbB","vecX","vecY","vecZ","udimW","udimH","tweenDuration","tweenStyle","pathService","pathObject","instanceClass","instanceName","instanceParent","eventObject","eventName","variableName"].forEach(id=>byId(id)?.addEventListener("change",()=>{updateRGB();updateVector();updateUdim();updateTween();updatePath();updateInstance();updateEvent();updateVariable()}));
