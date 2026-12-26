@@ -647,7 +647,41 @@ const apiItems=[
 {name:"RemoteEvent",kind:"Class",desc:"Posílá zprávy mezi klientem a serverem. Server musí ověřovat požadavky klienta.",code:'-- Client\nRemoteEvent:FireServer("Hello")\n\n-- Server\nRemoteEvent.OnServerEvent:Connect(function(player, message)\n    print(player.Name, message)\nend)'},
 {name:"ProximityPrompt",kind:"Class",desc:"Umožní hráči aktivovat objekt zblízka klávesou nebo tlačítkem.",code:'local prompt = Instance.new("ProximityPrompt")\nprompt.ActionText = "Otevřít"\nprompt.ObjectText = "Dveře"\nprompt.Parent = workspace.Door'}
 ];
-function renderApi(query=""){const host=document.getElementById("apiExplorer");if(!host)return;host.innerHTML="";const items=apiItems.filter(x=>(x.name+" "+x.kind+" "+x.desc).toLowerCase().includes(query.toLowerCase()));if(!items.length){host.textContent=language==="en"?"No results found.":"Nic jsme nenašli.";return;}items.forEach(item=>{const card=document.createElement("article");card.className="api-card panel";const top=document.createElement("div");top.className="api-card-top";const title=document.createElement("strong");title.textContent=item.name;const tag=document.createElement("span");tag.className="pill";tag.textContent=language==="en"?item.kind:(item.kind==="Service"?"Služba":"Třída");top.append(title,tag);const desc=document.createElement("p");desc.textContent=item.desc;const guide=document.createElement("p");guide.className="api-guide";guide.textContent=item.name==="Part"?"Umístění: Part obvykle vytvoř ve Workspace. Script pro tento díl vlož přímo dovnitř Partu. Barvy RGB: (255,0,0) červená; (0,255,0) zelená; (0,0,255) modrá; (255,255,0) žlutá; (255,255,255) bílá; (0,0,0) černá. Každé číslo je 0 až 255.":item.name==="ServerScriptService"?"Sem patří obyčejné Script pro server.":item.name==="Workspace"?"Sem patří herní svět, například Part a Model. Skript může být vložen přímo do Partu.":item.name==="ReplicatedStorage"?"Sem patří sdílené objekty, například RemoteEvent.":item.name==="Humanoid"?"Najdeš ho uvnitř postavy. Řídí zdraví, rychlost a další vlastnosti postavy.":item.kind==="Service"?"Služba se získává pomocí game:GetService(). Vyber umístění skriptu podle toho, zda jde o Script nebo LocalScript.":"Třída popisuje typ objektu. Instance.new vytvoří objekt a Parent určuje, kam se vloží.";const pre=document.createElement("pre");const code=document.createElement("code");code.textContent=item.code;pre.appendChild(code);const copy=document.createElement("button");copy.className="secondary-button small";copy.textContent="Kopírovat ukázku";copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(item.code);copy.textContent="Zkopírováno ✓";setTimeout(()=>copy.textContent="Kopírovat ukázku",1800)}catch{copy.textContent="Kopírování selhalo"}});card.append(top,desc,guide,pre,copy);host.appendChild(card)})}
+const apiDescriptionsEN={
+ Players:"Manages players connected to the experience.",
+ Workspace:"Contains objects in the 3D game world.",
+ ReplicatedStorage:"Stores objects shared between the server and clients.",
+ ServerScriptService:"Stores server scripts that clients cannot access.",
+ DataStoreService:"Stores player data between game sessions.",
+ Part:"A basic 3D object with properties such as Color, Size, Position and Anchored.",
+ Humanoid:"Controls character health, movement speed and other character properties.",
+ Model:"A container for a group of objects, often used for characters and builds.",
+ RemoteEvent:"Sends messages between a client and the server. The server must validate client requests.",
+ ProximityPrompt:"Lets a player interact with an object nearby using a key or button."
+};
+function renderApi(query=""){
+ const host=document.getElementById("apiExplorer");if(!host)return;host.innerHTML="";
+ const items=apiItems.filter(x=>(x.name+" "+x.kind+" "+x.desc).toLowerCase().includes(query.toLowerCase()));
+ if(!items.length){host.textContent=language==="en"?"No results found.":"Nic jsme nenašli.";return;}
+ items.forEach(item=>{
+  const card=document.createElement("article");card.className="api-card panel";
+  const top=document.createElement("div");top.className="api-card-top";
+  const title=document.createElement("strong");title.textContent=item.name;
+  const tag=document.createElement("span");tag.className="pill";tag.textContent=language==="en"?item.kind:(item.kind==="Service"?"Služba":"Třída");
+  top.append(title,tag);
+  const desc=document.createElement("p");desc.textContent=language==="en"?(apiDescriptionsEN[item.name]||item.desc):item.desc;
+  const guide=document.createElement("p");guide.className="api-guide";
+  if(language==="en"){
+   guide.textContent=item.name==="Part"?"Create a Part in Workspace. Put a Script inside the Part when the code controls that object. RGB channels range from 0 to 255.":item.name==="ServerScriptService"?"Put server-side Script objects here. Do not put LocalScripts here.":item.name==="Workspace"?"This contains the 3D world, including Parts and Models.":item.name==="ReplicatedStorage"?"Place shared objects here, such as RemoteEvents and ModuleScripts.":item.name==="Humanoid"?"Find it inside a character Model. It controls health and movement.":item.kind==="Service"?"Get the service with game:GetService(). Choose script placement based on whether the code runs on the server or client.":"A class describes an object type. Instance.new creates an object and Parent sets where it belongs.";
+  }else{
+   guide.textContent=item.name==="Part"?"Umístění: Part obvykle vytvoř ve Workspace. Script pro tento díl vlož přímo dovnitř Partu. Barvy RGB: (255,0,0) červená; (0,255,0) zelená; (0,0,255) modrá; (255,255,0) žlutá; (255,255,255) bílá; (0,0,0) černá. Každé číslo je 0 až 255.":item.name==="ServerScriptService"?"Sem patří obyčejné Script pro server. LocalScript sem nepatří.":item.name==="Workspace"?"Sem patří herní svět, například Part a Model. Skript může být vložen přímo do Partu.":item.name==="ReplicatedStorage"?"Sem patří sdílené objekty, například RemoteEvent a ModuleScript.":item.name==="Humanoid"?"Najdeš ho uvnitř postavy. Řídí zdraví, rychlost a další vlastnosti postavy.":item.kind==="Service"?"Služba se získává pomocí game:GetService(). Umístění skriptu vyber podle toho, zda jde o Script nebo LocalScript.":"Třída popisuje typ objektu. Instance.new vytvoří objekt a Parent určuje, kam se vloží.";
+  }
+  const pre=document.createElement("pre");const code=document.createElement("code");code.textContent=item.code;pre.appendChild(code);
+  const copy=document.createElement("button");copy.className="secondary-button small";copy.textContent=language==="en"?"Copy example":"Kopírovat ukázku";
+  copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(item.code);copy.textContent=language==="en"?"Copied ✓":"Zkopírováno ✓";setTimeout(()=>copy.textContent=language==="en"?"Copy example":"Kopírovat ukázku",1800)}catch{copy.textContent=language==="en"?"Copy failed":"Kopírování selhalo"}});
+  card.append(top,desc,guide,pre,copy);host.appendChild(card);
+ });
+}
 document.getElementById("apiSearch").addEventListener("input",e=>renderApi(e.target.value));
 renderApi();renderFavorites();setupDeveloperTools();renderToolLabels();
 document.getElementById("copyCode").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(selectedExample.code);document.getElementById("copyMessage").textContent=t("copied")}catch{document.getElementById("copyMessage").textContent=t("copyFailed")}});
