@@ -138,9 +138,20 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http"))addEvent
           try {
             if ("serviceWorker" in navigator) {
               const reg = await navigator.serviceWorker.getRegistration();
-              if (reg) await reg.update();
-              if (reg && reg.waiting) reg.waiting.postMessage({ type: "SKIP_WAITING" });
-              else location.reload();
+              if (reg) {
+                await reg.update();
+                if (reg.installing) {
+                  await new Promise(resolve => {
+                    const worker = reg.installing;
+                    if (!worker) return resolve();
+                    worker.addEventListener("statechange", () => {
+                      if (worker.state === "installed" || worker.state === "activated" || worker.state === "redundant") resolve();
+                    });
+                  });
+                }
+                if (reg.waiting) reg.waiting.postMessage({ type: "SKIP_WAITING" });
+                else location.reload();
+              } else location.reload();
             } else location.reload();
           } catch { location.reload(); }
         };
