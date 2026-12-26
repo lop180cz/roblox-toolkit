@@ -1,4 +1,4 @@
-const VERSION = "0.5.0";
+const VERSION = "0.5.1";
 const CACHE = "roblox-toolkit-" + VERSION;
 const FILES = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.json", "./version.json"];
 self.addEventListener("install", event => {
