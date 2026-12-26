@@ -320,19 +320,35 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http"))addEvent
       const registration = await navigator.serviceWorker.getRegistration("./") ||
         await navigator.serviceWorker.register("./sw.js");
 
-      await registration.update();
+      let foundWorkerResolve;
+      const foundWorker = new Promise(resolve => { foundWorkerResolve = resolve; });
+      const onUpdateFound = () => {
+        if (registration.installing) foundWorkerResolve(registration.installing);
+      };
+      registration.addEventListener("updatefound", onUpdateFound);
+      if (registration.waiting) foundWorkerResolve(registration.waiting);
+      else if (registration.installing) foundWorkerResolve(registration.installing);
 
-      let worker = registration.installing;
-      if (worker) {
+      await registration.update();
+      let worker = registration.waiting || registration.installing;
+      if (!worker) {
+        worker = await Promise.race([
+          foundWorker,
+          new Promise(resolve => setTimeout(() => resolve(null), 20000))
+        ]);
+      }
+      registration.removeEventListener("updatefound", onUpdateFound);
+
+      if (worker && worker.state !== "installed") {
         setLabel(language === "en" ? "Installing update…" : "Instaluji aktualizaci…");
         await waitForState(worker, "installed");
       }
 
-      if (registration.waiting) {
-        registration.waiting.postMessage({type:"SKIP_WAITING"});
-      } else if (registration.installing) {
-        await waitForState(registration.installing, "installed");
-        if (registration.waiting) registration.waiting.postMessage({type:"SKIP_WAITING"});
+      const waitingWorker = registration.waiting;
+      if (waitingWorker) {
+        waitingWorker.postMessage({type:"SKIP_WAITING"});
+      } else if (worker && worker.state === "installed") {
+        worker.postMessage({type:"SKIP_WAITING"});
       }
 
       setLabel(language === "en" ? "Reloading…" : "Obnovuji stránku…");
