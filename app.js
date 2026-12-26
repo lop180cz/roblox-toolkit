@@ -111,3 +111,53 @@ document.getElementById("scriptSearch").addEventListener("input",e=>renderExampl
 document.getElementById("copyCode").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(selectedExample.code);document.getElementById("copyMessage").textContent=t("copied")}catch{document.getElementById("copyMessage").textContent=t("copyFailed")}});
 applyLanguage();showPage("home");renderStats();
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+
+
+// ROBLOX TOOLKIT ONLINE UPDATER
+(() => {
+  const CURRENT_VERSION = "0.3.0";
+  const VERSION_URL = "./version.json";
+  const button = document.getElementById("updateButton");
+  const label = document.getElementById("updateLabel");
+  if (!button || !label) return;
+  let checking = false;
+  const setLabel = (value) => { label.textContent = value; };
+  async function checkForUpdates(manual = false) {
+    if (checking) return;
+    checking = true;
+    setLabel("Kontroluji…");
+    try {
+      const response = await fetch(VERSION_URL + "?t=" + Date.now(), { cache: "no-store" });
+      if (!response.ok) throw new Error("Version endpoint unavailable");
+      const data = await response.json();
+      if (data.version && data.version !== CURRENT_VERSION) {
+        setLabel("Nová verze " + data.version + " – aktualizovat");
+        button.classList.add("update-available");
+        button.onclick = async () => {
+          setLabel("Instaluji aktualizaci…");
+          try {
+            if ("serviceWorker" in navigator) {
+              const reg = await navigator.serviceWorker.getRegistration();
+              if (reg) await reg.update();
+              if (reg && reg.waiting) reg.waiting.postMessage({ type: "SKIP_WAITING" });
+              else location.reload();
+            } else location.reload();
+          } catch { location.reload(); }
+        };
+      } else {
+        setLabel("Aktuální verze " + CURRENT_VERSION);
+        button.classList.remove("update-available");
+        if (manual) setTimeout(() => setLabel("Zkontrolovat aktualizace"), 3500);
+      }
+    } catch (error) {
+      setLabel(location.protocol === "file:" ? "Otevři online verzi webu" : "Kontrola se nezdařila");
+      if (manual) console.warn("Roblox Toolkit update check:", error);
+    } finally { checking = false; }
+  }
+  button.addEventListener("click", () => checkForUpdates(true));
+  checkForUpdates(false);
+  setInterval(() => checkForUpdates(false), 5 * 60 * 1000);
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.addEventListener("controllerchange", () => location.reload());
+  }
+})();
