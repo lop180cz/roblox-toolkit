@@ -256,7 +256,14 @@ function renderToolLabels(){
  document.querySelectorAll("[data-cs][data-en]").forEach(el=>{
   const value=language==="en"?el.dataset.en:el.dataset.cs;
   if(el.tagName==="INPUT"||el.tagName==="TEXTAREA")el.placeholder=value;
-  else el.textContent=value;
+  else {
+   const control=el.querySelector("input,select,textarea");
+   if(control){
+    const firstText=[...el.childNodes].find(node=>node.nodeType===3);
+    if(firstText)firstText.nodeValue=value+" ";
+    else el.insertBefore(document.createTextNode(value+" "),control);
+   } else el.textContent=value;
+  }
  });
  const search=document.getElementById("apiSearch");
  if(search)search.placeholder=language==="en"?"Search Players, Part, Humanoid...":"Hledat například Players, Part, Humanoid...";
@@ -384,7 +391,7 @@ function applyLanguage(){
  document.getElementById("languageButton").textContent=language.toUpperCase();
  document.getElementById("languageSelect").value=language;
  const active=document.querySelector(".nav-item.active");if(active)document.getElementById("pageName").textContent=active.innerText.trim();
- renderStats();renderExamples(document.getElementById("scriptSearch").value);renderFavorites();renderToolLabels();
+ renderStats();renderExamples(document.getElementById("scriptSearch").value);renderFavorites();renderToolLabels();renderApi(document.getElementById("apiSearch").value);
 }
 function showPage(name){
  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===`page-${name}`));
@@ -564,7 +571,7 @@ const apiItems=[
 {name:"RemoteEvent",kind:"Class",desc:"Posílá zprávy mezi klientem a serverem. Server musí ověřovat požadavky klienta.",code:'-- Client\nRemoteEvent:FireServer("Hello")\n\n-- Server\nRemoteEvent.OnServerEvent:Connect(function(player, message)\n    print(player.Name, message)\nend)'},
 {name:"ProximityPrompt",kind:"Class",desc:"Umožní hráči aktivovat objekt zblízka klávesou nebo tlačítkem.",code:'local prompt = Instance.new("ProximityPrompt")\nprompt.ActionText = "Otevřít"\nprompt.ObjectText = "Dveře"\nprompt.Parent = workspace.Door'}
 ];
-function renderApi(query=""){const host=document.getElementById("apiExplorer");if(!host)return;host.innerHTML="";const items=apiItems.filter(x=>(x.name+" "+x.kind+" "+x.desc).toLowerCase().includes(query.toLowerCase()));if(!items.length){host.textContent="Nic jsme nenašli.";return;}items.forEach(item=>{const card=document.createElement("article");card.className="api-card panel";const top=document.createElement("div");top.className="api-card-top";const title=document.createElement("strong");title.textContent=item.name;const tag=document.createElement("span");tag.className="pill";tag.textContent=item.kind;top.append(title,tag);const desc=document.createElement("p");desc.textContent=item.desc;const guide=document.createElement("p");guide.className="api-guide";guide.textContent=item.name==="Part"?"Umístění: Part obvykle vytvoř ve Workspace. Script pro tento díl vlož přímo dovnitř Partu. Barvy RGB: (255,0,0) červená; (0,255,0) zelená; (0,0,255) modrá; (255,255,0) žlutá; (255,255,255) bílá; (0,0,0) černá. Každé číslo je 0 až 255.":item.name==="ServerScriptService"?"Sem patří obyčejné Script pro server.":item.name==="Workspace"?"Sem patří herní svět, například Part a Model. Skript může být vložen přímo do Partu.":item.name==="ReplicatedStorage"?"Sem patří sdílené objekty, například RemoteEvent.":item.name==="Humanoid"?"Najdeš ho uvnitř postavy. Řídí zdraví, rychlost a další vlastnosti postavy.":item.kind==="Service"?"Služba se získává pomocí game:GetService(). Vyber umístění skriptu podle toho, zda jde o Script nebo LocalScript.":"Třída popisuje typ objektu. Instance.new vytvoří objekt a Parent určuje, kam se vloží.";const pre=document.createElement("pre");const code=document.createElement("code");code.textContent=item.code;pre.appendChild(code);const copy=document.createElement("button");copy.className="secondary-button small";copy.textContent="Kopírovat ukázku";copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(item.code);copy.textContent="Zkopírováno ✓";setTimeout(()=>copy.textContent="Kopírovat ukázku",1800)}catch{copy.textContent="Kopírování selhalo"}});card.append(top,desc,guide,pre,copy);host.appendChild(card)})}
+function renderApi(query=""){const host=document.getElementById("apiExplorer");if(!host)return;host.innerHTML="";const items=apiItems.filter(x=>(x.name+" "+x.kind+" "+x.desc).toLowerCase().includes(query.toLowerCase()));if(!items.length){host.textContent=language==="en"?"No results found.":"Nic jsme nenašli.";return;}items.forEach(item=>{const card=document.createElement("article");card.className="api-card panel";const top=document.createElement("div");top.className="api-card-top";const title=document.createElement("strong");title.textContent=item.name;const tag=document.createElement("span");tag.className="pill";tag.textContent=language==="en"?item.kind:(item.kind==="Service"?"Služba":"Třída");top.append(title,tag);const desc=document.createElement("p");desc.textContent=item.desc;const guide=document.createElement("p");guide.className="api-guide";guide.textContent=item.name==="Part"?"Umístění: Part obvykle vytvoř ve Workspace. Script pro tento díl vlož přímo dovnitř Partu. Barvy RGB: (255,0,0) červená; (0,255,0) zelená; (0,0,255) modrá; (255,255,0) žlutá; (255,255,255) bílá; (0,0,0) černá. Každé číslo je 0 až 255.":item.name==="ServerScriptService"?"Sem patří obyčejné Script pro server.":item.name==="Workspace"?"Sem patří herní svět, například Part a Model. Skript může být vložen přímo do Partu.":item.name==="ReplicatedStorage"?"Sem patří sdílené objekty, například RemoteEvent.":item.name==="Humanoid"?"Najdeš ho uvnitř postavy. Řídí zdraví, rychlost a další vlastnosti postavy.":item.kind==="Service"?"Služba se získává pomocí game:GetService(). Vyber umístění skriptu podle toho, zda jde o Script nebo LocalScript.":"Třída popisuje typ objektu. Instance.new vytvoří objekt a Parent určuje, kam se vloží.";const pre=document.createElement("pre");const code=document.createElement("code");code.textContent=item.code;pre.appendChild(code);const copy=document.createElement("button");copy.className="secondary-button small";copy.textContent="Kopírovat ukázku";copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(item.code);copy.textContent="Zkopírováno ✓";setTimeout(()=>copy.textContent="Kopírovat ukázku",1800)}catch{copy.textContent="Kopírování selhalo"}});card.append(top,desc,guide,pre,copy);host.appendChild(card)})}
 document.getElementById("apiSearch").addEventListener("input",e=>renderApi(e.target.value));
 renderApi();renderFavorites();setupDeveloperTools();renderToolLabels();
 document.getElementById("copyCode").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(selectedExample.code);document.getElementById("copyMessage").textContent=t("copied")}catch{document.getElementById("copyMessage").textContent=t("copyFailed")}});
@@ -574,7 +581,7 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http"))addEvent
 
 // ROBLOX TOOLKIT ONE-CLICK ONLINE UPDATER
 (() => {
-  const CURRENT_VERSION = "0.6.3";
+  const CURRENT_VERSION = "0.7.0";
   const VERSION_URL = "./version.json";
   const button = document.getElementById("updateButton");
   const label = document.getElementById("updateLabel");
