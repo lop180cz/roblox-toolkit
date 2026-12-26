@@ -170,11 +170,12 @@ let activeLibraryCategory="All";
 function renderExamples(query=""){
  const host=document.getElementById("scriptItems");host.innerHTML="";
  const categories=["All",...new Set(examples.map(s=>s.category||"Basics"))];
+ const categoryNamesCS={"All":"Vše","Interaction":"Interakce","Animation":"Animace","Effects":"Efekty","Audio":"Zvuk","GUI":"Uživatelské rozhraní","Player":"Hráč","Items":"Předměty","World":"Svět","Game Systems":"Herní systémy","NPC":"NPC","Data":"Data","Code Basics":"Základy kódu","Networking":"Komunikace","Camera":"Kamera","Building":"Stavění"};
  const bar=document.getElementById("libraryCategories");
  if(bar){
   bar.innerHTML="";
   categories.forEach(category=>{
-   const b=document.createElement("button");b.type="button";b.className="category-chip"+(activeLibraryCategory===category?" active":"");b.textContent=category==="All"?(language==="en"?"All":"Vše"):category;
+   const b=document.createElement("button");b.type="button";b.className="category-chip"+(activeLibraryCategory===category?" active":"");b.textContent=language==="en"?category:(categoryNamesCS[category]||category);
    b.addEventListener("click",()=>{activeLibraryCategory=category;renderExamples(document.getElementById("scriptSearch").value)});bar.appendChild(b);
   });
  }
@@ -243,7 +244,7 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http"))addEvent
 
 // ROBLOX TOOLKIT ONE-CLICK ONLINE UPDATER
 (() => {
-  const CURRENT_VERSION = "0.6.0";
+  const CURRENT_VERSION = "0.6.1";
   const VERSION_URL = "./version.json";
   const button = document.getElementById("updateButton");
   const label = document.getElementById("updateLabel");
