@@ -1,5 +1,5 @@
 {
-  "version": "0.5.0",
+  "version": "0.5.1",
   "releaseDate": "2026-12-26",
-  "notes": "Podrobné návody pro každý příklad: Script vs LocalScript, umístění v Exploreru, postup vložení a vysvětlení hodnot a RGB barev."
+  "notes": "English translations added to all script setup guides, including Explorer locations, steps and editable values."
 }
