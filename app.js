@@ -372,6 +372,37 @@ function localizedWhere(s){
  }
  if(s.whereEn) return s.whereEn;
  let value=s.whereCs||s.where||"ServerScriptService";
+ const exactEnglish={
+  "Do LocalScriptu v ScreenGui; vytvoř tlačítka a panely se shodnými názvy":"Inside a LocalScript in a ScreenGui; create buttons and panels with matching names",
+  "Do Frame obsahujícího TextBox nebo TextLabel jménem ValueLabel a UI element posuvníku":"Inside a Frame containing a TextBox or TextLabel named ValueLabel and a slider UI element",
+  "Do Frame s vnitřním Frame jménem Fill":"Inside a Frame with an inner Frame named Fill",
+  "StarterPlayer → StarterPlayerScripts; v PlayerGui vytvoř ScreenGui s Frame jménem HealthFill":"StarterPlayer → StarterPlayerScripts; create a ScreenGui in PlayerGui with a Frame named HealthFill",
+  "StarterPlayer → StarterPlayerScripts; ScreenGui s Frame StaminaFill":"StarterPlayer → StarterPlayerScripts; ScreenGui with a Frame named StaminaFill",
+  "StarterPlayer → StarterPlayerScripts; RemoteEvent RequestDoubleJump v ReplicatedStorage a serverový skript":"StarterPlayer → StarterPlayerScripts; RemoteEvent RequestDoubleJump in ReplicatedStorage and a server script",
+  "StarterPlayer → StarterPlayerScripts; ScreenGui s tlačítkem a panelem":"StarterPlayer → StarterPlayerScripts; ScreenGui with a button and a panel",
+  "Inside a Frame, který chceš přesouvat":"Inside the Frame you want to drag",
+  "StarterPlayer → StarterPlayerScripts; objekt označ tagem HighlightTarget":"StarterPlayer → StarterPlayerScripts; tag the object HighlightTarget",
+  "StarterPlayer → StarterPlayerScripts; vytvoř ScreenGui jménem ClickEffects":"StarterPlayer → StarterPlayerScripts; create a ScreenGui named ClickEffects",
+  "Do LocalScriptu uvnitř ScreenGui; Frame pojmenuj Main":"Inside a LocalScript in a ScreenGui; name the Frame Main",
+  "Do TextButton v ScreenGui; TextLabel jménem NameText":"Inside a TextButton in a ScreenGui; TextLabel named NameText",
+  "Do LocalScriptu v ScreenGui; TextBox jménem VolumeInput":"Inside a LocalScript in a ScreenGui; TextBox named VolumeInput",
+  "ServerScriptService; ve službě Teams vytvoř týmy Red a Blue":"ServerScriptService; create Red and Blue teams in the Teams service",
+  "Dovnitř ukotveného Partu dveří; vlož ProximityPrompt do stejného Partu":"Inside an anchored door Part; insert a ProximityPrompt into the same Part",
+  "ServerScriptService; Tool jménem StarterTool vlož do ServerStorage":"ServerScriptService; put a Tool named StarterTool in ServerStorage",
+  "ServerScriptService; dočasné objekty ukládej do Workspace.Temporary":"ServerScriptService; store temporary objects in Workspace.Temporary",
+  "ServerScriptService; hra musí být publikovaná a DataStore povolený pro testy":"ServerScriptService; publish the experience and enable DataStore access for testing",
+  "ServerScriptService; NPC model ulož do ServerStorage pod názvem NPCTemplate":"ServerScriptService; store the NPC model in ServerStorage as NPCTemplate",
+  "ServerScriptService; NPC Model jménem Guard a Part Destination ve Workspace":"ServerScriptService; NPC Model named Guard and a Part named Destination in Workspace",
+  "ServerScriptService; vytvoř neviditelné hraniční Party ve Workspace":"ServerScriptService; create invisible boundary Parts in Workspace",
+  "ServerScriptService; TextLabel nelze měnit přímo serverem – použij RemoteEvent":"ServerScriptService; a TextLabel cannot be changed directly from the server – use a RemoteEvent",
+  "Dovnitř neškodného dekorativního Partu ve Workspace":"Inside a harmless decorative Part in Workspace",
+  "ServerScriptService; vytvoř Folder Checkpoints ve Workspace s očíslovanými Party":"ServerScriptService; create a Folder named Checkpoints in Workspace with numbered Parts",
+  "ServerScriptService; světla pojmenuj NightLight a ulož do složky Workspace.Lights":"ServerScriptService; name the lights NightLight and place them in Workspace.Lights",
+  "ServerScriptService; hráč má leaderstats Coins a Part ve Workspace s názvem RewardPart":"ServerScriptService; the player needs leaderstats Coins and a Part named RewardPart in Workspace",
+  "Dovnitř Partu dveří; ProximityPrompt a serverový atribut CanOpen":"Inside the door Part; add a ProximityPrompt and the server-side CanOpen attribute",
+  "ServerScriptService; složka Workspace.Generated":"ServerScriptService; folder Workspace.Generated"
+ };
+ if(exactEnglish[value]) return exactEnglish[value];
  const replacements=[
  ["Dovnitř ukotveného Partu ve Workspace","Inside an anchored Part in Workspace"],
  ["Dovnitř rychlostní podložky (Part) ve Workspace","Inside a speed pad Part in Workspace"],
