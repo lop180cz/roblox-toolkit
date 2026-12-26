@@ -410,7 +410,7 @@ function renderExampleGuide(s){
  const steps=d.steps|| (language==="en"?enSteps:csSteps);
  const title=language==="en"?"How to install and use this example":"Jak skript vložit a použít";
  const where=localizedWhere(s);
- const values=language==="en"?(s.valuesEn||"Edit the constants and object names near the top of the code. Keep server-side checks for important game data."):(s.valuesCs||s.values||"Uprav hodnoty a názvy objektů v horní části kódu. Důležité herní hodnoty vždy ověřuj na serveru.");
+ const values=language==="en"?(d.values||s.valuesEn||"Edit the constants and object names near the top of the code. Keep server-side checks for important game data."):(d.values||s.valuesCs||s.values||"Uprav hodnoty a názvy objektů v horní části kódu. Důležité herní hodnoty vždy ověřuj na serveru.");
  host.innerHTML="";
  const add=(tag,cls,txt)=>{const el=document.createElement(tag);el.className=cls;el.textContent=txt;host.appendChild(el);return el};
  add("h3","",language==="en"?title:"Jak skript vložit a použít");
