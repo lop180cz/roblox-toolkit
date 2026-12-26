@@ -1,31 +1,36 @@
-ROBLOX TOOLKIT 0.2.0
---------------------
-Novinky:
-- Leaderstats Editor
-- Přidávání, přejmenování a mazání statistik
-- Typy IntValue, NumberValue, StringValue a BoolValue
-- Viditelné statistiky v leaderstats
-- Skryté statistiky v PlayerData
-- Generování serverového Lua skriptu
-- Volitelné ukládání přes DataStoreService
-- Automatické ukládání, načítání a ukládání při odchodu hráče
-- Čeština / angličtina
+ROBLOX TOOLKIT 0.3.0
+====================
 
-SPUŠTĚNÍ:
-1. Rozbal ZIP.
-2. Otevři složku ve VS Code.
-3. Otevři index.html přes Live Server.
+NOVINKY 0.3.0
+- Online kontrola dostupnosti nové verze.
+- Verze aplikace se kontroluje přes version.json.
+- Verzionovaná cache Service Workeru pro webovou instalaci.
+- Aktualizace se načítají z GitHub Pages bez ručního stahování ZIPu.
 
-POUŽITÍ V ROBLOX STUDIU:
-1. V editoru nastav statistiky.
-2. Klikni na Vygenerovat Lua skript.
-3. Zkopíruj kód.
-4. V Roblox Studiu vlož nový Script do ServerScriptService.
-5. Hru publikuj. Pro testování DataStore v Studiu zapni Game Settings > Security > Enable Studio Access to API Services.
+FUNKCE
+- Leaderstats Editor: IntValue, NumberValue, StringValue, BoolValue.
+- Viditelné a skryté statistiky.
+- Generování serverového Lua skriptu.
+- Volitelné ukládání přes DataStoreService.
+- Čeština / angličtina.
+- Knihovna ukázkových skriptů.
 
-DŮLEŽITÉ:
-- Roblox zobrazuje statistiky jen z Folderu pojmenovaného přesně "leaderstats".
-- Skryté statistiky se vytváří ve složce PlayerData na serveru a nejsou v player listu.
-- Skript je generátor základního vzoru. Před nasazením do živé hry ho otestuj.
-- DataStore má limity a SetAsync může při souběžném ukládání přepsat novější data; pro pokročilou produkční hru lze později přidat UpdateAsync, retry/backoff a session locking.
-- Jde o frontend bez účtů, databáze webu a plateb.
+ZAPNUTÍ WEBU
+1. Otevři repository: https://github.com/lop180cz/roblox-toolkit
+2. Jdi do Settings > Pages.
+3. V části Build and deployment nastav Source na GitHub Actions.
+4. Otevři Actions a počkej na dokončení workflow "Deploy Roblox Toolkit to GitHub Pages".
+5. Web bude dostupný na:
+   https://lop180cz.github.io/roblox-toolkit/
+
+AKTUALIZACE
+- Další změny se nahrají do větve main.
+- GitHub Actions automaticky znovu nasadí web.
+- Online kontrola v aplikaci zjišťuje version.json.
+- Uživatelé musí web otevřít přes HTTPS GitHub Pages; samotný soubor file:// nepodporuje Service Worker ani plnohodnotné online aktualizace.
+
+DŮLEŽITÉ PRO ROBLOX STUDIO
+1. Vlož vygenerovaný kód jako Script do ServerScriptService.
+2. Pro DataStore publikuj hru a povol Game Settings > Security > Enable Studio Access to API Services pro testování.
+3. Roblox zobrazuje statistiky pouze ze složky pojmenované přesně leaderstats.
+4. DataStore vzor je potřeba otestovat před nasazením do živé hry.
