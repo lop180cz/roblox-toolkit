@@ -4,6 +4,12 @@ workspace:"PRACOVNÍ PROSTOR",home:"Přehled",library:"Knihovna",tools:"Nástroj
 en:{
 workspace:"WORKSPACE",home:"Dashboard",library:"Library",tools:"Tools",favorites:"Favorites",settings:"Settings",freePlan:"Free account",allSystems:"All systems normal",upgrade:"Go Pro ↗",creatorWorkspace:"YOUR CREATOR WORKSPACE",heroTitle:"Create more.",heroAccent:"Skip the busywork.",heroText:"One place for Roblox development, useful tools and your own scripts. This is just the beginning.",openEditor:"Open Leaderstats Editor",exploreLibrary:"Explore library",quickAccess:"QUICK ACCESS",startHere:"Start here",leaderstatsDesc:"Build stats and data saving without writing everything by hand.",scriptLibrary:"Script library",scriptLibraryDesc:"Examples and useful code in one place.",devTools:"Developer tools",devToolsDesc:"Small helpers for your everyday workflow.",buildingTogether:"This is only the beginning.",buildingText:"We will build the platform step by step. New features will follow your ideas.",editorIntro:"Configure stats, visibility and saving. Then generate a complete server-side Lua script.",configuration:"CONFIGURATION",statsSettings:"Statistics settings",folderName:"Visible folder name",folderHint:"For Roblox to show stats in the player list, the folder must be named exactly leaderstats.",enableSaving:"Save data",enableSavingHint:"Load and save stats using DataStoreService",storeName:"DataStore name",autosave:"Autosave interval (seconds)",addDefault:"Create stats on first join",addDefaultHint:"Default values used when the player has no saved data",generateCode:"Generate Lua script →",yourStats:"YOUR STATS",statistics:"Statistics",addStat:"Add statistic",statName:"Name",type:"Type",defaultValue:"Default value",visibility:"Visibility",visibilityNote:"Visible stats are created inside leaderstats. Hidden stats are stored in PlayerData and do not appear in the Roblox player list.",generatedScript:"Generated script",copyCode:"Copy code",studioSetupTitle:"Before using in Roblox Studio",studioSetupText:"Insert the script as a Script inside ServerScriptService. Publish the game and enable Studio Access to API Services in Game Settings → Security for Studio testing. Test DataStores carefully; test and live data may be separate.",libraryIntro:"Browse example scripts. Select an item to view its code.",searchPlaceholder:"Search scripts...",toolsIntro:"A home for future developer utilities.",comingSoon:"In development – coming soon.",favoritesIntro:"Your saved scripts and tools will appear here.",nothingSaved:"Nothing here yet",nothingSavedDesc:"Your saved favorites will appear here once that feature is added.",settingsIntro:"Adjust the basic platform settings.",languageSetting:"Interface language",languageDesc:"Choose the language you want to use.",about:"About",madeForCreators:"Made for creators.",copied:"Code copied!",copyFailed:"Could not copy the code.",noResults:"No results found.",chooseScript:"Choose a script",visible:"Visible",hidden:"Hidden",remove:"Remove",newStat:"New stat",visibleFolder:"Visible folder",hiddenFolder:"Hidden folder",needStat:"Add at least one statistic.",invalidName:"Use a folder name without spaces or special characters.",storeRequired:"Enter a DataStore name.",generated:"Script generated."}
 };
+nst translations = {
+cs:{
+workspace:"PRACOVNÍ PROSTOR",home:"Přehled",library:"Knihovna",tools:"Nástroje",favorites:"Oblíbené",settings:"Nastavení",freePlan:"Bezplatný účet",allSystems:"Vše běží",upgrade:"Pro verze ↗",creatorWorkspace:"TVŮJ TVŮRČÍ PROSTOR",heroTitle:"Vytvářej víc.",heroAccent:"Bez zbytečné práce.",heroText:"Jedno místo pro Roblox vývoj, užitečné nástroje a vlastní skripty. Tohle je začátek.",openEditor:"Otevřít Leaderstats Editor",exploreLibrary:"Prozkoumat knihovnu",quickAccess:"RYCHLÝ PŘÍSTUP",startHere:"Začni tady",leaderstatsDesc:"Vytvářej statistiky a ukládání dat bez ručního psaní.",scriptLibrary:"Knihovna skriptů",scriptLibraryDesc:"Ukázky a užitečné kódy na jednom místě.",devTools:"Vývojářské nástroje",devToolsDesc:"Malé pomocníky pro každodenní práci.",buildingTogether:"Tohle je teprve začátek.",buildingText:"Platformu budeme stavět postupně. Další funkce přibudou podle tvých nápadů.",editorIntro:"Nastav statistiky, viditelnost a ukládání. Potom vygeneruj hotový serverový Lua skript.",configuration:"NASTAVENÍ",statsSettings:"Nastavení statistik",folderName:"Název viditelné složky",folderHint:"Aby Roblox zobrazoval statistiky v hráčském leaderboardu, složka se musí jmenovat přesně leaderstats.",enableSaving:"Ukládat data",enableSavingHint:"Načíst a uložit statistiky přes DataStoreService",storeName:"Název DataStore",autosave:"Automatické ukládání (sekundy)",addDefault:"Vytvořit statistiky při prvním připojení",addDefaultHint:"Výchozí hodnoty použité, pokud hráč nemá uložená data",generateCode:"Vygenerovat Lua skript →",yourStats:"TVOJE STATISTIKY",statistics:"Statistiky",addStat:"Přidat statistiku",statName:"Název",type:"Typ",defaultValue:"Výchozí hodnota",visibility:"Viditelnost",visibilityNote:"Viditelné statistiky se vytvoří ve složce leaderstats. Skryté statistiky se uloží do PlayerData a nebudou v Roblox leaderboardu.",generatedScript:"Vygenerovaný skript",copyCode:"Kopírovat kód",studioSetupTitle:"Před použitím v Roblox Studiu",studioSetupText:"Vlož skript jako Script do ServerScriptService. Hru publikuj a v Game Settings → Security povol Enable Studio Access to API Services pro testování v Studiu. DataStore testuj opatrně; testovací a živá data mohou být oddělená.",libraryIntro:"Přehled ukázkových skriptů. Vyber položku a zobraz její kód.",searchPlaceholder:"Hledat skript...",toolsIntro:"Základní místo pro budoucí vývojářské pomocníky.",comingSoon:"Připravujeme – brzy přidáme.",favoritesIntro:"Tady budou tvoje uložené skripty a nástroje.",nothingSaved:"Zatím tu nic není",nothingSavedDesc:"Až přidáme ukládání oblíbených položek, najdeš je tady.",settingsIntro:"Uprav si základní nastavení platformy.",languageSetting:"Jazyk rozhraní",languageDesc:"Vyber jazyk, ve kterém chceš platformu používat.",about:"O projektu",madeForCreators:"Vytvořeno pro tvůrce.",copied:"Kód zkopírován!",copyFailed:"Kopírování se nepodařilo.",noResults:"Nic jsme nenašli.",chooseScript:"Vyber skript",visible:"Viditelné",hidden:"Skryté",remove:"Odebrat",newStat:"Nová statistika",visibleFolder:"Viditelná složka",hiddenFolder:"Skrytá složka",needStat:"Přidej alespoň jednu statistiku.",invalidName:"Použij název složky bez mezer a speciálních znaků.",storeRequired:"Zadej název DataStore.",generated:"Skript byl vygenerován."},
+en:{
+workspace:"WORKSPACE",home:"Dashboard",library:"Library",tools:"Tools",favorites:"Favorites",settings:"Settings",freePlan:"Free account",allSystems:"All systems normal",upgrade:"Go Pro ↗",creatorWorkspace:"YOUR CREATOR WORKSPACE",heroTitle:"Create more.",heroAccent:"Skip the busywork.",heroText:"One place for Roblox development, useful tools and your own scripts. This is just the beginning.",openEditor:"Open Leaderstats Editor",exploreLibrary:"Explore library",quickAccess:"QUICK ACCESS",startHere:"Start here",leaderstatsDesc:"Build stats and data saving without writing everything by hand.",scriptLibrary:"Script library",scriptLibraryDesc:"Examples and useful code in one place.",devTools:"Developer tools",devToolsDesc:"Small helpers for your everyday workflow.",buildingTogether:"This is only the beginning.",buildingText:"We will build the platform step by step. New features will follow your ideas.",editorIntro:"Configure stats, visibility and saving. Then generate a complete server-side Lua script.",configuration:"CONFIGURATION",statsSettings:"Statistics settings",folderName:"Visible folder name",folderHint:"For Roblox to show stats in the player list, the folder must be named exactly leaderstats.",enableSaving:"Save data",enableSavingHint:"Load and save stats using DataStoreService",storeName:"DataStore name",autosave:"Autosave interval (seconds)",addDefault:"Create stats on first join",addDefaultHint:"Default values used when the player has no saved data",generateCode:"Generate Lua script →",yourStats:"YOUR STATS",statistics:"Statistics",addStat:"Add statistic",statName:"Name",type:"Type",defaultValue:"Default value",visibility:"Visibility",visibilityNote:"Visible stats are created inside leaderstats. Hidden stats are stored in PlayerData and do not appear in the Roblox player list.",generatedScript:"Generated script",copyCode:"Copy code",studioSetupTitle:"Before using in Roblox Studio",studioSetupText:"Insert the script as a Script inside ServerScriptService. Publish the game and enable Studio Access to API Services in Game Settings → Security for Studio testing. Test DataStores carefully; test and live data may be separate.",libraryIntro:"Browse example scripts. Select an item to view its code.",searchPlaceholder:"Search scripts...",toolsIntro:"A home for future developer utilities.",comingSoon:"In development – coming soon.",favoritesIntro:"Your saved scripts and tools will appear here.",nothingSaved:"Nothing here yet",nothingSavedDesc:"Your saved favorites will appear here once that feature is added.",settingsIntro:"Adjust the basic platform settings.",languageSetting:"Interface language",languageDesc:"Choose the language you want to use.",about:"About",madeForCreators:"Made for creators.",copied:"Code copied!",copyFailed:"Could not copy the code.",noResults:"No results found.",chooseScript:"Choose a script",visible:"Visible",hidden:"Hidden",remove:"Remove",newStat:"New stat",visibleFolder:"Visible folder",hiddenFolder:"Hidden folder",needStat:"Add at least one statistic.",invalidName:"Use a folder name without spaces or special characters.",storeRequired:"Enter a DataStore name.",generated:"Script generated."}
+};
 const examples=[
 {name:"Simple Leaderstats",code:`game.Players.PlayerAdded:Connect(function(player)\n    local leaderstats = Instance.new("Folder")\n    leaderstats.Name = "leaderstats"\n    leaderstats.Parent = player\n\n    local coins = Instance.new("IntValue")\n    coins.Name = "Coins"\n    coins.Value = 0\n    coins.Parent = leaderstats\nend)`},
 {name:"Part Color Changer",code:`local part = workspace.Part\npart.Color = Color3.fromRGB(255, 0, 0)`},
@@ -244,6 +250,56 @@ const examples=[
 {"name":"Zone Enter Message","nameCs":"Zobrazení zprávy při vstupu do oblasti","type":"Script","category":"Interakce","where":"Dovnitř Partu oblasti; RemoteEvent ZoneMessage v ReplicatedStorage","whereCs":"Dovnitř Partu oblasti; RemoteEvent ZoneMessage v ReplicatedStorage","code":"local zone = script.Parent\nlocal event = game:GetService(\"ReplicatedStorage\"):WaitForChild(\"ZoneMessage\")\nlocal cooldown = {}\nzone.Touched:Connect(function(hit)\n    local player = game:GetService(\"Players\"):GetPlayerFromCharacter(hit.Parent)\n    if not player or cooldown[player] then return end\n    cooldown[player] = true\n    event:FireClient(player, \"Vstoupil jsi do nové oblasti!\")\n    task.delay(3, function() cooldown[player] = nil end)\nend)","values":"Klient musí zobrazit text po přijetí RemoteEventu."},
 {"name":"Remote Data Type Check","nameCs":"Základní serverová kontrola typu dat","type":"Script","category":"Bezpečnost hry","where":"ServerScriptService; RemoteEvent SubmitText v ReplicatedStorage","whereCs":"ServerScriptService; RemoteEvent SubmitText v ReplicatedStorage","code":"local event = game:GetService(\"ReplicatedStorage\"):WaitForChild(\"SubmitText\")\nevent.OnServerEvent:Connect(function(player, value)\n    if typeof(value) ~= \"string\" then return end\n    if #value > 80 then return end\n    value = value:gsub(\"[%c]\", \"\")\n    print(\"Ověřený text od\", player.Name, value)\nend)","values":"Kontroluje typ a délku dat. Pro chat a uživatelský text použij také vhodné filtrování Robloxu."}
 ];
+
+const legacyNamesCS = {
+"Simple Leaderstats":"Základní statistiky hráče","Part Color Changer":"Změna barvy dílu","Player WalkSpeed":"Rychlost chůze hráče","Kill Brick":"Zabijácký díl","Speed Pad":"Rychlostní podložka","Coin Pickup":"Sbírání mincí","Checkpoint":"Kontrolní bod","Open Door with ProximityPrompt":"Otevření dveří pomocí výzvy",
+"Click Detector":"Detektor kliknutí","Touch Counter":"Počítadlo dotyků","Animated Door":"Animované dveře","Rotating Part":"Otáčející se díl","Floating Part":"Vznášející se díl","Color Cycling Part":"Díl měnící barvy","Particle Burst":"Výbuch částic","Play Sound on Touch":"Zvuk při dotyku","Button GUI":"Tlačítko v GUI","Toggle GUI Panel":"Přepínání panelu","Update Text Label":"Změna textového popisku","Sprint System":"Systém běhu","Jump Boost Pad":"Odrazová podložka","Heal Pad":"Léčivá podložka","Damage Zone":"Zóna poškození","Team Assignment":"Přiřazení týmu","Give Tool on Spawn":"Nástroj při objevení","Tool Activated Message":"Zpráva při použití nástroje","Moving Platform":"Pohyblivá plošina","Fade Out Part":"Postupné mizení dílu","Day and Night Cycle":"Cyklus dne a noci","Change Atmosphere":"Změna atmosféry","Spawn Location Setup":"Nastavení místa objevení","Round Timer":"Časovač kola","Random Item Selector":"Náhodný výběr předmětu","Simple Quest Attribute":"Atribut úkolu","NPC Proximity Dialogue":"Rozhovor s postavou NPC","NPC Look at Player":"NPC sleduje hráče","Save Player Coins (Basic)":"Základní ukládání mincí","ModuleScript Example":"Ukázkový ModuleScript","Use a ModuleScript":"Použití ModuleScriptu","RemoteEvent Client to Server":"RemoteEvent: klient → server","ProximityPrompt Door (Animated)":"Animované dveře s výzvou","Billboard Player Name":"Jméno hráče nad postavou","Create Part with Script":"Vytvoření dílu skriptem","Highlight Character":"Zvýraznění postavy","Simple Leaderboard Rank":"Jednoduchá hodnost v žebříčku","Anti-Fall Reset Zone":"Záchranná zóna pod mapou","Random Spawn Position":"Náhodné místo objevení","Teleport Pad":"Teleportační podložka","Toggle Point Light":"Přepínač bodového světla","Collect Star":"Sbírání hvězdy","Invisible Bridge":"Neviditelný most","Proximity Coin Reward":"Odměna za přiblížení","Hide GUI with Escape":"Skrytí GUI klávesou Escape","GUI Countdown":"Odpočet v GUI","Random Color Button":"Tlačítko s náhodnou barvou","Camera Field of View":"Zorné pole kamery","Local Notification":"Místní oznámení","Character Spawn Sparkles":"Jiskry při objevení postavy","Player Join Message":"Zpráva při připojení hráče","Set Player Attribute":"Nastavení atributu hráče","Create Explosion Effect":"Vytvoření vizuálního efektu","Billboard Health Display":"Zobrazení zdraví nad postavou","Timed Disappearing Platform":"Mizící plošina s časovačem","Reset Character Button":"Tlačítko pro obnovení postavy","Object Cleanup Timer":"Časovač odstranění objektu","Randomized Spawn Color":"Náhodná barva dílu","Simple Click Counter GUI":"Počítadlo kliknutí v GUI"
+};
+const categoryNames = {
+"Interaction":["Interakce","Interaction"],"Animation":["Animace","Animation"],"Effects":["Efekty","Effects"],"Audio":["Zvuk","Audio"],"GUI":["Uživatelské rozhraní","User interface"],"Player":["Hráč","Player"],"Items":["Předměty","Items"],"World":["Svět","World"],"Game Systems":["Herní systémy","Game systems"],"NPC":["Postavy NPC","NPC"],"Data":["Ukládání dat","Data storage"],"Code Basics":["Základy programování","Coding basics"],"Networking":["Komunikace","Networking"],"Building":["Stavění","Building"],"Camera":["Kamera","Camera"],"Základy kódu":["Základy programování","Coding basics"],"Bezpečnost hry":["Zabezpečení hry","Game security"],"Obchod":["Obchod","Shop"],"Výkon":["Výkon","Performance"],"Předměty":["Předměty","Items"],"Uživatelské rozhraní":["Uživatelské rozhraní","User interface"],"Animace":["Animace","Animation"],"Efekty":["Efekty","Effects"],"Zvuk":["Zvuk","Audio"],"Herní systémy":["Herní systémy","Game systems"],"Hráč":["Hráč","Player"],"Svět":["Svět","World"],"Stavění":["Stavění","Building"],"NPC":["Postavy NPC","NPC"],"Data":["Ukládání dat","Data storage"],"Komunikace":["Komunikace","Networking"],"Interakce":["Interakce","Interaction"]
+};
+const typeNames = {
+"Script":language==="en"?"Script":"Script (server)",
+"LocalScript":language==="en"?"LocalScript":"LocalScript (hráč)",
+"ModuleScript":language==="en"?"ModuleScript":"ModuleScript (modul)"
+};
+function localizedName(s){return language==="en"?(s.nameEn||s.name):(s.nameCs||legacyNamesCS[s.name]||s.name);}
+function localizedCategory(s){const pair=categoryNames[s.category]||[s.category||"Ostatní",s.category||"Other"];return language==="en"?pair[1]:pair[0];}
+function localizedWhere(s){
+ if(language==="cs") return s.whereCs||s.where||"ServerScriptService";
+ if(s.whereEn) return s.whereEn;
+ let value=s.whereCs||s.where||"ServerScriptService";
+ const replacements=[
+ ["Dovnitř ukotveného Partu ve Workspace","Inside an anchored Part in Workspace"],
+ ["Dovnitř Partu ve Workspace","Inside a Part in Workspace"],
+ ["Dovnitř mince (Part) ve Workspace","Inside a coin Part in Workspace"],
+ ["Dovnitř cílového Partu ve Workspace","Inside the finish Part in Workspace"],
+ ["Dovnitř NPC Modelu","Inside the NPC Model"],
+ ["Dovnitř Modelu ve Workspace","Inside a Model in Workspace"],
+ ["Dovnitř dveří Part","Inside the door Part"],
+ ["Dovnitř Partu","Inside a Part"],
+ ["Do TextButton v ScreenGui","Inside a TextButton in a ScreenGui"],
+ ["Do Frame","Inside a Frame"],
+ ["Do TextLabel","Inside a TextLabel"],
+ ["Do LocalScriptu v ScreenGui","Inside a LocalScript in a ScreenGui"],
+ ["StarterPlayer → StarterPlayerScripts","StarterPlayer → StarterPlayerScripts"],
+ ["ServerScriptService","ServerScriptService"],
+ ["ReplicatedStorage","ReplicatedStorage"],
+ ["Workspace","Workspace"],
+ ["ve Workspace","in Workspace"],
+ ["ve službě Teams","in the Teams service"],
+ ["v ScreenGui","in a ScreenGui"],
+ ["v ServerStorage","in ServerStorage"],
+ ["Dovnitř","Inside"],
+ ["Vytvoř","Create"],
+ ["vytvoř","create"],
+ ["a vytvoř","and create"],
+ ["; ","; "]
+ ];
+ for(const [from,to] of replacements)value=value.replaceAll(from,to);
+ return value;
+}
+
 let language=localStorage.getItem("rt-language")||"cs", selectedExample=examples[0];
 let stats=[{name:"Coins",type:"IntValue",value:"0",visible:true},{name:"Level",type:"IntValue",value:"1",visible:true},{name:"SecretXP",type:"IntValue",value:"0",visible:false}];
 let favorites=JSON.parse(localStorage.getItem("rt-favorites")||"[]");
@@ -255,7 +311,7 @@ function applyLanguage(){
  document.getElementById("languageButton").textContent=language.toUpperCase();
  document.getElementById("languageSelect").value=language;
  const active=document.querySelector(".nav-item.active");if(active)document.getElementById("pageName").textContent=active.innerText.trim();
- renderStats();renderExamples(document.getElementById("scriptSearch").value);
+ renderStats();renderExamples(document.getElementById("scriptSearch").value);renderFavorites();renderToolLabels();
 }
 function showPage(name){
  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===`page-${name}`));
@@ -336,26 +392,44 @@ function buildScript(){
 document.getElementById("generateButton").addEventListener("click",()=>{document.getElementById("generatedCode").textContent=buildScript();document.getElementById("generatedMessage").textContent=t("generated")});
 document.getElementById("copyGenerated").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(document.getElementById("generatedCode").textContent);document.getElementById("generatedMessage").textContent=t("copied")}catch{document.getElementById("generatedMessage").textContent=t("copyFailed")}});
 let activeLibraryCategory="All";
+let activeLibraryCategory="All";
+let activeLibraryType="All";
 function renderExamples(query=""){
- const host=document.getElementById("scriptItems");host.innerHTML="";
- const categories=["All",...new Set(examples.map(s=>s.category||"Basics"))];
- const categoryNamesCS={"All":"Vše","Interaction":"Interakce","Animation":"Animace","Effects":"Efekty","Audio":"Zvuk","GUI":"Uživatelské rozhraní","Player":"Hráč","Items":"Předměty","World":"Svět","Game Systems":"Herní systémy","NPC":"NPC","Data":"Data","Code Basics":"Základy kódu","Networking":"Komunikace","Camera":"Kamera","Building":"Stavění"};
+ const host=document.getElementById("scriptItems");if(!host)return;host.innerHTML="";
+ const categories=["All",...new Set(examples.map(s=>s.category||"Other"))];
+ const typeBar=document.getElementById("libraryTypes");
+ if(typeBar){
+  typeBar.innerHTML="";
+  const types=["All","Script","LocalScript","ModuleScript"];
+  types.forEach(type=>{
+   const b=document.createElement("button");b.type="button";b.className="type-tab"+(activeLibraryType===type?" active":"");
+   b.textContent=type==="All"?(language==="en"?"All types":"Všechny typy"):type;
+   b.addEventListener("click",()=>{activeLibraryType=type;renderExamples(document.getElementById("scriptSearch").value)});typeBar.appendChild(b);
+  });
+ }
  const bar=document.getElementById("libraryCategories");
  if(bar){
   bar.innerHTML="";
   categories.forEach(category=>{
-   const b=document.createElement("button");b.type="button";b.className="category-chip"+(activeLibraryCategory===category?" active":"");b.textContent=language==="en"?category:(categoryNamesCS[category]||category);
+   const b=document.createElement("button");b.type="button";b.className="category-chip"+(activeLibraryCategory===category?" active":"");
+   b.textContent=category==="All"?(language==="en"?"All categories":"Všechny kategorie"):localizedCategory({category});
    b.addEventListener("click",()=>{activeLibraryCategory=category;renderExamples(document.getElementById("scriptSearch").value)});bar.appendChild(b);
   });
  }
  const q=query.toLowerCase();
- const found=examples.filter(s=>(activeLibraryCategory==="All"||activeLibraryCategory===(s.category||"Basics"))&&(s.name+" "+(s.category||"")+" "+s.code).toLowerCase().includes(q));
+ const found=examples.filter(s=>(activeLibraryType==="All"||s.type===activeLibraryType)&&(activeLibraryCategory==="All"||activeLibraryCategory===(s.category||"Other"))&&(localizedName(s)+" "+s.name+" "+localizedCategory(s)+" "+s.code).toLowerCase().includes(q));
  const count=document.getElementById("libraryCount");
- if(count)count.textContent=language==="en"?found.length+" of "+examples.length+" examples":found.length+" z "+examples.length+" ukázek";
+ if(count)count.textContent=language==="en"?found.length+" of "+examples.length+" scripts":found.length+" z "+examples.length+" skriptů";
  if(!found.length){host.textContent=t("noResults");return}
- found.forEach(s=>{const b=document.createElement("button");b.className="script-item";b.dataset.name=s.name;b.innerHTML='<span class="script-item-name"></span><span class="script-item-meta"></span>';b.querySelector(".script-item-name").textContent=s.name;b.querySelector(".script-item-meta").textContent=(s.category||"Basics")+" · "+(s.type||"Script");b.addEventListener("click",()=>selectExample(s));host.appendChild(b)});
+ found.forEach(s=>{
+  const b=document.createElement("button");b.className="script-item";b.dataset.name=s.name;
+  const title=document.createElement("span");title.className="script-item-name";title.textContent=localizedName(s);
+  const meta=document.createElement("span");meta.className="script-item-meta";meta.textContent=localizedCategory(s)+" · "+(s.type||"Script");
+  b.append(title,meta);b.addEventListener("click",()=>selectExample(s));host.appendChild(b);
+ });
  if(!found.includes(selectedExample))selectExample(found[0]);else selectExample(selectedExample);
 }
+
 const exampleGuides={"Simple Leaderstats":{"type":"Script (serverový)","where":"ServerScriptService","steps":["Otevři Explorer → ServerScriptService.","Klikni na + a vlož Script (ne LocalScript).","Vlož kód a spusť Play. Coins se zobrazí v seznamu hráčů."],"values":"Coins.Value = 0 je počáteční počet mincí. Název Coins musí souhlasit s názvem používaným v dalších skriptech."},"Part Color Changer":{"type":"Script (serverový)","where":"Dovnitř Partu ve Workspace","steps":["Otevři Workspace a vyber Part.","Klikni na + u Partu a vlož Script.","Pokud se Part nejmenuje Part, změň workspace.Part na jeho přesný název.","Vlož kód a spusť Play."],"values":"Color3.fromRGB(255,0,0) = červená. RGB čísla jsou vždy 0–255: (0,255,0) zelená, (0,0,255) modrá, (255,255,0) žlutá, (255,255,255) bílá, (0,0,0) černá. Měň jednotlivá čísla."},"Player WalkSpeed":{"type":"LocalScript (klientský)","where":"StarterPlayer → StarterPlayerScripts","steps":["Otevři StarterPlayer → StarterPlayerScripts.","Klikni na + a vlož LocalScript.","Vlož kód a spusť Play."],"values":"WalkSpeed = 24 určuje rychlost. Výchozí Roblox rychlost je 16. Tento příklad mění rychlost na klientovi; důležité herní hodnoty ověřuj na serveru."},"Kill Brick":{"type":"Script (serverový)","where":"Dovnitř zabijáckého Partu ve Workspace","steps":["Vyber Part, který má hráče zabít.","Vlož Script přímo dovnitř tohoto Partu.","script.Parent znamená Part, ve kterém je Script.","Spusť Play a dotkni se kostky."],"values":"Humanoid je část postavy, která řídí zdraví. humanoid.Health = 0 nastaví zdraví na nulu."},"Speed Pad":{"type":"Script (serverový)","where":"Dovnitř rychlostní podložky (Part) ve Workspace","steps":["Vytvoř Part ve Workspace.","Vlož do něj obyčejný Script.","Vlož kód a spusť Play.","Dotkni se podložky."],"values":"BOOST_SPEED = 32 určuje rychlost. BOOST_TIME = 5 určuje dobu v sekundách. Můžeš změnit obě čísla."},"Coin Pickup":{"type":"Script (serverový)","where":"Dovnitř mince (Part) ve Workspace","steps":["Vytvoř Part jako minci ve Workspace.","V hráči musí existovat leaderstats a uvnitř IntValue s názvem Coins.","Vlož Script dovnitř mince.","Spusť Play a dotkni se mince."],"values":"coins.Value += 1 přidá jednu minci. Název Coins musí přesně odpovídat názvu statistiky. coin:Destroy() minci odstraní."},"Checkpoint":{"type":"Script (serverový)","where":"Dovnitř checkpoint Partu ve Workspace","steps":["Vytvoř Part ve Workspace a pojmenuj ho třeba Checkpoint.","Vlož obyčejný Script dovnitř Partu.","Spusť Play a dotkni se checkpointu."],"values":"Tato ukázka uloží název checkpointu do atributu hráče. Sama ještě hráče po smrti nevrátí na checkpoint."},"Open Door with ProximityPrompt":{"type":"Script (serverový)","where":"Dovnitř dveří (Part) ve Workspace; ProximityPrompt musí být také uvnitř dveří","steps":["Vyber dveře (Part) ve Workspace.","Přidej do nich ProximityPrompt přes tlačítko +.","Přidej do dveří také Script.","Vlož kód. Spusť Play a přijdi ke dveřím."],"values":"Transparency 0 = neprůhledné, 1 = úplně průhledné. CanCollide false = lze projít. isOpen přepíná stav dveří."}};
 const exampleGuidesEN={
 "Simple Leaderstats":{title:"Where to put the script and how to set it up",type:"Script (server-side)",where:"ServerScriptService",steps:["Open Explorer → ServerScriptService.","Click the + button and insert a Script (not a LocalScript).","Paste the code and press Play. Coins will appear in the player list."],values:'Coins.Value = 0 sets the starting number of coins. The name "Coins" must match the name used by your other scripts.'},
@@ -369,26 +443,40 @@ const exampleGuidesEN={
 };
 function renderExampleGuide(s){
  const host=document.getElementById("exampleGuide");if(!host)return;
- const d=(language==="en"?exampleGuidesEN:exampleGuides)[s.name]||{
- title:language==="en"?"Where to put the script and how to set it up":"Kam skript vložit a jak ho nastavit",
- type:s.type||"Script",
- where:s.where||"ServerScriptService",
- steps:language==="en"?["Create the objects listed in the Explorer location.","Insert the script using the exact script type shown above.","Paste the code and press Play to test it."]:["Vytvoř objekty uvedené v umístění v Exploreru.","Vlož skript přesně uvedeného typu.","Vlož kód a spusť Play."],
- values:s.values||""
-};
+ const csSteps=[
+  "Vytvoř nebo najdi objekty uvedené v umístění v Exploreru.",
+  "Vlož přesně uvedený typ skriptu (Script, LocalScript nebo ModuleScript).",
+  "Zkontroluj názvy objektů v kódu – musí odpovídat názvům v Exploreru.",
+  "Vlož kód a spusť test přes Play. Případné chyby hledej v okně Output."
+ ];
+ const enSteps=[
+  "Create or locate the objects listed in the Explorer location.",
+  "Insert the exact script type shown (Script, LocalScript or ModuleScript).",
+  "Check that object names in the code match the names in Explorer.",
+  "Paste the code and test with Play. Check Output if an error appears."
+ ];
+ const legacyCS=exampleGuides[s.name];
+ const legacyEN=exampleGuidesEN[s.name];
+ const d=language==="en"?(legacyEN||{}):(legacyCS||{});
+ const steps=d.steps|| (language==="en"?enSteps:csSteps);
+ const title=language==="en"?"How to install and use this example":"Jak skript vložit a použít";
+ const where=localizedWhere(s);
+ const values=language==="en"?(s.valuesEn||"Edit the constants and object names near the top of the code. Keep server-side checks for important game data."):(s.valuesCs||s.values||"Uprav hodnoty a názvy objektů v horní části kódu. Důležité herní hodnoty vždy ověřuj na serveru.");
  host.innerHTML="";
  const add=(tag,cls,txt)=>{const el=document.createElement(tag);el.className=cls;el.textContent=txt;host.appendChild(el);return el};
- add("h3","",d.title|| (language==="en"?"Where to put the script and how to set it up":"Kam skript vložit a jak ho nastavit"));
- add("p","guide-line",(language==="en"?"Script type: ":"Typ: ")+d.type);
- add("p","guide-line",(language==="en"?"Explorer location: ":"Umístění v Exploreru: ")+d.where);
- const list=document.createElement("ol");d.steps.forEach(step=>{const li=document.createElement("li");li.textContent=step;list.appendChild(li)});host.appendChild(list);
- if(d.values)add("p","guide-values",(language==="en"?"What you can change: ":"Co můžeš měnit: ")+d.values);
- add("p","guide-warning",language==="en"?"Script runs on the server. A LocalScript runs on the player's device. Do not put a LocalScript in Workspace or ServerScriptService. If the guide says to put a script inside a Part, select that Part and insert the Script directly into it.":"Script = běží na serveru. LocalScript = běží na zařízení hráče. LocalScript nedávej do Workspace ani ServerScriptService. Pokud návod říká dovnitř Partu, vyber Part a vlož Script přímo do něj.");
+ add("h3","",language==="en"?title:"Jak skript vložit a použít");
+ add("p","guide-line",(language==="en"?"Script type: ":"Typ skriptu: ")+(s.type||"Script"));
+ add("p","guide-line",(language==="en"?"Explorer location: ":"Umístění v Exploreru: ")+where);
+ const list=document.createElement("ol");steps.forEach(step=>{const li=document.createElement("li");li.textContent=step;list.appendChild(li)});host.appendChild(list);
+ add("p","guide-values",(language==="en"?"What to change: ":"Co můžeš upravit: ")+values);
+ const warning=language==="en"?"Script runs on the server. LocalScript runs on the player's device. ModuleScript does not run by itself; another script must load it with require(). Never trust the client with currency, purchases or permissions.":"Script běží na serveru. LocalScript běží na zařízení hráče. ModuleScript se nespouští sám – jiný skript ho musí načíst pomocí require(). Klientovi nikdy nesvěřuj rozhodování o měně, nákupech nebo oprávněních.";
+ add("p","guide-warning",warning);
 }
-function selectExample(s){selectedExample=s;document.getElementById("codeTitle").textContent=s.name;document.getElementById("codeContent").textContent=s.code;renderExampleGuide(s);document.querySelectorAll(".script-item").forEach(b=>b.classList.toggle("selected",b.dataset.name===s.name));updateFavoriteButton()}
-function updateFavoriteButton(){const b=document.getElementById("favoriteExample");if(!b)return;const saved=favorites.includes(selectedExample.name);b.textContent=saved?"★ Uloženo":"☆ Uložit";b.classList.toggle("is-favorite",saved)}
+
+function selectExample(s){selectedExample=s;document.getElementById("codeTitle").textContent=localizedName(s);document.getElementById("codeContent").textContent=s.code;renderExampleGuide(s);document.querySelectorAll(".script-item").forEach(b=>b.classList.toggle("selected",b.dataset.name===s.name));updateFavoriteButton()}
+function updateFavoriteButton(){const b=document.getElementById("favoriteExample");if(!b)return;const saved=favorites.includes(selectedExample.name);b.textContent=saved?(language==="en"?"★ Saved":"★ Uloženo"):(language==="en"?"☆ Save":"☆ Uložit");b.classList.toggle("is-favorite",saved)}
 function toggleFavorite(name){if(favorites.includes(name))favorites=favorites.filter(x=>x!==name);else favorites.push(name);localStorage.setItem("rt-favorites",JSON.stringify(favorites));updateFavoriteButton();renderFavorites()}
-function renderFavorites(){const host=document.getElementById("favoritesList");if(!host)return;host.innerHTML="";const saved=examples.filter(s=>favorites.includes(s.name));if(!saved.length){host.innerHTML='<div class="empty-state panel"><div class="empty-icon">☆</div><h3>Zatím tu nic není</h3><p>V knihovně klikni na „Uložit“ a skript se objeví tady.</p></div>';return;}saved.forEach(s=>{const card=document.createElement("div");card.className="favorite-card panel";const title=document.createElement("strong");title.textContent=s.name;const open=document.createElement("button");open.className="secondary-button small";open.textContent="Otevřít";open.addEventListener("click",()=>{showPage("library");selectExample(s)});const remove=document.createElement("button");remove.className="remove-button";remove.textContent="×";remove.title="Odebrat z oblíbených";remove.addEventListener("click",()=>toggleFavorite(s.name));card.append(title,open,remove);host.appendChild(card)})}
+function renderFavorites(){const host=document.getElementById("favoritesList");if(!host)return;host.innerHTML="";const saved=examples.filter(s=>favorites.includes(s.name));if(!saved.length){host.innerHTML='<div class="empty-state panel"><div class="empty-icon">☆</div><h3>Zatím tu nic není</h3><p>V knihovně klikni na „Uložit“ a skript se objeví tady.</p></div>';return;}saved.forEach(s=>{const card=document.createElement("div");card.className="favorite-card panel";const title=document.createElement("strong");title.textContent=localizedName(s);const open=document.createElement("button");open.className="secondary-button small";open.textContent=language==="en"?"Open":"Otevřít";open.addEventListener("click",()=>{showPage("library");selectExample(s)});const remove=document.createElement("button");remove.className="remove-button";remove.textContent="×";remove.title=language==="en"?"Remove from favorites":"Odebrat z oblíbených";remove.addEventListener("click",()=>toggleFavorite(s.name));card.append(title,open,remove);host.appendChild(card)})}
 document.getElementById("favoriteExample").addEventListener("click",()=>toggleFavorite(selectedExample.name));
 document.getElementById("scriptSearch").addEventListener("input",e=>renderExamples(e.target.value));
 const apiItems=[
