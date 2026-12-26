@@ -484,7 +484,7 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http"))addEvent
 
 // ROBLOX TOOLKIT ONE-CLICK ONLINE UPDATER
 (() => {
-  const CURRENT_VERSION = "0.7.0";
+  const CURRENT_VERSION = "0.7.1";
   const VERSION_URL = "./version.json";
   const button = document.getElementById("updateButton");
   const label = document.getElementById("updateLabel");
