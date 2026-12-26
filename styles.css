@@ -45,3 +45,6 @@
 .color-preview{height:25px;border-radius:7px;border:1px solid #ffffff24;background:rgb(120,105,240)}
 .tool-result{margin:0;padding:9px;border-radius:8px;background:#172b2a;color:#a8e8cc;font-size:11px}
 @media(max-width:760px){.tool-grid{grid-template-columns:1fr}.type-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* VERZE 0.8.0 – samostatná sekce generátorů */
+.tool-help{margin:-5px 0 2px;color:#929db2;font-size:11px;line-height:1.55}.tool-check{display:flex;align-items:center;gap:8px;color:#bdc7d8;font-size:11px}.tool-check input{accent-color:#8277ed}.tools-section-head{padding:16px;border:1px solid #30364a;border-radius:12px;background:linear-gradient(110deg,#1d2032,#182334);margin-bottom:15px}.tool-card:focus-within{border-color:#655fc0;box-shadow:0 8px 26px #05081155}.tool-card button{align-self:flex-start}.tool-card code{min-height:42px}
