@@ -15,7 +15,7 @@ const categoryNames = {
 };
 function renderToolLabels(){
  document.querySelectorAll("[data-cs]").forEach(el=>{
-  const value=language==="en"?(el.dataset.en||el.dataset.cs):el.dataset.cs;
+  const value=language==="en"?(el.dataset.en||englishStaticText[el.dataset.cs]||el.dataset.cs):el.dataset.cs;
   if(el.tagName==="INPUT"||el.tagName==="TEXTAREA")el.placeholder=value;
   else {
    const control=el.querySelector("input,select,textarea");
@@ -48,7 +48,7 @@ function setupDeveloperTools(){
   const object=value("eventObject").replace(/[^A-Za-z0-9_]/g,"")||"object";
   const event=value("eventName").replace(/[^A-Za-z0-9_]/g,"");
   const arg=event==="Touched"?"hit":event==="PlayerAdded"?"player":event==="CharacterAdded"?"character":"";
-  const body=arg?'\n    print('+arg+'.Name)':'\n    print("Událost spuštěna")';
+  const body=arg?'\n    print('+arg+'.Name)':'\n    print("'+(language==="en"?"Event triggered":"Událost spuštěna")+'")';
   set("eventOutput",object+"."+event+":Connect(function("+arg+")"+body+"\nend)");
  };
  const updateVariable=()=>{
@@ -491,8 +491,33 @@ const englishStaticText={
  "Placené předplatné":"Paid subscription","placené předplatné":"paid subscription",
  "ZDARMA":"FREE","Zdarma":"Free","zdarma":"free","Bezplatně":"Free of charge","bezplatně":"free of charge",
  "Bezplatný":"Free","bezplatný":"free","Bezplatná":"Free","bezplatná":"free",
- "Placené":"Paid","placené":"paid","Placená":"Paid","placená":"paid","Placený":"Paid","placený":"paid"
- 
+ "Placené":"Paid","placené":"paid","Placená":"Paid","placená":"paid","Placený":"Paid","placený":"paid",
+ "PŘEHLED ROBLOX API":"ROBLOX API OVERVIEW","Průzkumník API":"API Explorer","Průzkumník Roblox API":"Roblox API Explorer",
+ "Vyhledej služby a objekty Robloxu. U každé položky najdeš české vysvětlení a ukázku kódu.":"Search Roblox services and objects. Each entry includes an explanation and a code example.",
+ "Hledat například Players, Part, Humanoid...":"Search Players, Part, Humanoid...",
+ "TVŮJ KÓD BEZ ZBYTEČNÉHO PSANÍ":"YOUR CODE WITHOUT THE BUSYWORK","Generátory kódu":"Code generators",
+ "Vyplň hodnoty, sleduj výsledek a zkopíruj hotový zápis. Názvy Roblox API zůstávají v originálním znění.":"Enter values, preview the result and copy the generated code. Roblox API names remain unchanged.",
+ "GENERÁTORY KÓDU":"CODE GENERATORS","Nastav hodnoty, sleduj výsledek a zkopíruj připravený zápis pro Roblox Lua.":"Set values, preview the result and copy the generated Roblox Lua code.",
+ "Převod barvy RGB":"RGB color converter","Vektor 3D":"3D vector","Rozměry GUI":"GUI dimensions",
+ "Šířka v měřítku":"Width scale","Výška v měřítku":"Height scale","Nastavení animace":"Animation settings",
+ "Délka animace (s)":"Animation duration (s)","Styl pohybu":"Easing style","Cesta v Exploreru":"Explorer path",
+ "Název služby":"Service name","Název objektu":"Object name","Vytvoření instance":"Create an instance",
+ "Třída objektu":"Object class","Rodičovský objekt":"Parent object","Šablona události":"Event template",
+ "Objekt":"Object","Událost":"Event","Kontrola názvu proměnné":"Variable name validator",
+ "Název proměnné":"Variable name","Název proměnné je platný.":"The variable name is valid.",
+ "Vytvoření CFrame":"Create a CFrame","Nastaví polohu a natočení objektu ve 3D prostoru.":"Sets an object's position and rotation in 3D space.",
+ "Poloha X":"Position X","Poloha Y":"Position Y","Poloha Z":"Position Z","Otočení X (°)":"Rotation X (°)","Otočení Y (°)":"Rotation Y (°)","Otočení Z (°)":"Rotation Z (°)",
+ "Rozsah čísel":"Number range","Vytvoří NumberRange, například pro částice nebo nastavení efektů.":"Creates a NumberRange, for example for particles or effect settings.",
+ "Barva přes HSV":"HSV color","Vytvoří barvu pomocí odstínu, sytosti a jasu. Hodnoty jsou v rozsahu 0 až 1.":"Creates a color using hue, saturation and value. Values range from 0 to 1.",
+ "Odstín (0–1)":"Hue (0–1)","Sytost (0–1)":"Saturation (0–1)","Jas (0–1)":"Value (0–1)",
+ "Generátor 3D dílu":"3D part generator","Vytvoří základní Part s nastavenou velikostí a ukotvením.":"Creates a basic Part with a chosen size and anchored state.",
+ "Název dílu":"Part name","Velikost X":"Size X","Velikost Y":"Size Y","Velikost Z":"Size Z","Ukotvit díl (Anchored)":"Anchor part (Anchored)",
+ "Generátor tlačítka GUI":"GUI button generator","Připraví TextButton do ScreenGui včetně textu a velikosti.":"Creates a TextButton in a ScreenGui with custom text and size.",
+ "Název tlačítka":"Button name","Zobrazený text":"Displayed text","Šířka":"Width","Výška":"Height",
+ "Kopírovat kód":"Copy code","Kopírovat":"Copy","Zkopírováno!":"Copied!","Kopírování selhalo":"Copy failed",
+ "Žádný skript neodpovídá hledání. Zkus jiné slovo nebo filtr.":"No scripts match your search. Try another keyword or filter.",
+ "V tomto filtru nejsou bezplatné skripty":"No free scripts in this filter",
+ "Vybrané položky patří do Plné verze. Můžeš si je prohlédnout v přehledu Plné verze.":"The selected items are part of the Pro version. You can view them on the Pro overview page."
 };
 function applyEnglishStatic(){
  document.querySelectorAll("[data-cs][data-en]").forEach(el=>{
@@ -645,7 +670,7 @@ function renderExamples(query="",resetScroll=false){
  const count=document.getElementById("libraryCount");
  if(count)count.textContent=language==="en"?found.length+" of "+examples.length+" scripts":found.length+" z "+examples.length+" skriptů";
  if(!found.length){
-  host.innerHTML='<div class="library-empty">Žádný skript neodpovídá hledání. Zkus jiné slovo nebo filtr.</div>';
+  host.innerHTML='<div class="library-empty">'+(language==="en"?"No scripts match your search. Try another keyword or filter.":"Žádný skript neodpovídá hledání. Zkus jiné slovo nebo filtr.")+'</div>';
  }else{
   found.forEach(s=>{
    const button=document.createElement("button");
@@ -662,13 +687,13 @@ function renderExamples(query="",resetScroll=false){
     button.classList.add("pro-locked");
     const lock=document.createElement("span");
     lock.className="plan-tag pro-tag";
-    lock.textContent="✦ PLNÁ VERZE";
+    lock.textContent=language==="en"?"✦ PRO VERSION":"✦ PLNÁ VERZE";
     button.append(title,meta,lock);
     button.addEventListener("click",()=>showPage("pro"));
    }else{
     const free=document.createElement("span");
     free.className="plan-tag free-tag";
-    free.textContent="ZDARMA";
+    free.textContent=language==="en"?"FREE":"ZDARMA";
     button.append(title,meta,free);
     button.addEventListener("click",()=>selectExample(s));
    }
@@ -677,8 +702,8 @@ function renderExamples(query="",resetScroll=false){
  }
  const freeExamples=found.filter(s=>s.plan!=="pro");
  if(!freeExamples.length){
-  document.getElementById("codeTitle").textContent="V tomto filtru nejsou bezplatné skripty";
-  document.getElementById("codeContent").textContent="Vybrané položky patří do Plné verze. Můžeš si je prohlédnout v přehledu Plné verze.";
+  document.getElementById("codeTitle").textContent=language==="en"?"No free scripts in this filter":"V tomto filtru nejsou bezplatné skripty";
+  document.getElementById("codeContent").textContent=language==="en"?"The selected items are part of the Pro version. You can view them on the Pro overview page.":"Vybrané položky patří do Plné verze. Můžeš si je prohlédnout v přehledu Plné verze.";
   document.getElementById("exampleGuide").innerHTML="";
   document.getElementById("favoriteExample").disabled=true;
  }else{
