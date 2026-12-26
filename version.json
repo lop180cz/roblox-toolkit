@@ -1,5 +1,5 @@
 {
-  "version": "0.4.0",
+  "version": "0.5.0",
   "releaseDate": "2026-12-26",
-  "notes": "Added Lua Explorer, more script examples, and working favorites."
+  "notes": "Podrobné návody pro každý příklad: Script vs LocalScript, umístění v Exploreru, postup vložení a vysvětlení hodnot a RGB barev."
 }
