@@ -314,11 +314,12 @@ function applyEnglishStatic(){
   if(el.tagName==="INPUT"||el.tagName==="TEXTAREA")el.placeholder=value;
   else el.textContent=value;
  });
- if(language!=="en")return;
+ const reverseEnglishText=Object.fromEntries(Object.entries(englishStaticText).map(([cs,en])=>[en,cs]));
+ const dictionary=language==="en"?englishStaticText:reverseEnglishText;
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
  let node;while((node=walker.nextNode())){
   const raw=node.nodeValue,trim=raw.trim();
-  if(englishStaticText[trim])node.nodeValue=raw.replace(trim,englishStaticText[trim]);
+  if(dictionary[trim])node.nodeValue=raw.replace(trim,dictionary[trim]);
  }
 }
 
