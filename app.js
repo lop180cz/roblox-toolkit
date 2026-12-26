@@ -258,11 +258,6 @@ const legacyNamesCS = {
 const categoryNames = {
 "Interaction":["Interakce","Interaction"],"Animation":["Animace","Animation"],"Effects":["Efekty","Effects"],"Audio":["Zvuk","Audio"],"GUI":["Uživatelské rozhraní","User interface"],"Player":["Hráč","Player"],"Items":["Předměty","Items"],"World":["Svět","World"],"Game Systems":["Herní systémy","Game systems"],"NPC":["Postavy NPC","NPC"],"Data":["Ukládání dat","Data storage"],"Code Basics":["Základy programování","Coding basics"],"Networking":["Komunikace","Networking"],"Building":["Stavění","Building"],"Camera":["Kamera","Camera"],"Základy kódu":["Základy programování","Coding basics"],"Bezpečnost hry":["Zabezpečení hry","Game security"],"Obchod":["Obchod","Shop"],"Výkon":["Výkon","Performance"],"Předměty":["Předměty","Items"],"Uživatelské rozhraní":["Uživatelské rozhraní","User interface"],"Animace":["Animace","Animation"],"Efekty":["Efekty","Effects"],"Zvuk":["Zvuk","Audio"],"Herní systémy":["Herní systémy","Game systems"],"Hráč":["Hráč","Player"],"Svět":["Svět","World"],"Stavění":["Stavění","Building"],"NPC":["Postavy NPC","NPC"],"Data":["Ukládání dat","Data storage"],"Komunikace":["Komunikace","Networking"],"Interakce":["Interakce","Interaction"]
 };
-const typeNames = {
-"Script":language==="en"?"Script":"Script (server)",
-"LocalScript":language==="en"?"LocalScript":"LocalScript (hráč)",
-"ModuleScript":language==="en"?"ModuleScript":"ModuleScript (modul)"
-};
 function localizedName(s){return language==="en"?(s.nameEn||s.name):(s.nameCs||legacyNamesCS[s.name]||s.name);}
 function localizedCategory(s){const pair=categoryNames[s.category]||[s.category||"Ostatní",s.category||"Other"];return language==="en"?pair[1]:pair[0];}
 function localizedWhere(s){
