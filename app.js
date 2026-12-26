@@ -7,10 +7,16 @@ workspace:"WORKSPACE",home:"Dashboard",library:"Library",tools:"Tools",favorites
 const examples=[
 {name:"Simple Leaderstats",code:`game.Players.PlayerAdded:Connect(function(player)\n    local leaderstats = Instance.new("Folder")\n    leaderstats.Name = "leaderstats"\n    leaderstats.Parent = player\n\n    local coins = Instance.new("IntValue")\n    coins.Name = "Coins"\n    coins.Value = 0\n    coins.Parent = leaderstats\nend)`},
 {name:"Part Color Changer",code:`local part = workspace.Part\npart.Color = Color3.fromRGB(255, 0, 0)`},
-{name:"Player WalkSpeed",code:`local Players = game:GetService("Players")\nlocal player = Players.LocalPlayer\nlocal character = player.Character or player.CharacterAdded:Wait()\nlocal humanoid = character:WaitForChild("Humanoid")\nhumanoid.WalkSpeed = 24`}
+{name:"Player WalkSpeed",code:`local Players = game:GetService("Players")\nlocal player = Players.LocalPlayer\nlocal character = player.Character or player.CharacterAdded:Wait()\nlocal humanoid = character:WaitForChild("Humanoid")\nhumanoid.WalkSpeed = 24`},
+{name:"Kill Brick",code:`local part = script.Parent\n\npart.Touched:Connect(function(hit)\n    local character = hit.Parent\n    local humanoid = character:FindFirstChildOfClass("Humanoid")\n    if humanoid then\n        humanoid.Health = 0\n    end\nend)`},
+{name:"Speed Pad",code:`local pad = script.Parent\nlocal BOOST_SPEED = 32\nlocal BOOST_TIME = 5\n\npad.Touched:Connect(function(hit)\n    local humanoid = hit.Parent:FindFirstChildOfClass("Humanoid")\n    if not humanoid then return end\n    local oldSpeed = humanoid.WalkSpeed\n    humanoid.WalkSpeed = BOOST_SPEED\n    task.delay(BOOST_TIME, function()\n        if humanoid.Parent then\n            humanoid.WalkSpeed = oldSpeed\n        end\n    end)\nend)`},
+{name:"Coin Pickup",code:`local coin = script.Parent\nlocal Players = game:GetService("Players")\nlocal collected = false\n\ncoin.Touched:Connect(function(hit)\n    if collected then return end\n    local player = Players:GetPlayerFromCharacter(hit.Parent)\n    if not player then return end\n    local stats = player:FindFirstChild("leaderstats")\n    local coins = stats and stats:FindFirstChild("Coins")\n    if not coins then return end\n    collected = true\n    coins.Value += 1\n    coin:Destroy()\nend)`},
+{name:"Checkpoint",code:`local checkpoint = script.Parent\n\ncheckpoint.Touched:Connect(function(hit)\n    local character = hit.Parent\n    local humanoid = character:FindFirstChildOfClass("Humanoid")\n    local player = game.Players:GetPlayerFromCharacter(character)\n    if humanoid and player then\n        player:SetAttribute("Checkpoint", checkpoint.Name)\n    end\nend)`},
+{name:"Open Door with ProximityPrompt",code:`local door = script.Parent\nlocal prompt = door:WaitForChild("ProximityPrompt")\nlocal isOpen = false\n\nprompt.Triggered:Connect(function(player)\n    isOpen = not isOpen\n    door.Transparency = isOpen and 0.6 or 0\n    door.CanCollide = not isOpen\nend)`}
 ];
 let language=localStorage.getItem("rt-language")||"cs", selectedExample=examples[0];
 let stats=[{name:"Coins",type:"IntValue",value:"0",visible:true},{name:"Level",type:"IntValue",value:"1",visible:true},{name:"SecretXP",type:"IntValue",value:"0",visible:false}];
+let favorites=JSON.parse(localStorage.getItem("rt-favorites")||"[]");
 const t=k=>translations[language][k]||k;
 function applyLanguage(){
  document.documentElement.lang=language;
@@ -103,11 +109,30 @@ function renderExamples(query=""){
  const host=document.getElementById("scriptItems");host.innerHTML="";
  const found=examples.filter(s=>s.name.toLowerCase().includes(query.toLowerCase()));
  if(!found.length){host.textContent=t("noResults");return}
- found.forEach(s=>{const b=document.createElement("button");b.className="script-item";b.textContent=s.name;b.addEventListener("click",()=>selectExample(s));host.appendChild(b)});
+ found.forEach(s=>{const b=document.createElement("button");b.className="script-item";b.dataset.name=s.name;b.textContent=s.name;b.addEventListener("click",()=>selectExample(s));host.appendChild(b)});
  if(!found.includes(selectedExample))selectExample(found[0]);else selectExample(selectedExample);
 }
-function selectExample(s){selectedExample=s;document.getElementById("codeTitle").textContent=s.name;document.getElementById("codeContent").textContent=s.code;document.querySelectorAll(".script-item").forEach(b=>b.classList.toggle("selected",b.textContent===s.name))}
+function selectExample(s){selectedExample=s;document.getElementById("codeTitle").textContent=s.name;document.getElementById("codeContent").textContent=s.code;document.querySelectorAll(".script-item").forEach(b=>b.classList.toggle("selected",b.dataset.name===s.name));updateFavoriteButton()}
+function updateFavoriteButton(){const b=document.getElementById("favoriteExample");if(!b)return;const saved=favorites.includes(selectedExample.name);b.textContent=saved?"★ Uloženo":"☆ Uložit";b.classList.toggle("is-favorite",saved)}
+function toggleFavorite(name){if(favorites.includes(name))favorites=favorites.filter(x=>x!==name);else favorites.push(name);localStorage.setItem("rt-favorites",JSON.stringify(favorites));updateFavoriteButton();renderFavorites()}
+function renderFavorites(){const host=document.getElementById("favoritesList");if(!host)return;host.innerHTML="";const saved=examples.filter(s=>favorites.includes(s.name));if(!saved.length){host.innerHTML='<div class="empty-state panel"><div class="empty-icon">☆</div><h3>Zatím tu nic není</h3><p>V knihovně klikni na „Uložit“ a skript se objeví tady.</p></div>';return;}saved.forEach(s=>{const card=document.createElement("div");card.className="favorite-card panel";const title=document.createElement("strong");title.textContent=s.name;const open=document.createElement("button");open.className="secondary-button small";open.textContent="Otevřít";open.addEventListener("click",()=>{showPage("library");selectExample(s)});const remove=document.createElement("button");remove.className="remove-button";remove.textContent="×";remove.title="Odebrat z oblíbených";remove.addEventListener("click",()=>toggleFavorite(s.name));card.append(title,open,remove);host.appendChild(card)})}
+document.getElementById("favoriteExample").addEventListener("click",()=>toggleFavorite(selectedExample.name));
 document.getElementById("scriptSearch").addEventListener("input",e=>renderExamples(e.target.value));
+const apiItems=[
+{name:"Players",kind:"Service",desc:"Spravuje hráče připojené do hry.",code:'local Players = game:GetService("Players")\nPlayers.PlayerAdded:Connect(function(player)\n    print(player.Name .. " joined")\nend)'},
+{name:"Workspace",kind:"Service",desc:"Obsahuje objekty herního světa.",code:'local part = workspace:WaitForChild("Part")\npart.Anchored = true'},
+{name:"ReplicatedStorage",kind:"Service",desc:"Místo pro objekty sdílené serverem i klientem.",code:'local ReplicatedStorage = game:GetService("ReplicatedStorage")\nlocal event = ReplicatedStorage:WaitForChild("MyRemoteEvent")'},
+{name:"ServerScriptService",kind:"Service",desc:"Místo pro serverové skripty, které hráči běžně nevidí.",code:'local Players = game:GetService("Players")\nprint("Server script is running")'},
+{name:"DataStoreService",kind:"Service",desc:"Ukládá data hráčů mezi herními servery.",code:'local DataStoreService = game:GetService("DataStoreService")\nlocal store = DataStoreService:GetDataStore("PlayerData_v1")'},
+{name:"Part",kind:"Class",desc:"Základní 3D díl ve světě. Má vlastnosti jako Color, Size, Position a Anchored.",code:'local part = Instance.new("Part")\npart.Size = Vector3.new(4, 1, 4)\npart.Anchored = true\npart.Parent = workspace'},
+{name:"Humanoid",kind:"Class",desc:"Řídí vlastnosti postavy, například zdraví a rychlost chůze.",code:'local humanoid = character:FindFirstChildOfClass("Humanoid")\nif humanoid then\n    humanoid.WalkSpeed = 20\nend'},
+{name:"Model",kind:"Class",desc:"Kontejner pro skupinu objektů, často používaný pro postavy a stavby.",code:'local model = Instance.new("Model")\nmodel.Name = "MyModel"\nmodel.Parent = workspace'},
+{name:"RemoteEvent",kind:"Class",desc:"Posílá zprávy mezi klientem a serverem. Server musí ověřovat požadavky klienta.",code:'-- Client\nRemoteEvent:FireServer("Hello")\n\n-- Server\nRemoteEvent.OnServerEvent:Connect(function(player, message)\n    print(player.Name, message)\nend)'},
+{name:"ProximityPrompt",kind:"Class",desc:"Umožní hráči aktivovat objekt zblízka klávesou nebo tlačítkem.",code:'local prompt = Instance.new("ProximityPrompt")\nprompt.ActionText = "Otevřít"\nprompt.ObjectText = "Dveře"\nprompt.Parent = workspace.Door'}
+];
+function renderApi(query=""){const host=document.getElementById("apiExplorer");if(!host)return;host.innerHTML="";const items=apiItems.filter(x=>(x.name+" "+x.kind+" "+x.desc).toLowerCase().includes(query.toLowerCase()));if(!items.length){host.textContent="Nic jsme nenašli.";return;}items.forEach(item=>{const card=document.createElement("article");card.className="api-card panel";const top=document.createElement("div");top.className="api-card-top";const title=document.createElement("strong");title.textContent=item.name;const tag=document.createElement("span");tag.className="pill";tag.textContent=item.kind;top.append(title,tag);const desc=document.createElement("p");desc.textContent=item.desc;const pre=document.createElement("pre");const code=document.createElement("code");code.textContent=item.code;pre.appendChild(code);const copy=document.createElement("button");copy.className="secondary-button small";copy.textContent="Kopírovat ukázku";copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(item.code);copy.textContent="Zkopírováno ✓";setTimeout(()=>copy.textContent="Kopírovat ukázku",1800)}catch{copy.textContent="Kopírování selhalo"}});card.append(top,desc,pre,copy);host.appendChild(card)})}
+document.getElementById("apiSearch").addEventListener("input",e=>renderApi(e.target.value));
+renderApi();renderFavorites();
 document.getElementById("copyCode").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(selectedExample.code);document.getElementById("copyMessage").textContent=t("copied")}catch{document.getElementById("copyMessage").textContent=t("copyFailed")}});
 applyLanguage();showPage("home");renderStats();
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
@@ -115,7 +140,7 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http"))addEvent
 
 // ROBLOX TOOLKIT ONLINE UPDATER
 (() => {
-  const CURRENT_VERSION = "0.3.0";
+  const CURRENT_VERSION = "0.4.0";
   const VERSION_URL = "./version.json";
   const button = document.getElementById("updateButton");
   const label = document.getElementById("updateLabel");
