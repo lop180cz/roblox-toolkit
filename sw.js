@@ -1,4 +1,4 @@
-const VERSION = "0.6.2";
+const VERSION = "0.6.3";
 const CACHE = "roblox-toolkit-" + VERSION;
 const FILES = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.json", "./version.json"];
 
