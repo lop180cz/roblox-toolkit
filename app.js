@@ -537,7 +537,7 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http"))addEvent
 
 // ROBLOX TOOLKIT ONE-CLICK ONLINE UPDATER
 (() => {
-  const CURRENT_VERSION = "0.9.1";
+  const CURRENT_VERSION = "0.9.2";
   const VERSION_URL = "./version.json";
   const button = document.getElementById("updateButton");
   const label = document.getElementById("updateLabel");
@@ -689,3 +689,96 @@ function setupPlanGates(){
  });
 }
 setupRoadmap();setupPlanGates();
+
+ 
+// ROBLOX TOOLKIT SUPABASE AUTH
+(() => {
+  const byId = id => document.getElementById(id);
+  const config = { url: window.ROBLOX_TOOLKIT_SUPABASE_URL, key: window.ROBLOX_TOOLKIT_SUPABASE_KEY };
+  const message = (text, kind="info") => {
+    const node=byId("authMessage"); if(!node)return;
+    node.textContent=text; node.className="auth-message "+kind;
+  };
+  if(!window.supabase || !config.url || !config.key){
+    message("Přihlašovací službu se nepodařilo načíst. Obnov stránku a zkus to znovu.","error");
+    return;
+  }
+  const client=window.supabase.createClient(config.url,config.key,{
+    auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:window.localStorage}
+  });
+  let mode="login",busy=false;
+  const setMode=next=>{
+    mode=next;
+    document.querySelectorAll("[data-auth-mode]").forEach(b=>b.classList.toggle("active",b.dataset.authMode===mode));
+    byId("authSubmit").textContent=mode==="login"?"Přihlásit se":"Vytvořit účet";
+    byId("confirmPasswordWrap").hidden=mode!=="signup";
+    byId("forgotPassword").hidden=mode!=="login";
+    message("");
+  };
+  document.querySelectorAll("[data-auth-mode]").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.authMode)));
+  const setBusy=value=>{busy=value;byId("authSubmit").disabled=value;byId("authSubmit").textContent=value?"Pracuji…":(mode==="login"?"Přihlásit se":"Vytvořit účet");};
+  const renderUser=session=>{
+    const user=session?.user||null;
+    byId("authBox").hidden=!!user;byId("signedInBox").hidden=!user;
+    byId("sidebarUserName").textContent=user?(user.user_metadata?.display_name||user.email.split("@")[0]):"Host";
+    byId("sidebarUserPlan").textContent=user?"Free · bezplatný účet":"Bezplatný účet";
+    byId("sidebarAvatar").textContent=user?(user.email?.slice(0,1).toUpperCase()||"U"):"RT";
+    byId("sidebarOnlineDot").style.background=user?"#55d69a":"#7b8495";
+    if(user){
+      byId("accountHeadline").textContent="Účet je přihlášený.";
+      byId("accountDescription").textContent="Tvoje přihlášení je uložené. Můžeš pokračovat v práci.";
+      byId("accountEmail").textContent=user.email||"Uživatel";
+      byId("accountEmailDetail").textContent=user.email||"—";
+      byId("accountAvatar").textContent=(user.email||"U").slice(0,1).toUpperCase();
+      byId("accountPlan").textContent="Free · zdarma";
+      message("");
+    }else{
+      byId("accountHeadline").textContent="Vítej v Roblox Toolkitu.";
+      byId("accountDescription").textContent="Vytvoř si účet nebo se přihlas. Tvoje přihlášení zůstane uložené v tomto prohlížeči.";
+    }
+  };
+  byId("authForm").addEventListener("submit",async event=>{
+    event.preventDefault();if(busy)return;
+    const email=byId("authEmail").value.trim(),password=byId("authPassword").value;
+    setBusy(true);
+    try{
+      if(mode==="signup"){
+        const confirm=byId("authPasswordConfirm").value;
+        if(password.length<8)throw new Error("Heslo musí mít alespoň 8 znaků.");
+        if(password!==confirm)throw new Error("Zadaná hesla se neshodují.");
+        const {data,error}=await client.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin+window.location.pathname}});
+        if(error)throw error;
+        if(data.session){renderUser(data.session);message("Účet byl vytvořen a jsi přihlášený.","success");}
+        else message("Registrace proběhla. Otevři e-mail a potvrď registrační odkaz. Potom se přihlas.","success");
+      }else{
+        const {data,error}=await client.auth.signInWithPassword({email,password});
+        if(error)throw error;
+        renderUser(data.session);message("Úspěšně přihlášeno.","success");
+      }
+    }catch(error){
+      const raw=String(error?.message||"Neznámá chyba");
+      const safe=raw.includes("Invalid login credentials")?"E-mail nebo heslo není správné.":raw.includes("User already registered")?"Tento e-mail už účet má. Zkus se přihlásit.":raw.includes("Email not confirmed")?"Nejdřív potvrď e-mail z doručené zprávy.":raw;
+      message(safe,"error");
+    }finally{setBusy(false);}
+  });
+  byId("forgotPassword").addEventListener("click",async()=>{
+    const email=byId("authEmail").value.trim();
+    if(!email){message("Nejdřív zadej svůj e-mail.","error");return;}
+    try{
+      const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});
+      if(error)throw error;
+      message("Pokud je e-mail registrovaný, přijde na něj odkaz pro obnovení hesla.","success");
+    }catch(error){message(error.message||"Odeslání odkazu se nepodařilo.","error");}
+  });
+  byId("signOutButton").addEventListener("click",async()=>{
+    const {error}=await client.auth.signOut();
+    if(error){message(error.message,"error");return;}
+    renderUser(null);setMode("login");message("Byl jsi odhlášen.","success");
+  });
+  byId("sidebarAccount").addEventListener("click",()=>showPage("account"));
+  client.auth.onAuthStateChange((_event,session)=>renderUser(session));
+  client.auth.getSession().then(({data,error})=>{
+    if(error)message("Nepodařilo se načíst přihlášení: "+error.message,"error");
+    renderUser(data?.session||null);
+  });
+})();
