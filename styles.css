@@ -126,3 +126,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .account-detail{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid var(--line);font-size:11px}
 .account-detail span{color:#8993a6}.account-detail strong{text-align:right;overflow-wrap:anywhere}.account-status{color:#8ce0b4}
 @media(max-width:850px){.account-layout{grid-template-columns:1fr}}@media(max-width:760px){.account-welcome,.account-box{padding:19px}}
+
+/* Language selector */
+#languageSelect{min-width:145px;background:#171d29;color:#eef1f8;border:1px solid #394154;border-radius:9px;padding:10px 12px;font-size:12px;font-weight:700;cursor:pointer}#languageSelect:focus-visible{outline:2px solid #9689ff;outline-offset:2px}
