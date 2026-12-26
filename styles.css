@@ -10,3 +10,9 @@
 .update-button:hover{border-color:#8277ed;color:#fff}
 .update-button.update-available{background:#263b35;border-color:#4b9b78;color:#9af0c1}
 @media(max-width:760px){.update-button{font-size:9px;padding:8px 7px}.top-actions{gap:7px}}
+
+/* VERSION 0.4.0 - FAVORITES AND LUA EXPLORER */
+.code-actions{display:flex;gap:8px;align-items:center}.is-favorite{border-color:#806ee8;color:#c7bcff}
+.favorites-list{display:grid;gap:10px}.favorite-card{padding:14px;display:flex;align-items:center;gap:12px}.favorite-card strong{font-size:13px;flex:1}
+.api-search{max-width:520px}.api-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.api-card{padding:15px;min-width:0}.api-card-top{display:flex;justify-content:space-between;align-items:center}.api-card-top strong{font-size:14px}.api-card p{color:#a2acc0;font-size:11px;line-height:1.6;min-height:36px}.api-card pre{overflow:auto;background:#101520;border:1px solid #30394a;border-radius:8px;padding:12px;color:#b9c8df;font:10px/1.65 'Courier New';max-height:180px}.tool-heading{font:600 24px 'Space Grotesk';margin:12px 0}
+@media(max-width:760px){.api-grid{grid-template-columns:1fr}.favorite-card{flex-wrap:wrap}}
