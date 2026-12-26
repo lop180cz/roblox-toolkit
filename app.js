@@ -260,12 +260,76 @@ function localizedWhere(s){
  return value;
 }
 
-let language="cs", selectedExample=examples[0];
+
+Object.assign(translations.en,{
+ languageSetting:"Interface language",languageDesc:"Choose the language used across the platform.",
+ workspace:"WORKSPACE",home:"Dashboard",library:"Library",tools:"API Explorer",favorites:"Favorites",settings:"Settings",
+ "Můj účet":"My account","Editor statistik":"Stats editor","Generátory":"Generators","Plánovač hry":"Game planner","Plná verze":"Pro",
+ "Vše běží":"All systems operational","Pracovní prostor":"Workspace","PŘEHLED ROBLOX API":"ROBLOX API REFERENCE",
+ "KNIHOVNA KÓDŮ":"CODE LIBRARY","TVŮJ KÓD BEZ ZBYTEČNÉHO PSANÍ":"CODE WITHOUT THE BUSYWORK",
+ "Editor statistik":"Stats editor","Nastavení statistik":"Statistics settings","Název viditelné složky":"Visible folder name",
+ "Ukládat data":"Save data","Název DataStore":"DataStore name","Automatické ukládání (sekundy)":"Autosave interval (seconds)",
+ "Přidat statistiku":"Add statistic","Název":"Name","Typ":"Type","Výchozí hodnota":"Default value","Viditelnost":"Visibility",
+ "Viditelné":"Visible","Skryté":"Hidden","Odebrat":"Remove","Kopírovat kód":"Copy code","Vygenerovat Lua skript →":"Generate Lua script →",
+ "Před použitím v Roblox Studiu":"Before using in Roblox Studio","VÝSTUP KÓDU":"CODE OUTPUT",
+ "Vyber skript":"Select a script","Kód, umístění v Roblox Studiu a postup použití na jednom místě.":"Code, Roblox Studio placement and setup instructions in one place.",
+ "Hledat skript...":"Search scripts...","To je celá knihovna":"That is the entire library",
+ "Všechny dostupné položky jsou načtené. Použij hledání nebo filtry pro rychlejší výběr.":"All available items are loaded. Use search or filters to find something faster.",
+ "Přehled Roblox API":"Roblox API reference","Průzkumník API":"API Explorer","Generátory kódu":"Code generators",
+ "Vytvářej hodnoty a hotové části Lua kódu.":"Generate values and ready-to-use Lua snippets.",
+ "Plánovač celé hry":"Full game planner","Oblíbené":"Favorites","Nastavení":"Settings","O projektu":"About",
+ "Vytvořeno pro tvůrce.":"Made for creators.","Přihlásit se":"Sign in","Vytvořit účet":"Create account",
+ "Můj účet":"My account","Vítej v Roblox Toolkitu.":"Welcome to Roblox Toolkit.",
+ "Vytvoř si účet nebo se přihlas. Tvoje přihlášení zůstane uložené v tomto prohlížeči.":"Create an account or sign in. Your session will stay saved in this browser.",
+ "E-mail":"Email","Heslo":"Password","Potvrdit heslo":"Confirm password","Zapomněl jsem heslo":"Forgot password?",
+ "Odhlásit se":"Sign out","Účet je přihlášený.":"You are signed in.",
+ "Tvoje přihlášení je uložené. Můžeš pokračovat v práci.":"Your session is saved. You can continue working.",
+ "Bezplatný účet":"Free account","Plán":"Plan","Aktivní relace":"Active session"
+});
+const englishStaticText={
+ "PRACOVNÍ PROSTOR":"WORKSPACE","Přehled":"Dashboard","Editor statistik":"Stats editor","Knihovna":"Library",
+ "Nástroje":"Tools","Generátory":"Generators","Plánovač hry":"Game planner","Plná verze":"Pro version",
+ "Můj účet":"My account","Oblíbené":"Favorites","Nastavení":"Settings","PŘEDVOLBY":"PREFERENCES",
+ "UKÁZKOVÝ KÓD":"CODE EXAMPLE","VÝSTUP KÓDU":"CODE OUTPUT","TVOJE STATISTIKY":"YOUR STATS",
+ "Nastavení statistik":"Statistics settings","Název viditelné složky":"Visible folder name",
+ "Ukládat data":"Save data","Načíst a uložit statistiky přes DataStoreService":"Load and save stats using DataStoreService",
+ "Název DataStore":"DataStore name","Automatické ukládání (sekundy)":"Autosave interval (seconds)",
+ "Přidat statistiku":"Add statistic","Název":"Name","Typ":"Type","Výchozí hodnota":"Default value","Viditelnost":"Visibility",
+ "Viditelné":"Visible","Skryté":"Hidden","Odebrat":"Remove","Kopírovat kód":"Copy code",
+ "Vygenerovat Lua skript →":"Generate Lua script →","Vygenerovaný skript":"Generated script",
+ "Před použitím v Roblox Studiu":"Before using in Roblox Studio","Kopírovat ukázku":"Copy example",
+ "Vyber skript":"Select a script","To je celá knihovna":"That is the entire library",
+ "Všechny dostupné položky jsou načtené. Použij hledání nebo filtry pro rychlejší výběr.":"All available items are loaded. Use search or filters to find something faster.",
+ "Kód, umístění v Roblox Studiu a postup použití na jednom místě.":"Code, Roblox Studio placement and setup instructions in one place.",
+ "Průzkumník Roblox API":"Roblox API Explorer","Vyhledej služby a objekty Robloxu. U každé položky najdeš české vysvětlení a ukázku kódu.":"Search Roblox services and objects. Each entry includes an explanation and a code example.",
+ "Vyhledej služby a objekty Robloxu. U každé položky najdeš české vysvětlení a ukázku kódu.":"Search Roblox services and objects. Each entry includes an explanation and a code example.",
+ "Vyplň hodnoty, sleduj výsledek a zkopíruj hotový zápis. Názvy Roblox API zůstávají v originálním znění.":"Enter values, preview the result and copy the generated code. Roblox API names remain unchanged.",
+ "Vytvořeno pro tvůrce.":"Made for creators.","O projektu":"About","Základní verze":"Free version",
+ "Tvoje statistiky":"Your stats","Statistiky":"Statistics","Generátory kódu":"Code generators",
+ "Hledat skript...":"Search scripts...","Hledat například Players, Part, Humanoid...":"Search Players, Part, Humanoid..."
+};
+function applyEnglishStatic(){
+ document.querySelectorAll("[data-cs][data-en]").forEach(el=>{
+  const value=language==="en"?el.dataset.en:el.dataset.cs;
+  if(el.tagName==="INPUT"||el.tagName==="TEXTAREA")el.placeholder=value;
+  else el.textContent=value;
+ });
+ if(language!=="en")return;
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ let node;while((node=walker.nextNode())){
+  const raw=node.nodeValue,trim=raw.trim();
+  if(englishStaticText[trim])node.nodeValue=raw.replace(trim,englishStaticText[trim]);
+ }
+}
+
+let language=localStorage.getItem("rt-language")==="en"?"en":"cs", selectedExample=examples[0];
 let stats=[{name:"Coins",type:"IntValue",value:"0",visible:true},{name:"Level",type:"IntValue",value:"1",visible:true},{name:"SecretXP",type:"IntValue",value:"0",visible:false}];
 let favorites=JSON.parse(localStorage.getItem("rt-favorites")||"[]");
 const t=k=>translations[language][k]||k;
 function applyLanguage(){
  document.documentElement.lang=language;
+ applyEnglishStatic();
+ const languageSelect=document.getElementById("languageSelect");if(languageSelect)languageSelect.value=language;
  document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=t(el.dataset.i18n)});
  document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>el.placeholder=t(el.dataset.i18nPlaceholder));
  const active=document.querySelector(".nav-item.active");if(active)document.getElementById("pageName").textContent=active.innerText.trim();
@@ -278,6 +342,7 @@ function showPage(name){
  document.getElementById("sidebar").classList.remove("open");
 }
 document.querySelectorAll(".nav-item[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+const languageSelect=document.getElementById("languageSelect");if(languageSelect)languageSelect.addEventListener("change",()=>{language=languageSelect.value==="en"?"en":"cs";localStorage.setItem("rt-language",language);applyLanguage();});
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.go)));
 document.getElementById("mobileMenu").addEventListener("click",()=>document.getElementById("sidebar").classList.toggle("open"));
 document.getElementById("upgradeButton").addEventListener("click",()=>showPage("pro"));
@@ -700,7 +765,7 @@ setupRoadmap();setupPlanGates();
     node.textContent=text; node.className="auth-message "+kind;
   };
   if(!window.supabase || !config.url || !config.key){
-    message("Přihlašovací službu se nepodařilo načíst. Obnov stránku a zkus to znovu.","error");
+    message(language==="en"?"Could not load the authentication service. Refresh the page and try again.":"Přihlašovací službu se nepodařilo načíst. Obnov stránku a zkus to znovu.","error");
     return;
   }
   const client=window.supabase.createClient(config.url,config.key,{
@@ -710,31 +775,31 @@ setupRoadmap();setupPlanGates();
   const setMode=next=>{
     mode=next;
     document.querySelectorAll("[data-auth-mode]").forEach(b=>b.classList.toggle("active",b.dataset.authMode===mode));
-    byId("authSubmit").textContent=mode==="login"?"Přihlásit se":"Vytvořit účet";
+    byId("authSubmit").textContent=mode==="login"?(language==="en"?"Sign in":"Přihlásit se"):(language==="en"?"Create account":"Vytvořit účet");
     byId("confirmPasswordWrap").hidden=mode!=="signup";
     byId("forgotPassword").hidden=mode!=="login";
     message("");
   };
   document.querySelectorAll("[data-auth-mode]").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.authMode)));
-  const setBusy=value=>{busy=value;byId("authSubmit").disabled=value;byId("authSubmit").textContent=value?"Pracuji…":(mode==="login"?"Přihlásit se":"Vytvořit účet");};
+  const setBusy=value=>{busy=value;byId("authSubmit").disabled=value;byId("authSubmit").textContent=value?(language==="en"?"Working…":"Pracuji…"):(mode==="login"?(language==="en"?"Sign in":"Přihlásit se"):(language==="en"?"Create account":"Vytvořit účet"));};
   const renderUser=session=>{
     const user=session?.user||null;
     byId("authBox").hidden=!!user;byId("signedInBox").hidden=!user;
-    byId("sidebarUserName").textContent=user?(user.user_metadata?.display_name||user.email.split("@")[0]):"Host";
-    byId("sidebarUserPlan").textContent=user?"Free · bezplatný účet":"Bezplatný účet";
+    byId("sidebarUserName").textContent=user?(user.user_metadata?.display_name||user.email.split("@")[0]):(language==="en"?"Guest":"Host");
+    byId("sidebarUserPlan").textContent=user?(language==="en"?"Free · basic account":"Free · bezplatný účet"):(language==="en"?"Free account":"Bezplatný účet");
     byId("sidebarAvatar").textContent=user?(user.email?.slice(0,1).toUpperCase()||"U"):"RT";
     byId("sidebarOnlineDot").style.background=user?"#55d69a":"#7b8495";
     if(user){
-      byId("accountHeadline").textContent="Účet je přihlášený.";
-      byId("accountDescription").textContent="Tvoje přihlášení je uložené. Můžeš pokračovat v práci.";
+      byId("accountHeadline").textContent=language==="en"?"You are signed in.":"Účet je přihlášený.";
+      byId("accountDescription").textContent=language==="en"?"Your session is saved. You can continue working.":"Tvoje přihlášení je uložené. Můžeš pokračovat v práci.";
       byId("accountEmail").textContent=user.email||"Uživatel";
       byId("accountEmailDetail").textContent=user.email||"—";
       byId("accountAvatar").textContent=(user.email||"U").slice(0,1).toUpperCase();
-      byId("accountPlan").textContent="Free · zdarma";
+      byId("accountPlan").textContent=language==="en"?"Free · free":"Free · zdarma";
       message("");
     }else{
-      byId("accountHeadline").textContent="Vítej v Roblox Toolkitu.";
-      byId("accountDescription").textContent="Vytvoř si účet nebo se přihlas. Tvoje přihlášení zůstane uložené v tomto prohlížeči.";
+      byId("accountHeadline").textContent=language==="en"?"Welcome to Roblox Toolkit.":"Vítej v Roblox Toolkitu.";
+      byId("accountDescription").textContent=language==="en"?"Create an account or sign in. Your session will stay saved in this browser.":"Vytvoř si účet nebo se přihlas. Tvoje přihlášení zůstane uložené v tomto prohlížeči.";
     }
   };
   byId("authForm").addEventListener("submit",async event=>{
@@ -744,36 +809,36 @@ setupRoadmap();setupPlanGates();
     try{
       if(mode==="signup"){
         const confirm=byId("authPasswordConfirm").value;
-        if(password.length<8)throw new Error("Heslo musí mít alespoň 8 znaků.");
-        if(password!==confirm)throw new Error("Zadaná hesla se neshodují.");
+        if(password.length<8)throw new Error(language==="en"?"Password must contain at least 8 characters.":"Heslo musí mít alespoň 8 znaků.");
+        if(password!==confirm)throw new Error(language==="en"?"The passwords do not match.":"Zadaná hesla se neshodují.");
         const {data,error}=await client.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin+window.location.pathname}});
         if(error)throw error;
         if(data.session){renderUser(data.session);message("Účet byl vytvořen a jsi přihlášený.","success");}
-        else message("Registrace proběhla. Otevři e-mail a potvrď registrační odkaz. Potom se přihlas.","success");
+        else message(language==="en"?"Registration complete. Open your email and confirm the verification link, then sign in.":"Registrace proběhla. Otevři e-mail a potvrď registrační odkaz. Potom se přihlas.","success");
       }else{
         const {data,error}=await client.auth.signInWithPassword({email,password});
         if(error)throw error;
-        renderUser(data.session);message("Úspěšně přihlášeno.","success");
+        renderUser(data.session);message(language==="en"?"Signed in successfully.":"Úspěšně přihlášeno.","success");
       }
     }catch(error){
       const raw=String(error?.message||"Neznámá chyba");
-      const safe=raw.includes("Invalid login credentials")?"E-mail nebo heslo není správné.":raw.includes("User already registered")?"Tento e-mail už účet má. Zkus se přihlásit.":raw.includes("Email not confirmed")?"Nejdřív potvrď e-mail z doručené zprávy.":raw;
+      const safe=raw.includes("Invalid login credentials")?(language==="en"?"Email or password is incorrect.":"E-mail nebo heslo není správné."):raw.includes("User already registered")?(language==="en"?"This email already has an account. Try signing in.":"Tento e-mail už účet má. Zkus se přihlásit."):raw.includes("Email not confirmed")?(language==="en"?"Confirm your email before signing in.":"Nejdřív potvrď e-mail z doručené zprávy."):raw;
       message(safe,"error");
     }finally{setBusy(false);}
   });
   byId("forgotPassword").addEventListener("click",async()=>{
     const email=byId("authEmail").value.trim();
-    if(!email){message("Nejdřív zadej svůj e-mail.","error");return;}
+    if(!email){message(language==="en"?"Enter your email address first.":"Nejdřív zadej svůj e-mail.","error");return;}
     try{
       const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});
       if(error)throw error;
-      message("Pokud je e-mail registrovaný, přijde na něj odkaz pro obnovení hesla.","success");
+      message(language==="en"?"If this email is registered, a password reset link will be sent.":"Pokud je e-mail registrovaný, přijde na něj odkaz pro obnovení hesla.","success");
     }catch(error){message(error.message||"Odeslání odkazu se nepodařilo.","error");}
   });
   byId("signOutButton").addEventListener("click",async()=>{
     const {error}=await client.auth.signOut();
     if(error){message(error.message,"error");return;}
-    renderUser(null);setMode("login");message("Byl jsi odhlášen.","success");
+    renderUser(null);setMode("login");message(language==="en"?"You have been signed out.":"Byl jsi odhlášen.","success");
   });
   byId("sidebarAccount").addEventListener("click",()=>showPage("account"));
   client.auth.onAuthStateChange((_event,session)=>renderUser(session));
