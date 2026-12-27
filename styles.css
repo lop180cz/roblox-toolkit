@@ -188,3 +188,42 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .batch-builder-card{border-color:#715a3e;background:linear-gradient(150deg,#282319,#171d29)}
 .plan-card.plan-card-current{border-color:#8b7cf6;box-shadow:0 0 0 1px #8b7cf655,0 12px 30px #090b1655}
 @media(max-width:760px){.developer-code-row{align-items:stretch;flex-direction:column}.developer-code-row button{width:100%}.developer-console{padding:16px}.top-actions{gap:6px}.plan-indicator{padding:6px 7px}}
+
+
+/* 1.1.3 — mobile scrolling and responsive settings */
+html,body{min-height:100%;height:auto}
+html{overflow-y:auto;scrollbar-gutter:stable}
+body{overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.app-shell{min-height:100vh;min-height:100dvh;height:auto;align-items:stretch}
+.main{min-height:100vh;min-height:100dvh;height:auto;min-width:0}
+.page{height:auto;overflow:visible}
+.page.active{display:block;min-height:0}
+#page-settings{padding-bottom:max(32px,env(safe-area-inset-bottom))}
+#page-settings .developer-console{width:100%;min-width:0}
+#page-settings .developer-console-head>div{min-width:0}
+#page-settings .developer-console-head p,
+#page-settings .developer-disclaimer{overflow-wrap:anywhere}
+@media(max-width:760px){
+ html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
+ .app-shell{display:flex;min-height:100dvh;height:auto}
+ .main{width:100%;min-height:100dvh;height:auto;padding-left:13px;padding-right:13px}
+ .topbar{position:sticky;top:0;z-index:5;flex:0 0 65px;background:var(--bg)}
+ .page{flex:0 0 auto;padding-top:22px;padding-bottom:30px}
+ .page.active{display:block}
+ #page-settings .page-intro{margin-bottom:18px}
+ #page-settings .settings-card{gap:12px;align-items:flex-start;padding:15px;min-width:0}
+ #page-settings .settings-card>div{min-width:0;flex:1}
+ #page-settings .settings-card select{max-width:48%;min-width:0}
+ #page-settings .developer-console{padding:15px;margin-top:12px}
+ #page-settings .developer-console-head{gap:10px}
+ #page-settings .developer-console-head h3{font-size:17px}
+ #page-settings .developer-mark{flex-basis:38px;height:38px}
+ #page-settings .developer-code-row{display:flex;flex-direction:column;align-items:stretch;gap:9px}
+ #page-settings .developer-code-row .field{width:100%;min-height:44px}
+ #page-settings .developer-code-row button{width:100%;min-height:44px}
+ #page-settings .developer-controls{padding:12px}
+ #page-settings .developer-controls .developer-code-row{margin-top:10px}
+ #page-settings .developer-disable{min-height:40px}
+ #page-settings .settings-card p{line-height:1.55}
+ footer{padding-bottom:max(22px,env(safe-area-inset-bottom))}
+}
