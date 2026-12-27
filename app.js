@@ -78,7 +78,7 @@ function setupDeveloperTools(){
   const count=Math.max(1,Math.min(50,Math.floor(num("batchPartCount")||1)));
   const name=value("batchPartName").replace(/[^A-Za-z0-9_]/g,"")||"Part";
   const x=Math.max(.1,num("batchPartSizeX")),y=Math.max(.1,num("batchPartSizeY")),z=Math.max(.1,num("batchPartSizeZ"));
-  set("batchPartOutput",'local folder = Instance.new("Folder")\\nfolder.Name = "GeneratedParts"\\nfolder.Parent = workspace\\n\\nlocal partCount = '+count+'\\nlocal partSize = Vector3.new('+[x,y,z].join(", ")+')\\n\\nfor i = 1, partCount do\\n    local part = Instance.new("Part")\\n    part.Name = "'+name+'_" .. i\\n    part.Size = partSize\\n    part.Anchored = true\\n    part.Position = Vector3.new((i - 1) * (partSize.X + 1), 5, 0)\\n    part.Parent = folder\\nend');
+  set("batchPartOutput",'local folder = Instance.new("Folder")\nfolder.Name = "GeneratedParts"\nfolder.Parent = workspace\n\nlocal partCount = '+count+'\nlocal partSize = Vector3.new('+[x,y,z].join(", ")+')\n\nfor i = 1, partCount do\n    local part = Instance.new("Part")\n    part.Name = "'+name+'_" .. i\n    part.Size = partSize\n    part.Anchored = true\n    part.Position = Vector3.new((i - 1) * (partSize.X + 1), 5, 0)\n    part.Parent = folder\nend');
  };
  const refreshAll=()=>{updateCFrame();updateRange();updateHSV();updatePart();updateGui();updateBatchParts();};
  ["cfX","cfY","cfZ","cfRX","cfRY","cfRZ","rangeMin","rangeMax","hsvH","hsvS","hsvV","partName","partSX","partSY","partSZ","partAnchored","guiName","toolGuiText","guiW","guiH","batchPartCount","batchPartName","batchPartSizeX","batchPartSizeY","batchPartSizeZ"].forEach(id=>{const el=byId(id);if(el){el.addEventListener("input",refreshAll);el.addEventListener("change",refreshAll)}});
