@@ -540,7 +540,7 @@ function applyEnglishStatic(){
 
 let language=localStorage.getItem("rt-language")==="en"?"en":"cs", selectedExample=examples[0];
 let stats=[{name:"Coins",type:"IntValue",value:"0",visible:true},{name:"Level",type:"IntValue",value:"1",visible:true},{name:"SecretXP",type:"IntValue",value:"0",visible:false}];
-let favorites=JSON.parse(localStorage.getItem("rt-favorites")||"[]");
+let favorites=[];try{const savedFavorites=JSON.parse(localStorage.getItem("rt-favorites")||"[]");if(Array.isArray(savedFavorites))favorites=savedFavorites.filter(value=>typeof value==="string")}catch{}
 const t=k=>translations[language][k]||k;
 function applyLanguage(){
  document.documentElement.lang=language;
