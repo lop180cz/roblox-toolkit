@@ -653,6 +653,7 @@ function updatePlanUI(){
  if(sidebarPlan)sidebarPlan.textContent=plan==="free"?"Bezplatný účet":PLAN_NAMES[plan]+" · testovací režim";
  const select=document.getElementById("developerPlanSelect");
  if(select)select.value=plan;
+ document.querySelectorAll("[data-plan-card]").forEach(card=>card.classList.toggle("plan-card-current",card.dataset.planCard===plan));
  setupPlanGates();
 }
 document.querySelectorAll(".nav-item[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
