@@ -264,6 +264,6 @@ body{overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .nav-plan-badge.plan-pro{border-color:#62558f;background:#2a2440;color:#d4c7ff}
 .nav-plan-badge.plan-proplus{border-color:#8c6a3d;background:#392d1e;color:#ffdda8}
 .nav-plan-badge.plan-mixed{border-color:#5d6680;background:#252d3b;color:#c5d1e7}
-.plan-requirement-tag{display:inline-flex;vertical-align:middle;margin-left:8px;padding:3px 6px;border:1px solid #62558f;border-radius:5px;background:#2a2440;color:#d4c7ff;font:900 9px/1.2 inherit;letter-spacing:.04em}
+.plan-requirement-tag{display:inline-flex;vertical-align:middle;margin-left:8px;padding:3px 6px;border:1px solid #62558f;border-radius:5px;background:#2a2440;color:#d4c7ff;font-family:inherit;font-size:9px;font-weight:900;line-height:1.2;letter-spacing:.04em}
 .batch-builder-card .plan-requirement-tag{border-color:#8c6a3d;background:#392d1e;color:#ffdda8}
 @media(max-width:900px){.nav-item{gap:8px;padding:11px 9px}.nav-plan-badge{font-size:7px;padding:3px 4px}}
