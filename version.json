@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "releaseDate": "2026-12-27",
-  "notes": "Major platform expansion: Luau editor with advisory analyzer and formatter, game economy/UI/DataStore/quest designers, Roblox Academy with progress tracking, and a local project workspace with script saving and export. Czech and English interface."
+  "notes": "Added Visual Script Builder, GUI Studio, advisory Security Center, Game Project Manager, and transparent Free/Pro/Pro+ proposed pricing. Czech and English labels included. Billing and server-side PRO entitlements remain inactive."
 }
