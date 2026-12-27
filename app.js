@@ -605,7 +605,55 @@ const englishStaticText={
  "Kopírovat kód":"Copy code","Kopírovat":"Copy","Zkopírováno!":"Copied!","Kopírování selhalo":"Copy failed",
  "Žádný skript neodpovídá hledání. Zkus jiné slovo nebo filtr.":"No scripts match your search. Try another keyword or filter.",
  "V tomto filtru nejsou bezplatné skripty":"No free scripts in this filter",
- "Vybrané položky patří do Plné verze. Můžeš si je prohlédnout v přehledu Plné verze.":"The selected items are part of the Pro version. You can view them on the Pro overview page."
+ "Vybrané položky patří do Plné verze. Můžeš si je prohlédnout v přehledu Plné verze.":"The selected items are part of the Pro version. You can view them on the Pro overview page.",
+ "Pracovní prostor":"Workspace",
+ "Vývojářská konzole":"Developer console",
+ "Vlož vývojářský kód. Potom můžeš přepínat FREE, PRO a PRO+ a testovat zamčené funkce.":"Enter the developer code. Then switch between FREE, PRO and PRO+ to test locked features.",
+ "Vývojářský režim je vypnutý.":"Developer mode is off.",
+ "Zadej vývojářský kód":"Enter developer code",
+ "Aktivovat režim":"Activate mode",
+ "Testovací tarif":"Test plan",
+ "Použít tarif":"Apply plan",
+ "Vypnout vývojářský režim":"Disable developer mode",
+ "1. Prvek a obsah":"1. Element and content",
+ "2. Tvar a barvy":"2. Shape and colors",
+ "3. Ohraničení a efekty":"3. Borders and effects",
+ "4. Text a umístění":"4. Text and position",
+ "Image asset ID (volitelné)":"Image asset ID (optional)",
+ "Zaoblený obdélník":"Rounded rectangle",
+ "Ostré rohy":"Square corners",
+ "Kruh / ovál":"Circle / oval",
+ "Pilulka":"Pill",
+ "TextBox – vstupní pole":"TextBox – input field",
+ "ImageButton – obrázkové tlačítko":"ImageButton – image button",
+ "ScrollingFrame – posuvný panel":"ScrollingFrame – scrolling panel",
+ "CanvasGroup – skupina":"CanvasGroup – group",
+ "Text / placeholder":"Text / placeholder",
+ "Název prvku":"Element name",
+ "Typ prvku":"Element type",
+ "Zaoblení rohů":"Corner radius",
+ "Průhlednost pozadí":"Background transparency",
+ "Barva pozadí":"Background color",
+ "Barva textu":"Text color",
+ "Zapnout obrys (UIStroke)":"Enable outline (UIStroke)",
+ "Tloušťka obrysu":"Outline thickness",
+ "Barva obrysu":"Outline color",
+ "Barevný přechod (UIGradient)":"Color gradient (UIGradient)",
+ "Druhá barva":"Second color",
+ "Rotace přechodu":"Gradient rotation",
+ "Velikost textu":"Text size",
+ "Zarovnání textu":"Text alignment",
+ "Rotace prvku":"Element rotation",
+ "Pozice X (Scale)":"Position X (Scale)",
+ "Pozice Y (Scale)":"Position Y (Scale)",
+ "Ukotvit na střed (AnchorPoint 0.5, 0.5)":"Center anchor (AnchorPoint 0.5, 0.5)",
+ "Přidat ukázkovou funkci tlačítka":"Add sample button action",
+ "Vygenerovat Roblox GUI kód":"Generate Roblox GUI code",
+ "Živý náhled":"Live preview",
+ "Náhled je orientační. Finální vzhled ověř v Roblox Studiu.":"Preview is approximate. Verify the final appearance in Roblox Studio.",
+ "Vygenerovaný Luau kód":"Generated Luau code",
+ "Kopírovat celý kód":"Copy full code",
+ "Nastavení je rozdělené do rozbalovacích částí. Otevři jen to, co právě upravuješ; náhled a kód zůstávají vedle.":"Settings are grouped into collapsible sections. Open only what you are editing; the preview and code stay beside the controls.",
 };
 Object.assign(englishStaticText, {
   "Lua Editor": "Lua Editor",
@@ -854,7 +902,7 @@ function applyLanguage(){
  if(pageLabel)document.getElementById("pageName").textContent=pageLabel.textContent.trim();
  renderStats();renderExamples(document.getElementById("scriptSearch").value);renderFavorites();renderToolLabels();renderApi(document.getElementById("apiSearch").value);
  const devStatus=document.getElementById("developerCodeStatus");if(devStatus?.dataset.cs)devStatus.textContent=localizedText(devStatus.dataset.cs,devStatus.dataset.en||devStatus.dataset.cs);
- updateNavPlanBadges();setupPlanGates();
+ updateNavPlanBadges();setupPlanGates();window.refreshToolkitUpdaterLanguage?.();
 }
 const PLAN_LEVELS={free:0,pro:1,proplus:2};
 const PLAN_NAMES={free:"FREE",pro:"PRO",proplus:"PRO+"};
@@ -1280,141 +1328,59 @@ applyLanguage();showPage("home");renderStats();
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 
 
-// ROBLOX TOOLKIT ONE-CLICK ONLINE UPDATER
+// ROBLOX TOOLKIT LIVE RELEASE CHECKER + ONE-CLICK UPDATER
 (() => {
-  const CURRENT_VERSION = "1.1.6";
-  const VERSION_URL = "./version.json";
-  const button = document.getElementById("updateButton");
-  const label = document.getElementById("updateLabel");
-  if (!button || !label) return;
-
-  let checking = false;
-  let updating = false;
-  let updateAvailable = false;
-  button.hidden = true;
-
-  const newer = (remote, current) => {
-    const a = String(remote).split(".").map(Number);
-    const b = String(current).split(".").map(Number);
-    for (let i = 0; i < Math.max(a.length, b.length); i++) {
-      const x = a[i] || 0, y = b[i] || 0;
-      if (x > y) return true;
-      if (x < y) return false;
-    }
-    return false;
-  };
-  const setLabel = value => { label.textContent = value; };
-
-  async function checkForUpdates() {
-    if (checking || updating) return;
-    checking = true;
-    try {
-      const response = await fetch(VERSION_URL + "?t=" + Date.now(), {cache:"no-store"});
-      if (!response.ok) throw new Error("Version check failed");
-      const data = await response.json();
-      updateAvailable = !!data.version && newer(data.version, CURRENT_VERSION);
-      if (updateAvailable) {
-        button.hidden = false;
-        button.classList.add("update-available");
-        setLabel("Je dostupná aktualizace · " + data.version);
-        button.title = data.notes || "";
-      } else {
-        button.hidden = true;
-        button.classList.remove("update-available");
-      }
-    } catch (error) {
-      console.warn("Roblox Toolkit update check:", error);
-    } finally {
-      checking = false;
-    }
-  }
-
-  function waitForState(worker, targetState) {
-    return new Promise(resolve => {
-      if (!worker || worker.state === targetState) return resolve(true);
-      const timeout = setTimeout(() => resolve(false), 20000);
-      const listener = () => {
-        if (worker.state === targetState || worker.state === "redundant") {
-          clearTimeout(timeout);
-          worker.removeEventListener("statechange", listener);
-          resolve(worker.state === targetState);
-        }
-      };
-      worker.addEventListener("statechange", listener);
-    });
-  }
-
-  async function installUpdate() {
-    if (!updateAvailable || updating) return;
-    updating = true;
-    button.disabled = true;
-    setLabel("Stahuji aktualizaci…");
-    try {
-      if (!("serviceWorker" in navigator)) {
-        location.reload();
-        return;
-      }
-
-      const registration = await navigator.serviceWorker.getRegistration("./") ||
-        await navigator.serviceWorker.register("./sw.js");
-
-      let foundWorkerResolve;
-      const foundWorker = new Promise(resolve => { foundWorkerResolve = resolve; });
-      const onUpdateFound = () => {
-        if (registration.installing) foundWorkerResolve(registration.installing);
-      };
-      registration.addEventListener("updatefound", onUpdateFound);
-      if (registration.waiting) foundWorkerResolve(registration.waiting);
-      else if (registration.installing) foundWorkerResolve(registration.installing);
-
-      await registration.update();
-      let worker = registration.waiting || registration.installing;
-      if (!worker) {
-        worker = await Promise.race([
-          foundWorker,
-          new Promise(resolve => setTimeout(() => resolve(null), 20000))
-        ]);
-      }
-      registration.removeEventListener("updatefound", onUpdateFound);
-
-      if (worker && worker.state !== "installed") {
-        setLabel(language === "en" ? "Installing update…" : "Instaluji aktualizaci…");
-        await waitForState(worker, "installed");
-      }
-
-      const waitingWorker = registration.waiting;
-      if (waitingWorker) {
-        waitingWorker.postMessage({type:"SKIP_WAITING"});
-      } else if (worker && worker.state === "installed") {
-        worker.postMessage({type:"SKIP_WAITING"});
-      }
-
-      setLabel(language === "en" ? "Reloading…" : "Obnovuji stránku…");
-      const controllerChanged = new Promise(resolve => {
-        const timeout = setTimeout(resolve, 12000);
-        navigator.serviceWorker.addEventListener("controllerchange", () => {
-          clearTimeout(timeout);
-          resolve();
-        }, {once:true});
-      });
-      await controllerChanged;
-      location.reload();
-    } catch (error) {
-      console.error("Update installation failed:", error);
-      setLabel("Načítám nejnovější verzi…");
-      location.reload();
-    }
-  }
-
-  button.addEventListener("click", installUpdate);
-  checkForUpdates();
-  setInterval(checkForUpdates, 30000);
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) checkForUpdates();
+ const CURRENT_VERSION="1.4.1", VERSION_URL="./version.json";
+ const button=document.getElementById("updateButton"), label=document.getElementById("updateLabel");
+ if(!button||!label)return;
+ let checking=false,updating=false,updateAvailable=false,remoteVersion=CURRENT_VERSION,releaseNotes="";
+ button.hidden=false;button.setAttribute("aria-live","polite");
+ const msg=(cs,en)=>language==="en"?en:cs;
+ const newer=(a,b)=>{const x=String(a).split(".").map(v=>parseInt(v,10)||0),y=String(b).split(".").map(v=>parseInt(v,10)||0);for(let i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0);}return false;};
+ function renderStatus(){
+  button.hidden=false;button.disabled=updating||!updateAvailable;
+  button.classList.toggle("update-available",updateAvailable);button.classList.toggle("update-current",!updateAvailable&&!updating);
+  if(updating)return;
+  if(updateAvailable){label.textContent=msg("Aktualizace dostupná · v"+remoteVersion,"Update available · v"+remoteVersion);button.title=releaseNotes||msg("Je připravena nová verze.","A new release is ready.");}
+  else{label.textContent=msg("Vydaná verze · v"+CURRENT_VERSION+" · Máš aktuální verzi","Release version · v"+CURRENT_VERSION+" · You're up to date");button.title=msg("Používáš nejnovější vydanou verzi.","You're using the latest released version.");}
+ }
+ async function checkForUpdates(){
+  if(checking||updating||!navigator.onLine)return;checking=true;
+  try{const response=await fetch(VERSION_URL+"?check="+Date.now(),{cache:"no-store",headers:{"Cache-Control":"no-cache"}});
+   if(!response.ok)throw new Error("Release check failed: "+response.status);
+   const data=await response.json();if(!data.version)throw new Error("Missing version");
+   remoteVersion=String(data.version);releaseNotes=language==="en"?(data.notesEn||data.notes||""):(data.notesCs||data.notes||"");
+   updateAvailable=newer(remoteVersion,CURRENT_VERSION);renderStatus();
+  }catch(error){console.warn("Release check:",error);}finally{checking=false;}
+ }
+ function waitInstalled(worker){
+  return new Promise(resolve=>{if(!worker||["installed","activated"].includes(worker.state))return resolve(true);
+   const timeout=setTimeout(()=>resolve(false),30000);
+   const listener=()=>{if(["installed","activated","redundant"].includes(worker.state)){clearTimeout(timeout);worker.removeEventListener("statechange",listener);resolve(["installed","activated"].includes(worker.state));}};
+   worker.addEventListener("statechange",listener);
   });
-  window.addEventListener("focus", checkForUpdates);
+ }
+ async function installUpdate(){
+  if(!updateAvailable||updating)return;updating=true;button.disabled=true;label.textContent=msg("Připravuji aktualizaci…","Preparing update…");
+  try{
+   if(!("serviceWorker"in navigator)){const u=new URL(location.href);u.searchParams.set("refresh",Date.now());location.replace(u.href);return;}
+   const reg=await navigator.serviceWorker.getRegistration("./")||await navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"});
+   const changed=new Promise(resolve=>{let done=false;const finish=()=>{if(!done){done=true;resolve(true);}};navigator.serviceWorker.addEventListener("controllerchange",finish,{once:true});setTimeout(()=>{if(!done){done=true;resolve(false);}},40000);});
+   await reg.update();let worker=reg.waiting||reg.installing;
+   if(worker&&!["installed","activated"].includes(worker.state)){label.textContent=msg("Instaluji aktualizaci…","Installing update…");if(!await waitInstalled(worker))throw new Error("Service worker installation timed out");}
+   worker=reg.waiting||(reg.installing&&reg.installing.state==="installed"?reg.installing:null);if(worker)worker.postMessage({type:"SKIP_WAITING"});
+   await changed;label.textContent=msg("Aktualizace dokončena. Obnovuji…","Update complete. Reloading…");
+   const u=new URL(location.href);u.searchParams.set("refresh",Date.now());location.replace(u.href);
+  }catch(error){console.error("Update failed:",error);updating=false;label.textContent=msg("Aktualizaci se nepodařilo nainstalovat. Zkus to znovu.","Could not install the update. Please try again.");button.disabled=false;}
+ }
+ button.addEventListener("click",installUpdate);window.refreshToolkitUpdaterLanguage=renderStatus;
+ checkForUpdates();setInterval(checkForUpdates,7000);
+ let lastSwCheck=0;
+ async function checkSw(){if(!("serviceWorker"in navigator)||!navigator.onLine||Date.now()-lastSwCheck<25000)return;lastSwCheck=Date.now();try{const reg=await navigator.serviceWorker.getRegistration("./");if(reg)await reg.update();}catch(e){console.debug("SW check:",e);}}
+ setInterval(checkSw,12000);
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden){checkForUpdates();checkSw();}});
+ window.addEventListener("focus",()=>{checkForUpdates();checkSw();});window.addEventListener("online",checkForUpdates);renderStatus();
 })();
-
 function setupRoadmap(){
  const key="rt-roadmap-v1";
  let saved={};try{saved=JSON.parse(localStorage.getItem(key)||"{}")}catch{}

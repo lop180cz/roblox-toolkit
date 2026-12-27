@@ -1,5 +1,7 @@
 {
-  "version": "1.4.0",
+  "version": "1.4.1",
   "releaseDate": "2026-12-27",
-  "notes": "GUI Studio redesigned as an advanced responsive builder: multiple Roblox UI instance types, circles and pill shapes, adjustable corner radius, transparency, UIStroke, UIGradient, text styling, images, position, rotation, live preview and full Luau generation."
+  "releaseName": "Release 1.4.1",
+  "notesCs": "Přehlednější GUI Studio s rozbalovacími sekcemi, lepším přepínáním češtiny a angličtiny a rychlejší kontrolou vydaných aktualizací.",
+  "notesEn": "Clearer GUI Studio with collapsible sections, improved Czech and English localization, and faster release update checks."
 }
