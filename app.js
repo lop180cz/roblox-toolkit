@@ -74,11 +74,17 @@ function setupDeveloperTools(){
  const updateHSV=()=>{const v=["hsvH","hsvS","hsvV"].map(id=>clamp01(num(id)));set("hsvOutput","Color3.fromHSV("+v.join(", ")+")");if(byId("hsvPreview"))byId("hsvPreview").style.background="hsl("+v[0]*360+"deg "+v[1]*100+"% "+v[2]*50+"%)";};
  const updatePart=()=>{const name=value("partName").replace(/[^A-Za-z0-9_]/g,"")||"Part";set("partOutput",'local part = Instance.new("Part")\npart.Name = "'+name+'"\npart.Size = Vector3.new('+[Math.max(.1,num("partSX")),Math.max(.1,num("partSY")),Math.max(.1,num("partSZ"))].join(", ")+')\npart.Anchored = '+(byId("partAnchored")?.checked?"true":"false")+'\npart.Parent = workspace');};
  const updateGui=()=>{const name=value("guiName").replace(/[^A-Za-z0-9_]/g,"")||"Button";const label=value("toolGuiText").replace(/["\\\\]/g,"");set("toolGuiOutput",'local button = Instance.new("TextButton")\nbutton.Name = "'+name+'"\nbutton.Text = "'+label+'"\nbutton.Size = UDim2.fromScale('+clamp01(num("guiW"))+', '+clamp01(num("guiH"))+')\nbutton.Parent = script.Parent');};
- const refreshAll=()=>{updateCFrame();updateRange();updateHSV();updatePart();updateGui();};
- ["cfX","cfY","cfZ","cfRX","cfRY","cfRZ","rangeMin","rangeMax","hsvH","hsvS","hsvV","partName","partSX","partSY","partSZ","partAnchored","guiName","toolGuiText","guiW","guiH"].forEach(id=>{const el=byId(id);if(el){el.addEventListener("input",refreshAll);el.addEventListener("change",refreshAll)}});
- [["cfOutput","copyCf"],["rangeOutput","copyRange"],["hsvOutput","copyHsv"],["partOutput","copyPart"],["toolGuiOutput","copyGui"]].forEach(([out,btn])=>byId(btn)?.addEventListener("click",()=>copy(out,btn)));
+ const updateBatchParts=()=>{
+  const count=Math.max(1,Math.min(50,Math.floor(num("batchPartCount")||1)));
+  const name=value("batchPartName").replace(/[^A-Za-z0-9_]/g,"")||"Part";
+  const x=Math.max(.1,num("batchPartSizeX")),y=Math.max(.1,num("batchPartSizeY")),z=Math.max(.1,num("batchPartSizeZ"));
+  set("batchPartOutput",'local folder = Instance.new("Folder")\\nfolder.Name = "GeneratedParts"\\nfolder.Parent = workspace\\n\\nlocal partCount = '+count+'\\nlocal partSize = Vector3.new('+[x,y,z].join(", ")+')\\n\\nfor i = 1, partCount do\\n    local part = Instance.new("Part")\\n    part.Name = "'+name+'_" .. i\\n    part.Size = partSize\\n    part.Anchored = true\\n    part.Position = Vector3.new((i - 1) * (partSize.X + 1), 5, 0)\\n    part.Parent = folder\\nend');
+ };
+ const refreshAll=()=>{updateCFrame();updateRange();updateHSV();updatePart();updateGui();updateBatchParts();};
+ ["cfX","cfY","cfZ","cfRX","cfRY","cfRZ","rangeMin","rangeMax","hsvH","hsvS","hsvV","partName","partSX","partSY","partSZ","partAnchored","guiName","toolGuiText","guiW","guiH","batchPartCount","batchPartName","batchPartSizeX","batchPartSizeY","batchPartSizeZ"].forEach(id=>{const el=byId(id);if(el){el.addEventListener("input",refreshAll);el.addEventListener("change",refreshAll)}});
+ [["cfOutput","copyCf"],["rangeOutput","copyRange"],["hsvOutput","copyHsv"],["partOutput","copyPart"],["toolGuiOutput","copyGui"],["batchPartOutput","copyBatchPart"]].forEach(([out,btn])=>byId(btn)?.addEventListener("click",()=>copy(out,btn)));
  refreshAll();
- updateRGB();updateVector();updateUdim();updateTween();updatePath();updateInstance();updateEvent();updateVariable();
+ updateRGB();updateVector();updateUdim();updateTween();updatePath();updateInstance();updateEvent();updateVariable();updateBatchParts();
 }
 function localizedName(s){return language==="en"?(s.nameEn||s.name):(s.nameCs||legacyNamesCS[s.name]||s.name);}
 function localizedCategory(s){const pair=categoryNames[s.category]||[s.category||"Ostatní",s.category||"Other"];return language==="en"?pair[1]:pair[0];}
@@ -551,11 +557,103 @@ function applyLanguage(){
  const active=document.querySelector(".nav-item.active");if(active)document.getElementById("pageName").textContent=active.innerText.trim();
  renderStats();renderExamples(document.getElementById("scriptSearch").value);renderFavorites();renderToolLabels();renderApi(document.getElementById("apiSearch").value);
 }
+const PLAN_LEVELS={free:0,pro:1,proplus:2};
+const PLAN_NAMES={free:"FREE",pro:"PRO",proplus:"PRO+"};
+const DEV_CODE_SHA256="8cd52f0d0420006f2c81c392ecbdee8858f5ddc1ea8a8b045a8e7b004adf395d";
+function getCurrentPlan(){
+ if(localStorage.getItem("rt-dev-mode")!=="1")return "free";
+ const plan=localStorage.getItem("rt-dev-plan")||"free";
+ return Object.prototype.hasOwnProperty.call(PLAN_LEVELS,plan)?plan:"free";
+}
+function hasPlan(required="free"){
+ return PLAN_LEVELS[getCurrentPlan()]>= (PLAN_LEVELS[required]??99);
+}
+function showPlanNotice(required,feature){
+ const notice=document.getElementById("planAccessNotice");
+ if(!notice)return;
+ notice.hidden=false;
+ const name=PLAN_NAMES[required]||"PRO";
+ notice.textContent=language==="en"
+  ? feature+" requires "+name+". This is a proposed plan; use the developer console to test access."
+  : "Funkce „"+feature+"“ vyžaduje tarif "+name+". Tarif je zatím pouze návrh; přístup můžeš otestovat ve vývojářské konzoli.";
+}
 function showPage(name){
+ const target=document.getElementById("page-"+name);
+ const required=target?.dataset.requiredPlan;
+ if(required&&!hasPlan(required)){
+  const feature=target.querySelector("h1")?.textContent||name;
+  showPlanNotice(required,feature);
+  name="pro";
+ }else if(name==="pro"){
+  const notice=document.getElementById("planAccessNotice");
+  if(notice&&!notice.dataset.persistent)notice.hidden=true;
+ }
  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===`page-${name}`));
  document.querySelectorAll(".nav-item[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
  const active=document.querySelector(`.nav-item[data-page="${name}"]`);document.getElementById("pageName").textContent=active?active.innerText.trim():name;
  document.getElementById("sidebar").classList.remove("open");
+}
+function setupDeveloperConsole(){
+ const input=document.getElementById("developerCodeInput");
+ const activate=document.getElementById("activateDeveloperCode");
+ const controls=document.getElementById("developerControls");
+ const select=document.getElementById("developerPlanSelect");
+ const status=document.getElementById("developerCodeStatus");
+ const setStatus=(message,kind="info")=>{if(status){status.textContent=message;status.className="developer-status "+kind;}};
+ if(!input||!activate||!controls||!select||!status)return;
+ const active=localStorage.getItem("rt-dev-mode")==="1";
+ controls.hidden=!active;
+ if(active)select.value=getCurrentPlan();
+ setStatus(active?"Vývojářský režim je aktivní.":"Vývojářský režim je vypnutý.",active?"success":"info");
+ activate.addEventListener("click",async()=>{
+  const code=input.value.trim().toUpperCase();
+  if(!code){setStatus("Nejdřív zadej vývojářský kód.","error");return;}
+  if(!window.crypto?.subtle){setStatus("Tento prohlížeč nepodporuje bezpečné ověření kódu. Otevři web přes HTTPS.","error");return;}
+  activate.disabled=true;
+  try{
+   const digest=await window.crypto.subtle.digest("SHA-256",new TextEncoder().encode(code));
+   const hash=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,"0")).join("");
+   if(hash!==DEV_CODE_SHA256){setStatus("Nesprávný vývojářský kód.","error");return;}
+   localStorage.setItem("rt-dev-mode","1");
+   if(!PLAN_LEVELS[localStorage.getItem("rt-dev-plan")])localStorage.setItem("rt-dev-plan","free");
+   controls.hidden=false;
+   select.value=getCurrentPlan();
+   input.value="";
+   setStatus("Vývojářský režim aktivován. Můžeš přepínat tarify.","success");
+   updatePlanUI();
+  }catch(error){setStatus("Kód se nepodařilo ověřit. Zkus to znovu.","error");}
+  finally{activate.disabled=false;}
+ });
+ document.getElementById("applyDeveloperPlan")?.addEventListener("click",()=>{
+  if(localStorage.getItem("rt-dev-mode")!=="1")return;
+  const plan=PLAN_LEVELS[select.value]!==undefined?select.value:"free";
+  localStorage.setItem("rt-dev-plan",plan);
+  setStatus("Testovací tarif byl přepnut na "+PLAN_NAMES[plan]+".","success");
+  updatePlanUI();
+  const activePage=document.querySelector(".page.active");
+  if(activePage?.dataset.requiredPlan&&!hasPlan(activePage.dataset.requiredPlan))showPage("home");
+ });
+ document.getElementById("disableDeveloperMode")?.addEventListener("click",()=>{
+  localStorage.removeItem("rt-dev-mode");
+  localStorage.removeItem("rt-dev-plan");
+  controls.hidden=true;
+  select.value="free";
+  setStatus("Vývojářský režim vypnut. Tarif je zpět FREE.","info");
+  updatePlanUI();
+  showPage("home");
+ });
+}
+function updatePlanUI(){
+ const plan=getCurrentPlan();
+ const badge=document.getElementById("currentPlanBadge");
+ if(badge){badge.textContent=PLAN_NAMES[plan];badge.dataset.plan=plan;badge.title="Aktuální testovací tarif";}
+ const accountPlan=document.getElementById("accountPlan");
+ if(accountPlan)accountPlan.textContent=plan==="free"?"Free · zdarma":plan==="pro"?"PRO · vývojářský test":"PRO+ · vývojářský test";
+ const sidebarPlan=document.getElementById("sidebarUserPlan");
+ if(sidebarPlan)sidebarPlan.textContent=plan==="free"?"Bezplatný účet":PLAN_NAMES[plan]+" · testovací režim";
+ const select=document.getElementById("developerPlanSelect");
+ if(select)select.value=plan;
+ setupPlanGates();
 }
 document.querySelectorAll(".nav-item[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 const languageSelect=document.getElementById("languageSelect");if(languageSelect)languageSelect.addEventListener("change",()=>{language=languageSelect.value==="en"?"en":"cs";localStorage.setItem("rt-language",language);applyLanguage();});
@@ -818,7 +916,7 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http"))addEvent
 
 // ROBLOX TOOLKIT ONE-CLICK ONLINE UPDATER
 (() => {
-  const CURRENT_VERSION = "1.1.1";
+  const CURRENT_VERSION = "1.1.2";
   const VERSION_URL = "./version.json";
   const button = document.getElementById("updateButton");
   const label = document.getElementById("updateLabel");
@@ -960,16 +1058,29 @@ function setupRoadmap(){
  updateRoadmapProgress();
 }
 function setupPlanGates(){
- document.querySelectorAll('[data-plan="pro"]').forEach(card=>{
-  if(card.querySelector(".pro-overlay"))return;
+ document.querySelectorAll("[data-plan]").forEach(card=>{
+  const required=card.dataset.plan==="proplus"?"proplus":"pro";
+  const allowed=hasPlan(required);
+  const oldOverlay=card.querySelector(":scope > .pro-overlay");
+  if(allowed){
+   card.classList.remove("locked-tool");
+   oldOverlay?.remove();
+   return;
+  }
   card.classList.add("locked-tool");
-  const overlay=document.createElement("button");overlay.type="button";overlay.className="pro-overlay";
-  overlay.innerHTML='<span class="pro-overlay-icon">✦</span><strong>Funkce plné verze</strong><small>Prohlédni si, co získáš v rozšířeném balíku.</small><span class="pro-overlay-link">Zobrazit plnou verzi →</span>';
-  overlay.addEventListener("click",()=>showPage("pro"));
+  if(oldOverlay)return;
+  const overlay=document.createElement("button");
+  overlay.type="button";
+  overlay.className="pro-overlay";
+  overlay.setAttribute("aria-label",required==="proplus"?"PRO+ feature locked":"PRO feature locked");
+  overlay.innerHTML=required==="proplus"
+   ?'<span class="pro-overlay-icon">✦</span><strong>Funkce PRO+</strong><small>Tato funkce vyžaduje nejvyšší testovací tarif.</small><span class="pro-overlay-link">Zobrazit tarify →</span>'
+   :'<span class="pro-overlay-icon">✦</span><strong>Funkce PRO</strong><small>Tato funkce je dostupná v tarifu PRO nebo PRO+.</small><span class="pro-overlay-link">Zobrazit tarify →</span>';
+  overlay.addEventListener("click",()=>{showPlanNotice(required,card.querySelector("h3")?.textContent||"Tato funkce");showPage("pro");const notice=document.getElementById("planAccessNotice");if(notice)notice.hidden=false;});
   card.appendChild(overlay);
  });
 }
-setupRoadmap();setupPlanGates();
+setupRoadmap();setupDeveloperConsole();setupPlanGates();updatePlanUI();
 
  
 // ROBLOX TOOLKIT SUPABASE AUTH
@@ -1156,7 +1267,7 @@ setupRoadmap();setupPlanGates();
  ];const found=checks.filter(x=>x[0]).map(x=>x[1]);const host=$("securityResults");host.innerHTML="";const title=document.createElement("strong");title.textContent=tr("Kontrola dokončena · ","Scan complete · ")+(found.length?found.length+" "+tr("upozornění","warnings"):tr("bez nalezených vzorů","no patterns found"));host.append(title);if(found.length){const ul=document.createElement("ul");found.forEach(v=>{const li=document.createElement("li");li.textContent=v;ul.append(li)});host.append(ul)}else{const p=document.createElement("p");p.textContent=tr("Nebyl nalezen žádný z kontrolovaných vzorů. To není záruka bezpečnosti.","None of the checked patterns were found. This is not a security guarantee.");host.append(p)}});
  const projectKey="rt-project-manager-v1";let projects=[];try{projects=JSON.parse(localStorage.getItem(projectKey)||"[]")}catch{};const saveProjects=()=>localStorage.setItem(projectKey,JSON.stringify(projects));
  const renderProjects=()=>{const list=$("projectList"),picker=$("projectPicker"),tasks=$("projectTasks");if(!list||!picker||!tasks)return;list.innerHTML="";picker.innerHTML="";projects.forEach((p,i)=>{const o=document.createElement("option");o.value=p.id;o.textContent=p.name;picker.append(o);const row=document.createElement("div");row.className="workspace-item";const info=document.createElement("div");const title=document.createElement("strong");title.textContent=p.name;const meta=document.createElement("small");meta.textContent=p.tasks.length+" "+tr("úkolů","tasks");info.append(title,meta);const del=document.createElement("button");del.className="remove-button";del.textContent="×";del.title=tr("Smazat projekt","Delete project");del.onclick=()=>{projects.splice(i,1);saveProjects();renderProjects()};row.append(info,del);list.append(row)});tasks.innerHTML="";const active=projects.find(p=>p.id===picker.value)||projects[0];if(!active){const empty=document.createElement("p");empty.textContent=tr("Nejdřív vytvoř projekt.","Create a project first.");tasks.append(empty);return}picker.value=active.id;active.tasks.forEach((task,i)=>{const row=document.createElement("div");row.className="workspace-item";const title=document.createElement("strong");title.textContent=task.title;const status=document.createElement("select");status.className="field compact";[["todo",tr("K řešení","To do")],["doing",tr("Probíhá","In progress")],["done",tr("Hotovo","Done")]].forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;status.append(o)});status.value=task.status;status.onchange=()=>{active.tasks[i].status=status.value;saveProjects()};const del=document.createElement("button");del.className="remove-button";del.textContent="×";del.onclick=()=>{active.tasks.splice(i,1);saveProjects();renderProjects()};row.append(title,status,del);tasks.append(row)})};
- $("createProject")?.addEventListener("click",()=>{const name=$("projectTitle").value.trim();if(!name){alert(tr("Zadej název projektu.","Enter a project name."));return}if(projects.length>=1){alert(tr("V bezplatné lokální verzi můžeš mít maximálně 1 projekt.","The free local version supports up to 1 project."));return}projects.unshift({id:"p"+Date.now(),name,description:$("projectDescription").value,tasks:[],created:Date.now()});saveProjects();$("projectTitle").value="";$("projectDescription").value="";renderProjects()});
+ $("createProject")?.addEventListener("click",()=>{const name=$("projectTitle").value.trim();if(!name){alert(tr("Zadej název projektu.","Enter a project name."));return}if(!hasPlan("pro")&&projects.length>=1){alert(tr("V bezplatné lokální verzi můžeš mít maximálně 1 projekt. Tarif PRO odemyká více projektů.","The free local version supports 1 project. PRO unlocks more projects."));return}projects.unshift({id:"p"+Date.now(),name,description:$("projectDescription").value,tasks:[],created:Date.now()});saveProjects();$("projectTitle").value="";$("projectDescription").value="";renderProjects()});
  $("projectPicker")?.addEventListener("change",renderProjects);
  $("addProjectTask")?.addEventListener("click",()=>{const p=projects.find(x=>x.id===$("projectPicker").value),title=$("projectTaskTitle").value.trim();if(!p||!title){alert(tr("Vyber projekt a zadej název úkolu.","Choose a project and enter a task title."));return}p.tasks.push({title,status:$("projectTaskStatus").value});$("projectTaskTitle").value="";saveProjects();renderProjects()});
  $("exportProjects")?.addEventListener("click",()=>{const blob=new Blob([JSON.stringify(projects,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="roblox-toolkit-projects.json";a.click();URL.revokeObjectURL(url)});
