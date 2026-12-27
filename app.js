@@ -1041,13 +1041,47 @@ document.getElementById("generateButton").addEventListener("click",()=>{document
 document.getElementById("copyGenerated").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(document.getElementById("generatedCode").textContent);document.getElementById("generatedMessage").textContent=t("copied")}catch{document.getElementById("generatedMessage").textContent=t("copyFailed")}});
 let activeLibraryCategory="All";
 let activeLibraryType="All";
+// The library contains hundreds of examples. Group the older mixed Czech/English
+// category names into a compact set of clear sections instead of showing 40+ chips.
+function libraryGroup(category){
+ const c=String(category||"").toLocaleLowerCase();
+ if(/data|store|uklád|ulož|saving/.test(c))return "Data";
+ if(/network|komunik|remote/.test(c))return "Networking";
+ if(/security|bezpeč|zabez/.test(c))return "Security";
+ if(/gui|interface|uživatelsk/.test(c))return "Interface";
+ if(/audio|zvuk/.test(c))return "Audio";
+ if(/anim/.test(c))return "Animation";
+ if(/interact|interak/.test(c))return "Interaction";
+ if(/player|hráč|team|tým/.test(c))return "Player";
+ if(/item|předmět|inventář|inventory/.test(c))return "Items";
+ if(/shop|obchod|monet|reward|odměn|economy|měn/.test(c))return "Economy";
+ if(/world|svět|camera|kamera|effect|efekt/.test(c))return "World & effects";
+ if(/build|stavě/.test(c))return "Building";
+ if(/code|kód|module|modul|architecture/.test(c))return "Code & modules";
+ if(/performance|výkon/.test(c))return "Performance";
+ if(/npc|game system|herní systém|gameplay|správa hry|multiplayer|teleport|ovládání/.test(c))return "Game systems";
+ return "Other";
+}
+function libraryGroupLabel(group){
+ const labels={
+  "All":["Všechny skupiny","All groups"],"Data":["Data a ukládání","Data & saving"],
+  "Networking":["Síť a RemoteEvents","Networking"],"Security":["Zabezpečení","Security"],
+  "Interface":["GUI a rozhraní","GUI & interface"],"Audio":["Zvuk","Audio"],
+  "Animation":["Animace","Animation"],"Interaction":["Interakce","Interaction"],
+  "Player":["Hráč a postavy","Players & characters"],"Items":["Předměty a inventář","Items & inventory"],
+  "Economy":["Ekonomika a odměny","Economy & rewards"],"World & effects":["Svět a efekty","World & effects"],
+  "Building":["Stavění","Building"],"Code & modules":["Kód a moduly","Code & modules"],
+  "Performance":["Výkon","Performance"],"Game systems":["Herní systémy","Game systems"],"Other":["Ostatní","Other"]
+ };
+ const pair=labels[group]||[group,group];return language==="en"?pair[1]:pair[0];
+}
 function renderExamples(query="",resetScroll=false){
  const host=document.getElementById("scriptItems");
  if(!host)return;
  const listPanel=host.closest(".library-list");
  const previousScroll=resetScroll?0:(listPanel?.scrollTop||0);
  host.innerHTML="";
- const categories=["All",...new Set(examples.map(s=>s.category||"Other"))];
+ const categories=["All",...new Set(examples.map(s=>libraryGroup(s.category)))];
  const typeBar=document.getElementById("libraryTypes");
  if(typeBar){
   typeBar.innerHTML="";
@@ -1067,7 +1101,7 @@ function renderExamples(query="",resetScroll=false){
    const button=document.createElement("button");
    button.type="button";
    button.className="category-chip"+(activeLibraryCategory===category?" active":"");
-   button.textContent=category==="All"?(language==="en"?"All categories":"Všechny kategorie"):localizedCategory({category});
+   button.textContent=libraryGroupLabel(category);
    button.addEventListener("click",()=>{activeLibraryCategory=category;renderExamples(document.getElementById("scriptSearch").value,true);});
    categoryBar.appendChild(button);
   });
@@ -1075,11 +1109,11 @@ function renderExamples(query="",resetScroll=false){
  const q=query.trim().toLocaleLowerCase();
  const found=examples.filter(s=>
   (activeLibraryType==="All"||s.type===activeLibraryType)&&
-  (activeLibraryCategory==="All"||activeLibraryCategory===(s.category||"Other"))&&
+  (activeLibraryCategory==="All"||activeLibraryCategory===libraryGroup(s.category))&&
   (localizedName(s)+" "+s.name+" "+localizedCategory(s)+" "+s.code).toLocaleLowerCase().includes(q)
  );
  const count=document.getElementById("libraryCount");
- if(count)count.textContent=language==="en"?found.length+" of "+examples.length+" scripts":found.length+" z "+examples.length+" skriptů";
+ if(count)count.textContent=language==="en"?found.length+" of "+examples.length+" scripts · "+categories.length+" groups":found.length+" z "+examples.length+" skriptů · "+categories.length+" skupin";
  if(!found.length){
   host.innerHTML='<div class="library-empty">'+(language==="en"?"No scripts match your search. Try another keyword or filter.":"Žádný skript neodpovídá hledání. Zkus jiné slovo nebo filtr.")+'</div>';
  }else{
@@ -1093,7 +1127,7 @@ function renderExamples(query="",resetScroll=false){
    title.textContent=localizedName(s);
    const meta=document.createElement("span");
    meta.className="script-item-meta";
-   meta.textContent=localizedCategory(s)+" · "+(s.type||"Script");
+   meta.textContent=libraryGroupLabel(libraryGroup(s.category))+" · "+(s.type||"Script");
    const required=s.plan==="proplus"?"proplus":s.plan==="pro"?"pro":"free";
    const unlocked=hasPlan(required);
    const tag=document.createElement("span");
