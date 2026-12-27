@@ -542,6 +542,204 @@ const englishStaticText={
  "V tomto filtru nejsou bezplatné skripty":"No free scripts in this filter",
  "Vybrané položky patří do Plné verze. Můžeš si je prohlédnout v přehledu Plné verze.":"The selected items are part of the Pro version. You can view them on the Pro overview page."
 };
+Object.assign(englishStaticText, {
+  "Lua Editor": "Lua Editor",
+  "Návrhář hry": "Game Designer",
+  "Akademie": "Academy",
+  "Můj pracovní prostor": "My Workspace",
+  "Host": "Guest",
+  "Bezplatný účet": "Free account",
+  "Vše běží": "All systems normal",
+  "TVŮJ TVŮRČÍ PROSTOR": "YOUR CREATOR WORKSPACE",
+  "Vytvářej víc.": "Create more.",
+  "Bez zbytečné práce.": "Skip the busywork.",
+  "Jedno místo pro Roblox vývoj, užitečné nástroje a vlastní skripty. Tohle je začátek.": "One place for Roblox development, useful tools and your own scripts. This is just the beginning.",
+  "Otevřít Leaderstats Editor": "Open Leaderstats Editor",
+  "Prozkoumat knihovnu": "Explore library",
+  "RYCHLÝ PŘÍSTUP": "QUICK ACCESS",
+  "Začni tady": "Start here",
+  "Vytvářej statistiky a ukládání dat bez ručního psaní.": "Build stats and data saving without writing everything by hand.",
+  "Knihovna skriptů": "Script library",
+  "Ukázky a užitečné kódy na jednom místě.": "Examples and useful code in one place.",
+  "Vytvářej hodnoty a hotové části Lua kódu.": "Generate values and ready-to-use Lua code snippets.",
+  "Tohle je teprve začátek.": "This is only the beginning.",
+  "Platformu budeme stavět postupně. Další funkce přibudou podle tvých nápadů.": "We will keep improving the platform step by step. New features will be added based on your ideas.",
+  "ROBLOX STUDIO / SERVER SCRIPT": "ROBLOX STUDIO / SERVER SCRIPT",
+  "Nastav statistiky, viditelnost a ukládání. Potom vygeneruj hotový serverový Lua skript.": "Configure stats, visibility and saving, then generate a ready-to-use server-side Luau script.",
+  "CONFIGURATION": "CONFIGURATION",
+  "YOUR STATS": "YOUR STATS",
+  "statistiky se vytvoří ve složce leaderstats.": "stats are created inside the leaderstats folder.",
+  "statistiky se uloží do PlayerData a nebudou v Roblox leaderboardu.": "stats are stored in PlayerData and will not appear on the Roblox leaderboard.",
+  "-- Klikni na „Vygenerovat Lua skript“.": "-- Click “Generate Lua script”.",
+  "Hromadný generátor Partů": "Batch Part Builder",
+  "Vytvoří Luau smyčku, která bezpečně připraví více pojmenovaných Partů vedle sebe.": "Generates a Luau loop that creates multiple named Parts in a row.",
+  "Počet Partů": "Part count",
+  "Základ názvu": "Base name",
+  "CENÍK A FUNKCE": "PLANS & FEATURES",
+  "Vyber si svůj Toolkit": "Choose your Toolkit plan",
+  "Navržené ceny v Kč. Nákup a předplatné zatím nejsou aktivní.": "Proposed prices in CZK. Purchases and subscriptions are not available yet.",
+  "Free": "Free",
+  "0 Kč": "CZK 0",
+  "Pro učení a běžné menší projekty.": "For learning and smaller projects.",
+  "Script Library – základní knihovna": "Script Library – basic library",
+  "Základní Lua Editor a generátory": "Basic Lua editor and generators",
+  "Akademie a základní API Explorer": "Academy and basic API Explorer",
+  "Game Designer – základní nástroje": "Game Designer – basic tools",
+  "1 projekt, lokální ukládání": "1 project, local storage",
+  "Vždy zdarma": "Always free",
+  "Toolkit Pro": "Toolkit Pro",
+  "149 Kč": "CZK 149",
+  "/ měsíc": "/ month",
+  "Pro aktivní Roblox vývojáře.": "For active Roblox developers.",
+  "Pokročilý editor a našeptávání API": "Advanced editor and API autocomplete",
+  "Pokročilé generátory a návrháři": "Advanced generators and designers",
+  "Neomezené lokální projekty a exporty": "Unlimited local projects and exports",
+  "Navržená cena · není možné koupit": "Proposed price · not available for purchase",
+  "Toolkit Pro+": "Toolkit Pro+",
+  "299 Kč": "CZK 299",
+  "Pro pokročilé tvůrce a týmy.": "For advanced creators and teams.",
+  "Vše z Pro": "Everything in Pro",
+  "Game Project Manager": "Game Project Manager",
+  "Cloud synchronizace projektů (plánováno)": "Cloud project sync (planned)",
+  "Historie verzí a zálohy": "Version history and backups",
+  "Sdílení projektů a týmové funkce": "Project sharing and team features",
+  "Rozšířené limity a dávkové exporty": "Higher limits and batch exports",
+  "Navržená cena · budoucí plán": "Proposed price · planned feature set",
+  "Transparentně:": "Transparency:",
+  "Toto jsou pouze návrhy cen a funkcí. Neexistuje aktivní platební brána ani skutečné ověřování PRO oprávnění. Neposílej žádné platební údaje. Před spuštěním plateb bude nutné bezpečné serverové ověřování a vyřešení podmínek pro nezletilé uživatele s rodičem nebo zákonným zástupcem.": "These are proposed prices and features only. There is no active payment gateway or real PRO entitlement verification. Do not submit payment details. Before payments launch, secure server-side verification and arrangements for underage users with a parent or legal guardian will be required.",
+  "Nastavení nového hesla": "Set a new password",
+  "Zadej nové heslo k účtu.": "Enter a new password for your account.",
+  "Nové heslo": "New password",
+  "Potvrzení nového hesla": "Confirm new password",
+  "Uložit nové heslo": "Save new password",
+  "VIZUÁLNÍ PROGRAMOVÁNÍ · PRO": "VISUAL PROGRAMMING · PRO",
+  "Skládej jednoduchou herní logiku z bloků a nech si vygenerovat Luau šablonu. Výstup vždy zkontroluj a uprav v Roblox Studiu.": "Build simple game logic from blocks and generate a Luau template. Always review and adapt the output in Roblox Studio.",
+  "Stavební bloky": "Logic blocks",
+  "Vyber blok": "Choose a block",
+  "Hráč se připojí": "Player joins",
+  "Část se dotkne": "Part touched",
+  "Přidat mince": "Add coins",
+  "Podmínka": "Condition",
+  "Čekat": "Wait",
+  "Vypsat zprávu": "Print message",
+  "Hráč odejde": "Player leaves",
+  "Postava se vytvoří": "Character spawns",
+  "Hráč klikne": "Player clicks",
+  "ProximityPrompt se aktivuje": "ProximityPrompt is triggered",
+  "Opakovat 5×": "Repeat 5 times",
+  "Přiřadit tým": "Assign a team",
+  "Přidat blok": "Add block",
+  "Vygenerovat Luau": "Generate Luau",
+  "Vygenerovaný kód": "Generated code",
+  "-- Add blocks to build your script": "-- Add blocks to build your script",
+  "VIZUÁLNÍ NÁVRH ROZHRANÍ · PRO": "VISUAL UI DESIGN · PRO",
+  "Navrhni základní Roblox ScreenGui, uprav vzhled náhledu a vygeneruj výchozí Luau kód.": "Design a basic Roblox ScreenGui, customize its preview and generate starter Luau code.",
+  "Vlastnosti prvku": "Element properties",
+  "Typ prvku": "Element type",
+  "Vygenerovat ScreenGui": "Generate ScreenGui",
+  "Náhled": "Preview",
+  "-- Your ScreenGui code will appear here": "-- Your ScreenGui code will appear here",
+  "KONTROLA KVALITY A BEZPEČNOSTI · PRO": "QUALITY & SECURITY CHECKS · PRO",
+  "Orientační statická kontrola běžných rizik v Luau skriptech. Není to antivirus ani záruka bezpečnosti.": "Advisory static checks for common Luau risks. This is not an antivirus or a security guarantee.",
+  "Vlož Luau kód": "Paste Luau code",
+  "Spustit kontrolu": "Run scan",
+  "Výsledky kontroly se zobrazí zde.": "Scan results will appear here.",
+  "SPRÁVA VÝVOJE · PRO+": "DEVELOPMENT MANAGEMENT · PRO+",
+  "Vytvářej projekty a úkoly, sleduj jejich stav a exportuj přehled. Data jsou zatím uložená pouze v tomto prohlížeči.": "Create projects and tasks, track their status and export an overview. Data is currently stored only in this browser.",
+  "Nový projekt": "New project",
+  "Vytvořit projekt": "Create project",
+  "Úkoly projektu": "Project tasks",
+  "Přidat úkol": "Add task",
+  "Exportovat projekty": "Export projects",
+  "ULOŽENÉ POLOŽKY": "SAVED ITEMS",
+  "PRIVATE TEST CONTROLS": "PRIVATE TEST CONTROLS",
+  "Vývojářská konzole": "Developer console",
+  "Vlož vývojářský kód. Potom můžeš přepínat FREE, PRO a PRO+ a testovat zamčené funkce.": "Enter the developer code to switch between FREE, PRO and PRO+ and test locked features.",
+  "Aktivovat režim": "Activate mode",
+  "Vývojářský režim je vypnutý.": "Developer mode is off.",
+  "Testovací tarif": "Test plan",
+  "FREE – zdarma": "FREE – free",
+  "Použít tarif": "Apply plan",
+  "Změna platí pouze v tomto prohlížeči a slouží k testování rozhraní.": "This change applies only in this browser and is for interface testing.",
+  "Vypnout vývojářský režim": "Disable developer mode",
+  "Upozornění: jde o klientský testovací režim, nikoliv skutečné předplatné. Bez serverového ověřování nelze tarif bezpečně chránit proti úpravám v prohlížeči.": "Notice: this is a client-side testing mode, not a real subscription. Without server-side verification, plan access cannot be securely protected against browser modifications.",
+  "VÝVOJOVÉ NÁSTROJE": "DEVELOPER TOOLS",
+  "Lua Editor a kontrola kódu": "Lua editor and code checker",
+  "Piš a upravuj Luau kód, zkontroluj časté problémy a ulož si vlastní skripty. Kontrola je orientační, nenahrazuje Roblox Studio.": "Write and edit Luau code, check for common issues and save your own scripts. The checker is advisory and does not replace Roblox Studio.",
+  "EDITOR": "EDITOR",
+  "Tvůj skript": "Your script",
+  "Název souboru": "File name",
+  "Upravit odsazení": "Format indentation",
+  "Uložit do prostoru": "Save to workspace",
+  "Kopírovat report": "Copy report",
+  "Vlož kód a spusť kontrolu.": "Paste code and run the check.",
+  "RYCHLÁ POMOC": "QUICK HELP",
+  "Základní pravidla Roblox skriptů": "Roblox scripting basics",
+  "Běží na serveru. Typicky patří do ServerScriptService nebo objektu ve Workspace.": "Runs on the server. Usually belongs in ServerScriptService or an object in Workspace.",
+  "Běží na klientovi. Použij StarterPlayerScripts, StarterGui nebo jiné podporované klientské kontejnery.": "Runs on the client. Use StarterPlayerScripts, StarterGui or another supported client container.",
+  "Obsahuje znovupoužitelný kód, který načteš přes require().": "Contains reusable code that you load with require().",
+  "Nikdy nevěř datům od klienta. Nákupy, měnu, odměny a důležité změny ověřuj na serveru.": "Never trust client data. Validate purchases, currency, rewards and important changes on the server.",
+  "NÁVRH HERNÍCH SYSTÉMŮ": "GAME SYSTEM DESIGN",
+  "Navrhni ekonomiku, GUI, ukládání a herní obsah. Výstupy jsou návrhy a šablony, které před vydáním otestuj v Roblox Studiu.": "Design your economy, GUI, data saving and game content. Outputs are drafts and templates; test them in Roblox Studio before release.",
+  "EKONOMIKA": "ECONOMY",
+  "Návrhář cen a odměn": "Price and reward designer",
+  "Cena první úrovně": "First-level price",
+  "Růst ceny (%)": "Price increase (%)",
+  "Počet úrovní": "Number of levels",
+  "Vypočítat plán": "Calculate plan",
+  "GUI DESIGNER": "GUI DESIGNER",
+  "Návrh tlačítka": "Button design",
+  "Text tlačítka": "Button text",
+  "Vygenerovat GUI kód": "Generate GUI code",
+  "DATASTORE DESIGNER": "DATASTORE DESIGNER",
+  "Návrh dat hráče": "Player data design",
+  "Zapiš klíče, které chceš ukládat. Výstup je pouze návrh struktury; produkční ukládání potřebuje ošetření chyb a správu verzí.": "List the keys you want to save. This output is only a structure draft; production data saving needs error handling and version management.",
+  "Vytvořit datovou šablonu": "Create data template",
+  "QUEST DESIGNER": "QUEST DESIGNER",
+  "Jednoduchý úkol": "Simple quest",
+  "Název úkolu": "Quest name",
+  "Cíl": "Goal",
+  "Odměna": "Reward",
+  "Vygenerovat návrh úkolu": "Generate quest draft",
+  "UČ SE ROBLOX LUA KROK ZA KROKEM": "LEARN ROBLOX LUA STEP BY STEP",
+  "Roblox Akademie": "Roblox Academy",
+  "Krátké lekce, příklady a úkoly. Označuj si dokončené lekce a pokračuj vlastním tempem.": "Short lessons, examples and exercises. Mark lessons as complete and learn at your own pace.",
+  "Proměnné a hodnoty": "Variables and values",
+  "Proměnná pojmenovává hodnotu, se kterou můžeš v programu pracovat. local omezuje proměnnou na aktuální oblast.": "A variable names a value you can use in a program. local limits the variable to the current scope.",
+  "Lekci jsem zvládl": "I completed this lesson",
+  "Podmínky": "Conditions",
+  "if spustí blok, když je podmínka pravdivá. else řeší opačnou větev.": "if runs a block when a condition is true. else handles the alternative branch.",
+  "Funkce": "Functions",
+  "Funkce zabalí opakovatelný postup. Parametry předávají vstupní hodnoty.": "A function wraps reusable steps. Parameters pass input values.",
+  "Události": "Events",
+  "Události spouštějí kód v reakci na dění ve hře. Připojují se přes Connect.": "Events run code in response to things happening in the game. Connect attaches a function to an event.",
+  "Server a klient": "Server and client",
+  "Server rozhoduje o důležitých datech. Klient obsluhuje lokální rozhraní. RemoteEvent propojuje obě strany, ale server musí ověřovat požadavky.": "The server controls important data. The client handles local interface behavior. RemoteEvent connects both sides, but the server must validate requests.",
+  "Ukládání dat": "Data saving",
+  "DataStoreService používej ze serveru. Zpracuj chyby a nespoléhej na jedno uložení při odchodu hráče.": "Use DataStoreService from the server. Handle errors and do not rely on a single save when a player leaves.",
+  "TVÉ PROJEKTY A POZNÁMKY": "YOUR PROJECTS & NOTES",
+  "Uložené skripty a poznámky zůstávají v tomto prohlížeči. Zatím se automaticky nesynchronizují mezi zařízeními.": "Saved scripts and notes stay in this browser. They are not automatically synced between devices yet.",
+  "Moje uložené skripty": "My saved scripts",
+  "Exportovat vše": "Export all",
+  "Projektové poznámky": "Project notes",
+  "Název projektu": "Project name",
+  "Poznámky": "Notes",
+  "Uložit poznámky": "Save notes",
+  "PŘEHLED ROBLOX API": "ROBLOX API OVERVIEW",
+  "Průzkumník API": "API Explorer",
+  "Zkontrolovat aktualizace": "Check for updates",
+  "Pro verze ↗": "Go Pro ↗",
+  "Základní verze": "Free version",
+  "PŘEDBĚŽNÝ PŘÍSTUP": "EARLY ACCESS",
+  "TVORBA": "BUILDER",
+  "Vygenerovaný skript": "Generated script",
+  "Kopírovat kód": "Copy code",
+  "Hledat skript...": "Search scripts...",
+  "Hledat například Players, Part, Humanoid...": "Search Players, Part, Humanoid...",
+  "Angličtina": "English",
+  "Čeština": "Czech"
+});
+
 function applyEnglishStatic(){
  document.querySelectorAll("[data-cs][data-en]").forEach(el=>{
   const value=language==="en"?el.dataset.en:el.dataset.cs;
@@ -554,11 +752,17 @@ function applyEnglishStatic(){
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
  let node;while((node=walker.nextNode())){
   let value=node.nodeValue;
-  for(const [from,to] of replacements){
-   if(value.includes(from))value=value.replaceAll(from,to);
-  }
+  for(const [from,to] of replacements){if(value.includes(from))value=value.replaceAll(from,to);}
   if(value!==node.nodeValue)node.nodeValue=value;
  }
+ ["placeholder","title","aria-label"].forEach(attribute=>{
+  document.querySelectorAll("["+attribute+"]").forEach(el=>{
+   const value=el.getAttribute(attribute);if(!value)return;
+   let translated=value;
+   for(const [from,to] of replacements){if(translated.includes(from))translated=translated.replaceAll(from,to);}
+   if(translated!==value)el.setAttribute(attribute,translated);
+  });
+ });
 }
 
 let language=localStorage.getItem("rt-language")==="en"?"en":"cs", selectedExample=examples[0];
@@ -571,12 +775,32 @@ function applyLanguage(){
  const languageSelect=document.getElementById("languageSelect");if(languageSelect)languageSelect.value=language;
  document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=t(el.dataset.i18n)});
  document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>el.placeholder=t(el.dataset.i18nPlaceholder));
- const active=document.querySelector(".nav-item.active");if(active)document.getElementById("pageName").textContent=active.innerText.trim();
+ const active=document.querySelector(".nav-item.active"),pageLabel=active?.querySelector(".nav-label-text");
+ if(pageLabel)document.getElementById("pageName").textContent=pageLabel.textContent.trim();
  renderStats();renderExamples(document.getElementById("scriptSearch").value);renderFavorites();renderToolLabels();renderApi(document.getElementById("apiSearch").value);
+ updateNavPlanBadges();setupPlanGates();
 }
 const PLAN_LEVELS={free:0,pro:1,proplus:2};
 const PLAN_NAMES={free:"FREE",pro:"PRO",proplus:"PRO+"};
+const NAV_PLAN_REQUIREMENTS={
+ home:["free"],leaderstats:["free"],library:["free"],tools:["free"],generators:["free","pro","proplus"],roadmap:["free"],pro:["free"],account:["free"],editor:["free"],designer:["free"],academy:["free"],workspace:["free"],visual:["pro"],"gui-studio":["pro"],security:["pro"],projects:["proplus"],favorites:["free"],settings:["free"]
+};
 const DEV_CODE_SHA256="9fd07aecc49aa1b2b28fb4051173b471867d092dd00d883923a7364f2c8146d0";
+function localizedText(cs,en){return language==="en"?en:cs;}
+function updateNavPlanBadges(){
+ document.querySelectorAll(".nav-item[data-page]").forEach(button=>{
+  const page=button.dataset.page,requirements=NAV_PLAN_REQUIREMENTS[page]||["free"];
+  const label=button.querySelector(".nav-label-text")||button.querySelectorAll(":scope > span")[1];
+  if(label)label.classList.add("nav-label-text");
+  let badge=button.querySelector(".nav-plan-badge");
+  if(!badge){badge=document.createElement("span");badge.className="nav-plan-badge";button.appendChild(badge);}
+  const mixed=requirements.length>1;
+  badge.textContent=mixed?"MIX":requirements[0]==="free"?"FREE":requirements[0]==="pro"?"PRO":"PRO+";
+  badge.className="nav-plan-badge "+(mixed?"plan-mixed":"plan-"+requirements[0]);
+  const detail=mixed?localizedText("Obsahuje funkce FREE, PRO a PRO+","Includes FREE, PRO and PRO+ tools"):requirements[0]==="free"?localizedText("Dostupné zdarma","Available for free"):requirements[0]==="pro"?localizedText("Vyžaduje PRO nebo PRO+","Requires PRO or PRO+"):localizedText("Vyžaduje PRO+","Requires PRO+");
+  badge.title=detail;button.setAttribute("aria-label",(label?label.textContent.trim():page)+" · "+detail);
+ });
+}
 function getCurrentPlan(){
  if(localStorage.getItem("rt-dev-mode")!=="1")return "free";
  const plan=localStorage.getItem("rt-dev-plan")||"free";
@@ -586,29 +810,24 @@ function hasPlan(required="free"){
  return PLAN_LEVELS[getCurrentPlan()]>= (PLAN_LEVELS[required]??99);
 }
 function showPlanNotice(required,feature){
- const notice=document.getElementById("planAccessNotice");
- if(!notice)return;
- notice.hidden=false;
+ const notice=document.getElementById("planAccessNotice");if(!notice)return;
  const name=PLAN_NAMES[required]||"PRO";
- notice.textContent=language==="en"
-  ? feature+" requires "+name+". This is a proposed plan; use the developer console to test access."
-  : "Funkce „"+feature+"“ vyžaduje tarif "+name+". Tarif je zatím pouze návrh; přístup můžeš otestovat ve vývojářské konzoli.";
+ notice.hidden=false;
+ notice.textContent=localizedText("Funkce „"+feature+"“ vyžaduje tarif "+name+". Tarif je zatím pouze návrh; přístup můžeš otestovat ve vývojářské konzoli.",feature+" requires the "+name+" plan. Plans are proposals for now; you can test access in the developer console.");
 }
 function showPage(name){
- const target=document.getElementById("page-"+name);
- const required=target?.dataset.requiredPlan;
+ const target=document.getElementById("page-"+name),required=target?.dataset.requiredPlan;
  if(required&&!hasPlan(required)){
-  const feature=target.querySelector("h1")?.textContent||name;
-  showPlanNotice(required,feature);
-  name="pro";
+  const feature=target.querySelector("h1")?.textContent||name;showPlanNotice(required,feature);name="pro";
  }else if(name==="pro"){
-  const notice=document.getElementById("planAccessNotice");
-  if(notice&&!notice.dataset.persistent)notice.hidden=true;
+  const notice=document.getElementById("planAccessNotice");if(notice&&!notice.dataset.persistent)notice.hidden=true;
  }
  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===`page-${name}`));
  document.querySelectorAll(".nav-item[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
- const active=document.querySelector(`.nav-item[data-page="${name}"]`);document.getElementById("pageName").textContent=active?active.innerText.trim():name;
+ const active=document.querySelector(`.nav-item[data-page="${name}"]`),pageLabel=active?.querySelector(".nav-label-text");
+ document.getElementById("pageName").textContent=pageLabel?pageLabel.textContent.trim():name;
  document.getElementById("sidebar").classList.remove("open");
+ updateNavPlanBadges();
 }
 function setupDeveloperConsole(){
  const input=document.getElementById("developerCodeInput");
@@ -663,15 +882,15 @@ function setupDeveloperConsole(){
 function updatePlanUI(){
  const plan=getCurrentPlan();
  const badge=document.getElementById("currentPlanBadge");
- if(badge){badge.textContent=PLAN_NAMES[plan];badge.dataset.plan=plan;badge.title="Aktuální testovací tarif";}
+ if(badge){badge.textContent=PLAN_NAMES[plan];badge.dataset.plan=plan;badge.title=localizedText("Aktuální testovací tarif","Current test plan");}
  const accountPlan=document.getElementById("accountPlan");
- if(accountPlan)accountPlan.textContent=plan==="free"?"Free · zdarma":plan==="pro"?"PRO · vývojářský test":"PRO+ · vývojářský test";
+ if(accountPlan)accountPlan.textContent=plan==="free"?localizedText("Free · zdarma","Free · free"):plan==="pro"?"PRO · "+localizedText("vývojářský test","developer test"):"PRO+ · "+localizedText("vývojářský test","developer test");
  const sidebarPlan=document.getElementById("sidebarUserPlan");
- if(sidebarPlan)sidebarPlan.textContent=plan==="free"?"Bezplatný účet":PLAN_NAMES[plan]+" · testovací režim";
+ if(sidebarPlan)sidebarPlan.textContent=plan==="free"?localizedText("Bezplatný účet","Free account"):PLAN_NAMES[plan]+" · "+localizedText("testovací režim","test mode");
  const select=document.getElementById("developerPlanSelect");
  if(select)select.value=plan;
  document.querySelectorAll("[data-plan-card]").forEach(card=>card.classList.toggle("plan-card-current",card.dataset.planCard===plan));
- setupPlanGates();
+ updateNavPlanBadges();setupPlanGates();
 }
 document.querySelectorAll(".nav-item[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 const languageSelect=document.getElementById("languageSelect");if(languageSelect)languageSelect.addEventListener("change",()=>{language=languageSelect.value==="en"?"en":"cs";localStorage.setItem("rt-language",language);applyLanguage();});
@@ -1077,28 +1296,34 @@ function setupRoadmap(){
 }
 function setupPlanGates(){
  document.querySelectorAll("[data-plan]").forEach(card=>{
-  const required=card.dataset.plan==="proplus"?"proplus":"pro";
-  const allowed=hasPlan(required);
-  const oldOverlay=card.querySelector(":scope > .pro-overlay");
-  if(allowed){
-   card.classList.remove("locked-tool");
-   oldOverlay?.remove();
-   return;
+  const required=card.dataset.plan==="proplus"?"proplus":card.dataset.plan==="free"?"free":"pro";
+  const heading=card.querySelector("h3");
+  if(heading&&!card.querySelector(".plan-requirement-tag")&&!card.querySelector(".plan-tag")){
+   const tag=document.createElement("span");tag.className="plan-requirement-tag";tag.textContent=PLAN_NAMES[required];heading.appendChild(tag);
   }
+  const allowed=hasPlan(required),oldOverlay=card.querySelector(":scope > .pro-overlay");
+  if(allowed){card.classList.remove("locked-tool");if(oldOverlay)oldOverlay.remove();return;}
   card.classList.add("locked-tool");
-  if(oldOverlay)return;
-  const overlay=document.createElement("button");
-  overlay.type="button";
-  overlay.className="pro-overlay";
-  overlay.setAttribute("aria-label",required==="proplus"?"PRO+ feature locked":"PRO feature locked");
-  overlay.innerHTML=required==="proplus"
-   ?'<span class="pro-overlay-icon">✦</span><strong>Funkce PRO+</strong><small>Tato funkce vyžaduje nejvyšší testovací tarif.</small><span class="pro-overlay-link">Zobrazit tarify →</span>'
-   :'<span class="pro-overlay-icon">✦</span><strong>Funkce PRO</strong><small>Tato funkce je dostupná v tarifu PRO nebo PRO+.</small><span class="pro-overlay-link">Zobrazit tarify →</span>';
-  overlay.addEventListener("click",()=>{showPlanNotice(required,card.querySelector("h3")?.textContent||"Tato funkce");showPage("pro");const notice=document.getElementById("planAccessNotice");if(notice)notice.hidden=false;});
-  card.appendChild(overlay);
+  let overlay=oldOverlay;
+  if(!overlay){
+   overlay=document.createElement("button");overlay.type="button";overlay.className="pro-overlay";
+   overlay.addEventListener("click",()=>{
+    showPlanNotice(required,card.querySelector("h3")?.childNodes[0]?.textContent?.trim()||localizedText("Tato funkce","This feature"));
+    showPage("pro");const notice=document.getElementById("planAccessNotice");if(notice)notice.hidden=false;
+   });
+   card.appendChild(overlay);
+  }
+  overlay.setAttribute("aria-label",localizedText(required==="proplus"?"Funkce PRO+ uzamčena":"Funkce PRO uzamčena",required==="proplus"?"PRO+ feature locked":"PRO feature locked"));
+  overlay.replaceChildren();
+  const icon=document.createElement("span");icon.className="pro-overlay-icon";icon.textContent="✦";
+  const title=document.createElement("strong");title.textContent=localizedText(required==="proplus"?"Funkce PRO+":"Funkce PRO",required==="proplus"?"PRO+ feature":"PRO feature");
+  const description=document.createElement("small");description.textContent=localizedText(required==="proplus"?"Tato funkce vyžaduje nejvyšší tarif.":"Tato funkce je dostupná v tarifu PRO nebo PRO+. ",required==="proplus"?"This feature requires the highest plan.":"This feature is available on PRO or PRO+.");
+  const link=document.createElement("span");link.className="pro-overlay-link";link.textContent=localizedText("Zobrazit tarify →","View plans →");
+  overlay.append(icon,title,description,link);
  });
 }
-setupRoadmap();setupDeveloperConsole();setupPlanGates();updatePlanUI();
+
+setupRoadmap();setupDeveloperConsole();updateNavPlanBadges();setupPlanGates();updatePlanUI();
 
  
 // ROBLOX TOOLKIT SUPABASE AUTH
