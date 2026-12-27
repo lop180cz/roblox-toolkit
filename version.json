@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "releaseDate": "2026-12-27",
-  "notes": "Fixed plan-aware library access so PRO+ includes PRO scripts; moved Visual Script Builder to PRO+; expanded the PRO+ game planner with advanced system checklists; improved mobile navigation, touch targets, safe areas and responsive layouts."
+  "notes": "Expanded the script library from 289 to 327 examples across all major Roblox development areas; added more FREE, PRO and PRO+ examples including data stores, networking, security, responsive UI, audio, animation, interaction, player systems, inventory, economy, world tools, building, modules, performance and round management."
 }
