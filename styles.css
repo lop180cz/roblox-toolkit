@@ -161,3 +161,30 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .studio-preview>*{max-width:100%;display:grid;place-items:center}
 .pro-pill{background:#5745a7;color:#fff;border:1px solid #8675df}
 @media(max-width:760px){.studio-preview{min-height:140px}}
+
+/* 1.1.2 — developer console and tier access */
+.plan-indicator{display:inline-flex;align-items:center;justify-content:center;min-width:48px;padding:7px 10px;border:1px solid #5b527e;border-radius:8px;background:#28223e;color:#d9ceff;font-size:10px;font-weight:900;letter-spacing:.08em}
+.plan-indicator[data-plan="free"]{border-color:#3a4659;background:#1a2230;color:#b9c5d8}
+.plan-indicator[data-plan="proplus"]{border-color:#a17a42;background:#392d1e;color:#ffdfa8}
+.plan-access-notice{margin:0 0 16px;padding:15px 17px;border-color:#715c9f;background:linear-gradient(110deg,#29213e,#1b2232);color:#e3d8ff;font-size:12px;line-height:1.7}
+.plan-access-notice[hidden]{display:none}
+.developer-console{margin-top:16px;padding:20px;border-color:#514b7d;background:linear-gradient(145deg,#1d2032,#151b28)}
+.developer-console-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.developer-console-head h3{margin:7px 0;font:600 18px 'Space Grotesk'}
+.developer-console-head p{margin:0;color:#9da9bd;font-size:11px;line-height:1.6}
+.developer-mark{display:grid;place-items:center;flex:0 0 42px;height:42px;border:1px solid #7969cb;border-radius:12px;background:#302a4b;color:#d8ceff;font-size:11px;font-weight:900;letter-spacing:.1em}
+.developer-code-row{display:flex;gap:9px;margin-top:16px;align-items:center}
+.developer-code-row .field{min-width:0;flex:1}
+.developer-code-row button{white-space:nowrap}
+.developer-status{min-height:18px;margin-top:10px;color:#aab5c8;font-size:11px;line-height:1.5}
+.developer-status.success{color:#8ce0b4}
+.developer-status.error{color:#ff9da9}
+.developer-controls{margin-top:14px;padding:14px;border:1px solid #38445b;border-radius:10px;background:#121925}
+.developer-controls[hidden]{display:none}
+.developer-controls>label{display:block;margin-bottom:7px;color:#b9c4d6;font-size:11px;font-weight:800}
+.developer-disable{border:0;background:transparent;color:#ff9da9;padding:8px 0;font-size:11px;font-weight:800;cursor:pointer}
+.developer-disclaimer{margin:14px 0 0;color:#818da2;font-size:10px;line-height:1.65}
+.proplus-tag{background:#46351f;color:#ffdda5;border:1px solid #88683b}
+.batch-builder-card{border-color:#715a3e;background:linear-gradient(150deg,#282319,#171d29)}
+.plan-card.plan-card-current{border-color:#8b7cf6;box-shadow:0 0 0 1px #8b7cf655,0 12px 30px #090b1655}
+@media(max-width:760px){.developer-code-row{align-items:stretch;flex-direction:column}.developer-code-row button{width:100%}.developer-console{padding:16px}.top-actions{gap:6px}.plan-indicator{padding:6px 7px}}
