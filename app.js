@@ -559,7 +559,7 @@ function applyLanguage(){
 }
 const PLAN_LEVELS={free:0,pro:1,proplus:2};
 const PLAN_NAMES={free:"FREE",pro:"PRO",proplus:"PRO+"};
-const DEV_CODE_SHA256="8cd52f0d0420006f2c81c392ecbdee8858f5ddc1ea8a8b045a8e7b004adf395d";
+const DEV_CODE_SHA256="5be317acce7a0c2006b52cfc1269ba87c550469401458dcc5dd8bf069330e1ce";
 function getCurrentPlan(){
  if(localStorage.getItem("rt-dev-mode")!=="1")return "free";
  const plan=localStorage.getItem("rt-dev-plan")||"free";
