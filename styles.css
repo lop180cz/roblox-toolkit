@@ -227,3 +227,21 @@ body{overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
  #page-settings .settings-card p{line-height:1.55}
  footer{padding-bottom:max(22px,env(safe-area-inset-bottom))}
 }
+
+
+/* 1.1.4 — Visual Script Builder usability */
+.visual-block{gap:10px;min-width:0}
+.visual-block>strong{min-width:0;overflow-wrap:anywhere}
+.visual-block-actions{display:flex;gap:4px;flex:0 0 auto}
+.visual-block-actions .remove-button{min-width:30px;min-height:30px;padding:4px 8px}
+.visual-block-actions button:disabled{opacity:.3;cursor:not-allowed}
+#visualBlocks{max-height:360px;overscroll-behavior:contain}
+#visualOutput{white-space:pre;overflow:auto;max-width:100%;overflow-wrap:normal}
+@media(max-width:760px){
+ #page-visual .module-grid{grid-template-columns:minmax(0,1fr)}
+ #page-visual .module-card{min-width:0;padding:15px}
+ #page-visual .field,#page-visual select{width:100%;min-width:0}
+ #page-visual .visual-block{align-items:flex-start;padding:10px}
+ #page-visual .visual-block-actions{margin-left:auto}
+ #page-visual .result-code{max-width:100%;white-space:pre;overflow-x:auto}
+}
