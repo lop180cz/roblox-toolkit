@@ -1706,7 +1706,7 @@ setupRoadmap();setupDeveloperConsole();updateNavPlanBadges();setupPlanGates();up
  $("copyVisual")?.addEventListener("click",()=>copy($("visualOutput").textContent));
  const studioIds=["studioElement","studioName","studioText","studioImage","studioWidth","studioHeight","studioShape","studioRadius","studioTransparency","studioColor","studioTextColor","studioStrokeEnabled","studioStroke","studioStrokeColor","studioGradientEnabled","studioGradientColor","studioGradientRotation","studioTextSize","studioFont","studioTextAlign","studioRotation","studioPosX","studioPosY","studioCenter","studioAutoButton"];
  const studioVal=id=>$(id)?.type==="checkbox"?$(id).checked:$(id)?.value;
- const studioNum=(id,fallback,min,max)=>Math.max(min,Math.min(max,Number(studioVal(id))||fallback));
+ const studioNum=(id,fallback,min,max)=>{const n=Number(studioVal(id));return Math.max(min,Math.min(max,Number.isFinite(n)?n:fallback))};
  const studioRgb=hex=>{const m=String(hex||"#ffffff").match(/[0-9a-f]{2}/gi)||["ff","ff","ff"];return m.slice(0,3).map(v=>parseInt(v,16))};
  const studioLuaString=value=>JSON.stringify(String(value??""));
  const studioConfig=()=>{
@@ -1774,7 +1774,7 @@ setupRoadmap();setupDeveloperConsole();updateNavPlanBadges();setupPlanGates();up
    lines.push("element.TextColor3 = Color3.fromRGB("+tr+", "+tg+", "+tb+")","element.TextSize = "+c.textSize,"element.Font = Enum.Font."+c.font,"element.TextXAlignment = Enum.TextXAlignment."+c.align,"element.TextWrapped = true");
   }
   if(c.type==="ImageLabel"||c.type==="ImageButton"){
-   if(c.image)lines.push("element.Image = "+studioLuaString(c.image));
+   if(c.image)lines.push("element.Image = "+studioLuaString(/^rbxassetid:\/\//i.test(c.image)?c.image:"rbxassetid://"+c.image));
    lines.push("element.ScaleType = Enum.ScaleType.Fit");
   }
   if(c.type==="ScrollingFrame")lines.push("element.CanvasSize = UDim2.new(0, 0, 0, 500)","element.ScrollBarThickness = 6","element.AutomaticCanvasSize = Enum.AutomaticSize.Y");
