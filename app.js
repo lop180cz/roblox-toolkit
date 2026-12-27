@@ -73,10 +73,10 @@ function setupDeveloperTools(){
  const updateRange=()=>{let min=num("rangeMin"),max=num("rangeMax");if(min>max)[min,max]=[max,min];set("rangeOutput","NumberRange.new("+min+", "+max+")");};
  const updateHSV=()=>{const v=["hsvH","hsvS","hsvV"].map(id=>clamp01(num(id)));set("hsvOutput","Color3.fromHSV("+v.join(", ")+")");if(byId("hsvPreview"))byId("hsvPreview").style.background="hsl("+v[0]*360+"deg "+v[1]*100+"% "+v[2]*50+"%)";};
  const updatePart=()=>{const name=value("partName").replace(/[^A-Za-z0-9_]/g,"")||"Part";set("partOutput",'local part = Instance.new("Part")\npart.Name = "'+name+'"\npart.Size = Vector3.new('+[Math.max(.1,num("partSX")),Math.max(.1,num("partSY")),Math.max(.1,num("partSZ"))].join(", ")+')\npart.Anchored = '+(byId("partAnchored")?.checked?"true":"false")+'\npart.Parent = workspace');};
- const updateGui=()=>{const name=value("guiName").replace(/[^A-Za-z0-9_]/g,"")||"Button";const label=value("guiText").replace(/["\\\\]/g,"");set("guiOutput",'local button = Instance.new("TextButton")\nbutton.Name = "'+name+'"\nbutton.Text = "'+label+'"\nbutton.Size = UDim2.fromScale('+clamp01(num("guiW"))+', '+clamp01(num("guiH"))+')\nbutton.Parent = script.Parent');};
+ const updateGui=()=>{const name=value("guiName").replace(/[^A-Za-z0-9_]/g,"")||"Button";const label=value("toolGuiText").replace(/["\\\\]/g,"");set("toolGuiOutput",'local button = Instance.new("TextButton")\nbutton.Name = "'+name+'"\nbutton.Text = "'+label+'"\nbutton.Size = UDim2.fromScale('+clamp01(num("guiW"))+', '+clamp01(num("guiH"))+')\nbutton.Parent = script.Parent');};
  const refreshAll=()=>{updateCFrame();updateRange();updateHSV();updatePart();updateGui();};
- ["cfX","cfY","cfZ","cfRX","cfRY","cfRZ","rangeMin","rangeMax","hsvH","hsvS","hsvV","partName","partSX","partSY","partSZ","partAnchored","guiName","guiText","guiW","guiH"].forEach(id=>{const el=byId(id);if(el){el.addEventListener("input",refreshAll);el.addEventListener("change",refreshAll)}});
- [["cfOutput","copyCf"],["rangeOutput","copyRange"],["hsvOutput","copyHsv"],["partOutput","copyPart"],["guiOutput","copyGui"]].forEach(([out,btn])=>byId(btn)?.addEventListener("click",()=>copy(out,btn)));
+ ["cfX","cfY","cfZ","cfRX","cfRY","cfRZ","rangeMin","rangeMax","hsvH","hsvS","hsvV","partName","partSX","partSY","partSZ","partAnchored","guiName","toolGuiText","guiW","guiH"].forEach(id=>{const el=byId(id);if(el){el.addEventListener("input",refreshAll);el.addEventListener("change",refreshAll)}});
+ [["cfOutput","copyCf"],["rangeOutput","copyRange"],["hsvOutput","copyHsv"],["partOutput","copyPart"],["toolGuiOutput","copyGui"]].forEach(([out,btn])=>byId(btn)?.addEventListener("click",()=>copy(out,btn)));
  refreshAll();
  updateRGB();updateVector();updateUdim();updateTween();updatePath();updateInstance();updateEvent();updateVariable();
 }
@@ -818,7 +818,7 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http"))addEvent
 
 // ROBLOX TOOLKIT ONE-CLICK ONLINE UPDATER
 (() => {
-  const CURRENT_VERSION = "1.0.0";
+  const CURRENT_VERSION = "1.1.1";
   const VERSION_URL = "./version.json";
   const button = document.getElementById("updateButton");
   const label = document.getElementById("updateLabel");
@@ -999,6 +999,7 @@ setupRoadmap();setupPlanGates();
   document.querySelectorAll("[data-auth-mode]").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.authMode)));
   const setBusy=value=>{busy=value;byId("authSubmit").disabled=value;byId("authSubmit").textContent=value?(language==="en"?"Working…":"Pracuji…"):(mode==="login"?(language==="en"?"Sign in":"Přihlásit se"):(language==="en"?"Create account":"Vytvořit účet"));};
   const renderUser=session=>{
+    if(!byId("passwordRecoveryBox").hidden)return;
     const user=session?.user||null;
     byId("authBox").hidden=!!user;byId("signedInBox").hidden=!user;
     byId("sidebarUserName").textContent=user?(user.user_metadata?.display_name||user.email.split("@")[0]):(language==="en"?"Guest":"Host");
@@ -1051,13 +1052,45 @@ setupRoadmap();setupPlanGates();
       message(language==="en"?"If this email is registered, a password reset link will be sent.":"Pokud je e-mail registrovaný, přijde na něj odkaz pro obnovení hesla.","success");
     }catch(error){message(error.message||"Odeslání odkazu se nepodařilo.","error");}
   });
-  byId("signOutButton").addEventListener("click",async()=>{
+  byId("passwordRecoveryForm").addEventListener("submit",async event=>{
+    event.preventDefault();
+    const password=byId("recoveryPassword").value;
+    const confirm=byId("recoveryPasswordConfirm").value;
+    const status=byId("recoveryMessage");
+    const submit=byId("recoverySubmit");
+    status.textContent="";
+    status.className="auth-message";
+    if(password.length<8){status.textContent=language==="en"?"Password must contain at least 8 characters.":"Heslo musí mít alespoň 8 znaků.";status.classList.add("error");return;}
+    if(password!==confirm){status.textContent=language==="en"?"The passwords do not match.":"Zadaná hesla se neshodují.";status.classList.add("error");return;}
+    submit.disabled=true;
+    try{
+      const {data,error}=await client.auth.updateUser({password});
+      if(error)throw error;
+      byId("passwordRecoveryBox").hidden=true;
+      renderUser({user:data.user});
+      byId("accountDescription").textContent=language==="en"?"Your password has been changed successfully.":"Heslo bylo úspěšně změněno.";
+    }catch(error){
+      status.textContent=error.message|| (language==="en"?"Password could not be changed.":"Heslo se nepodařilo změnit.");
+      status.classList.add("error");
+    }finally{submit.disabled=false;}
+  });
+    byId("signOutButton").addEventListener("click",async()=>{
     const {error}=await client.auth.signOut();
     if(error){message(error.message,"error");return;}
     renderUser(null);setMode("login");message(language==="en"?"You have been signed out.":"Byl jsi odhlášen.","success");
   });
   byId("sidebarAccount").addEventListener("click",()=>showPage("account"));
-  client.auth.onAuthStateChange((_event,session)=>renderUser(session));
+  client.auth.onAuthStateChange((event,session)=>{
+    if(event==="PASSWORD_RECOVERY"){
+      byId("authBox").hidden=true;
+      byId("signedInBox").hidden=true;
+      byId("passwordRecoveryBox").hidden=false;
+      byId("recoveryPassword").focus();
+      return;
+    }
+    if(!byId("passwordRecoveryBox").hidden)return;
+    renderUser(session);
+  });
   client.auth.getSession().then(({data,error})=>{
     if(error)message("Nepodařilo se načíst přihlášení: "+error.message,"error");
     renderUser(data?.session||null);
@@ -1123,7 +1156,7 @@ setupRoadmap();setupPlanGates();
  ];const found=checks.filter(x=>x[0]).map(x=>x[1]);const host=$("securityResults");host.innerHTML="";const title=document.createElement("strong");title.textContent=tr("Kontrola dokončena · ","Scan complete · ")+(found.length?found.length+" "+tr("upozornění","warnings"):tr("bez nalezených vzorů","no patterns found"));host.append(title);if(found.length){const ul=document.createElement("ul");found.forEach(v=>{const li=document.createElement("li");li.textContent=v;ul.append(li)});host.append(ul)}else{const p=document.createElement("p");p.textContent=tr("Nebyl nalezen žádný z kontrolovaných vzorů. To není záruka bezpečnosti.","None of the checked patterns were found. This is not a security guarantee.");host.append(p)}});
  const projectKey="rt-project-manager-v1";let projects=[];try{projects=JSON.parse(localStorage.getItem(projectKey)||"[]")}catch{};const saveProjects=()=>localStorage.setItem(projectKey,JSON.stringify(projects));
  const renderProjects=()=>{const list=$("projectList"),picker=$("projectPicker"),tasks=$("projectTasks");if(!list||!picker||!tasks)return;list.innerHTML="";picker.innerHTML="";projects.forEach((p,i)=>{const o=document.createElement("option");o.value=p.id;o.textContent=p.name;picker.append(o);const row=document.createElement("div");row.className="workspace-item";const info=document.createElement("div");const title=document.createElement("strong");title.textContent=p.name;const meta=document.createElement("small");meta.textContent=p.tasks.length+" "+tr("úkolů","tasks");info.append(title,meta);const del=document.createElement("button");del.className="remove-button";del.textContent="×";del.title=tr("Smazat projekt","Delete project");del.onclick=()=>{projects.splice(i,1);saveProjects();renderProjects()};row.append(info,del);list.append(row)});tasks.innerHTML="";const active=projects.find(p=>p.id===picker.value)||projects[0];if(!active){const empty=document.createElement("p");empty.textContent=tr("Nejdřív vytvoř projekt.","Create a project first.");tasks.append(empty);return}picker.value=active.id;active.tasks.forEach((task,i)=>{const row=document.createElement("div");row.className="workspace-item";const title=document.createElement("strong");title.textContent=task.title;const status=document.createElement("select");status.className="field compact";[["todo",tr("K řešení","To do")],["doing",tr("Probíhá","In progress")],["done",tr("Hotovo","Done")]].forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;status.append(o)});status.value=task.status;status.onchange=()=>{active.tasks[i].status=status.value;saveProjects()};const del=document.createElement("button");del.className="remove-button";del.textContent="×";del.onclick=()=>{active.tasks.splice(i,1);saveProjects();renderProjects()};row.append(title,status,del);tasks.append(row)})};
- $("createProject")?.addEventListener("click",()=>{const name=$("projectTitle").value.trim();if(!name){alert(tr("Zadej název projektu.","Enter a project name."));return}if(projects.length>=1){alert(tr("V bezplatné lokální verzi můžeš mít maximálně 10 projektů.","The free local version supports up to 10 projects."));return}projects.unshift({id:"p"+Date.now(),name,description:$("projectDescription").value,tasks:[],created:Date.now()});saveProjects();$("projectTitle").value="";$("projectDescription").value="";renderProjects()});
+ $("createProject")?.addEventListener("click",()=>{const name=$("projectTitle").value.trim();if(!name){alert(tr("Zadej název projektu.","Enter a project name."));return}if(projects.length>=1){alert(tr("V bezplatné lokální verzi můžeš mít maximálně 1 projekt.","The free local version supports up to 1 project."));return}projects.unshift({id:"p"+Date.now(),name,description:$("projectDescription").value,tasks:[],created:Date.now()});saveProjects();$("projectTitle").value="";$("projectDescription").value="";renderProjects()});
  $("projectPicker")?.addEventListener("change",renderProjects);
  $("addProjectTask")?.addEventListener("click",()=>{const p=projects.find(x=>x.id===$("projectPicker").value),title=$("projectTaskTitle").value.trim();if(!p||!title){alert(tr("Vyber projekt a zadej název úkolu.","Choose a project and enter a task title."));return}p.tasks.push({title,status:$("projectTaskStatus").value});$("projectTaskTitle").value="";saveProjects();renderProjects()});
  $("exportProjects")?.addEventListener("click",()=>{const blob=new Blob([JSON.stringify(projects,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="roblox-toolkit-projects.json";a.click();URL.revokeObjectURL(url)});
