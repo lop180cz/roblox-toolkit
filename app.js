@@ -970,6 +970,8 @@ document.querySelectorAll(".nav-item[data-page]").forEach(b=>b.addEventListener(
 const languageSelect=document.getElementById("languageSelect");if(languageSelect)languageSelect.addEventListener("change",()=>{language=languageSelect.value==="en"?"en":"cs";localStorage.setItem("rt-language",language);applyLanguage();});
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.go)));
 document.getElementById("mobileMenu").addEventListener("click",()=>document.getElementById("sidebar").classList.toggle("open"));
+document.addEventListener("click",event=>{const sidebar=document.getElementById("sidebar"),menu=document.getElementById("mobileMenu");if(sidebar?.classList.contains("open")&&!sidebar.contains(event.target)&&!menu?.contains(event.target))sidebar.classList.remove("open");});
+document.addEventListener("keydown",event=>{if(event.key==="Escape")document.getElementById("sidebar")?.classList.remove("open");});
 document.getElementById("upgradeButton").addEventListener("click",()=>showPage("pro"));
 document.getElementById("enableSaving").addEventListener("change",e=>document.getElementById("savingOptions").classList.toggle("disabled",!e.target.checked));
 
