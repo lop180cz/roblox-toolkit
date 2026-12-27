@@ -1,5 +1,5 @@
 {
   "version": "1.1.0",
   "releaseDate": "2026-12-27",
-  "notes": "Added Visual Script Builder, GUI Studio, advisory Security Center, Game Project Manager, and transparent Free/Pro/Pro+ proposed pricing. Czech and English labels included. Billing and server-side PRO entitlements remain inactive."
+  "notes": "Added Visual Script Builder, GUI Studio, advisory Security Center, Game Project Manager, and transparent Free/Pro/Pro+ proposed pricing. Czech and English labels included. Billing and server-side PRO entitlements remain inactive. Free plan local project cap aligned with the pricing page; Visual Script Builder block options fully localized."
 }
