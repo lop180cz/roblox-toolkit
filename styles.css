@@ -256,3 +256,14 @@ body{overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .lua-error{border-left-color:#f06d7b}.lua-high{border-left-color:#ed9a56}.lua-warning{border-left-color:#e2c46d}.lua-info{border-left-color:#8b9cf5}
 .lua-scan-note{margin:12px 0 0;color:#8996aa;font-size:10px;line-height:1.6}
 @media(max-width:760px){#page-editor .button-row>*{flex:1 1 100%;min-height:42px}.lua-finding{padding:10px}}
+
+/* 1.1.6 — visible plan requirements in navigation and tools */
+.nav-item{min-width:0}
+.nav-label-text{flex:1;min-width:0}
+.nav-plan-badge{flex:0 0 auto;margin-left:auto;padding:3px 5px;border:1px solid #465168;border-radius:5px;background:#1a2230;color:#aebbd0;font-size:8px;font-weight:900;letter-spacing:.04em;line-height:1.2}
+.nav-plan-badge.plan-pro{border-color:#62558f;background:#2a2440;color:#d4c7ff}
+.nav-plan-badge.plan-proplus{border-color:#8c6a3d;background:#392d1e;color:#ffdda8}
+.nav-plan-badge.plan-mixed{border-color:#5d6680;background:#252d3b;color:#c5d1e7}
+.plan-requirement-tag{display:inline-flex;vertical-align:middle;margin-left:8px;padding:3px 6px;border:1px solid #62558f;border-radius:5px;background:#2a2440;color:#d4c7ff;font:900 9px/1.2 inherit;letter-spacing:.04em}
+.batch-builder-card .plan-requirement-tag{border-color:#8c6a3d;background:#392d1e;color:#ffdda8}
+@media(max-width:900px){.nav-item{gap:8px;padding:11px 9px}.nav-plan-badge{font-size:7px;padding:3px 4px}}
