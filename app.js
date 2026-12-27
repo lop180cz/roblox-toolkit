@@ -1660,9 +1660,17 @@ setupRoadmap();setupDeveloperConsole();updateNavPlanBadges();setupPlanGates();up
  const visualOrder=["Movement","Events","Player","Conditions","Loops","GUI","Data","Interaction","Networking","Game Systems"];
  const visualGroupLabels={"Movement":["Pohyb","Movement"],"Events":["Události","Events"],"Player":["Hráč","Player"],"Conditions":["Podmínky","Conditions"],"Loops":["Smyčky","Loops"],"GUI":["GUI a rozhraní","GUI & interface"],"Data":["Data a ukládání","Data & saving"],"Interaction":["Interakce","Interaction"],"Networking":["Síť a RemoteEvents","Networking & RemoteEvents"],"Game Systems":["Herní systémy","Game systems"]};
  const visualMap=new Map(visualCatalog.map(item=>[item.id,item]));
- let blocks=[];
+ const visualDraftKey="rt-visual-draft-v1";
+ let blocks=[];try{const saved=JSON.parse(localStorage.getItem(visualDraftKey)||"[]");if(Array.isArray(saved))blocks=saved.filter(id=>visualMap.has(id)).slice(0,100);}catch{}
+ let generatedServerCode="",generatedClientCode="";
+ const saveVisualDraft=()=>localStorage.setItem(visualDraftKey,JSON.stringify(blocks));
  const blockLabel=item=>lang()?item.en:item.cs;
  const groupLabel=group=>{const pair=visualGroupLabels[group]||[group,group];return lang()?pair[1]:pair[0];};
+ const renderVisualPreview=()=>{
+  const item=visualMap.get($("visualBlock")?.value||"");
+  const host=$("visualBlockPreview");if(!host)return;
+  host.textContent=item?"-- "+blockLabel(item)+"\n-- "+groupLabel(item.group)+" · "+(item.context==="client"?"LocalScript":"Script")+"\n\n"+item.code:tr("-- Vyber blok pro zobrazení kódu","-- Choose a block to preview its code");
+ };
  const renderVisualOptions=()=>{
   const category=$("visualCategoryFilter"),select=$("visualBlock");if(!category||!select)return;
   const oldCategory=category.value||"All",oldBlock=select.value||"",query=String($("visualBlockSearch")?.value||"").trim().toLowerCase();
@@ -1670,12 +1678,13 @@ setupRoadmap();setupDeveloperConsole();updateNavPlanBadges();setupPlanGates();up
   const all=document.createElement("option");all.value="All";all.textContent=tr("Všechny kategorie","All categories");category.appendChild(all);
   visualOrder.forEach(group=>{const option=document.createElement("option");option.value=group;option.textContent=groupLabel(group);category.appendChild(option);});
   category.value=visualOrder.includes(oldCategory)||oldCategory==="All"?oldCategory:"All";
-  const matches=visualCatalog.filter(item=>(category.value==="All"||item.group===category.value)&&(!query||(item.cs+" "+item.en+" "+item.group).toLowerCase().includes(query)));
+  const matches=visualCatalog.filter(item=>(category.value==="All"||item.group===category.value)&&(!query||(item.cs+" "+item.en+" "+item.group+" "+(visualGroupLabels[item.group]||[]).join(" ")).toLowerCase().includes(query)));
   select.innerHTML="";
   let current="",groupNode=null;
   matches.forEach(item=>{if(item.group!==current){current=item.group;groupNode=document.createElement("optgroup");groupNode.label=groupLabel(current);select.appendChild(groupNode);}const option=document.createElement("option");option.value=item.id;option.textContent=blockLabel(item);groupNode.appendChild(option);});
   if(!matches.length){const option=document.createElement("option");option.value="";option.textContent=tr("Žádný blok neodpovídá hledání","No blocks match your search");select.appendChild(option);}
   select.value=matches.some(item=>item.id===oldBlock)?oldBlock:(matches[0]?.id||"");
+  renderVisualPreview();
  };
  const renderBlocks=()=>{
   const host=$("visualBlocks");if(!host)return;host.innerHTML="";
@@ -1685,16 +1694,29 @@ setupRoadmap();setupDeveloperConsole();updateNavPlanBadges();setupPlanGates();up
    const label=document.createElement("strong");label.textContent=(index+1)+". "+blockLabel(item);
    const meta=document.createElement("small");meta.textContent=groupLabel(item.group)+" · "+(item.context==="client"?"LocalScript":"Script");copyNode.append(label,meta);
    const actions=document.createElement("span");actions.className="visual-block-actions";
-   const up=document.createElement("button");up.type="button";up.className="remove-button";up.textContent="↑";up.disabled=index===0;up.title=tr("Posunout nahoru","Move up");up.onclick=()=>{[blocks[index-1],blocks[index]]=[blocks[index],blocks[index-1]];renderBlocks();};
-   const down=document.createElement("button");down.type="button";down.className="remove-button";down.textContent="↓";down.disabled=index===blocks.length-1;down.title=tr("Posunout dolů","Move down");down.onclick=()=>{[blocks[index+1],blocks[index]]=[blocks[index],blocks[index+1]];renderBlocks();};
-   const remove=document.createElement("button");remove.type="button";remove.className="remove-button";remove.textContent="×";remove.title=tr("Odebrat blok","Remove block");remove.onclick=()=>{blocks.splice(index,1);renderBlocks();};
+   const up=document.createElement("button");up.type="button";up.className="remove-button";up.textContent="↑";up.disabled=index===0;up.title=tr("Posunout nahoru","Move up");up.onclick=()=>{[blocks[index-1],blocks[index]]=[blocks[index],blocks[index-1]];saveVisualDraft();renderBlocks();};
+   const down=document.createElement("button");down.type="button";down.className="remove-button";down.textContent="↓";down.disabled=index===blocks.length-1;down.title=tr("Posunout dolů","Move down");down.onclick=()=>{[blocks[index+1],blocks[index]]=[blocks[index],blocks[index+1]];saveVisualDraft();renderBlocks();};
+   const remove=document.createElement("button");remove.type="button";remove.className="remove-button";remove.textContent="×";remove.title=tr("Odebrat blok","Remove block");remove.onclick=()=>{blocks.splice(index,1);saveVisualDraft();renderBlocks();};
    actions.append(up,down,remove);row.append(copyNode,actions);host.append(row);
   });
   const count=$("visualBlockCount");if(count)count.textContent=lang()?blocks.length+" / 100 blocks added":blocks.length+" / 100 bloků přidáno";
  };
  $("visualCategoryFilter")?.addEventListener("change",renderVisualOptions);
  $("visualBlockSearch")?.addEventListener("input",renderVisualOptions);
- $("addVisualBlock")?.addEventListener("click",()=>{const id=$("visualBlock")?.value;if(!id||!visualMap.has(id))return;if(blocks.length>=100){alert(tr("Můžeš přidat maximálně 100 bloků.","You can add up to 100 blocks."));return;}blocks.push(id);renderBlocks();});
+ $("visualBlock")?.addEventListener("change",renderVisualPreview);
+ $("addVisualBlock")?.addEventListener("click",()=>{
+  const id=$("visualBlock")?.value;if(!id||!visualMap.has(id))return;
+  if(blocks.length>=100){alert(tr("Můžeš přidat maximálně 100 bloků.","You can add up to 100 blocks."));return;}
+  blocks.push(id);saveVisualDraft();renderBlocks();
+ });
+ $("clearVisualBlocks")?.addEventListener("click",()=>{
+  if(!blocks.length)return;
+  if(!confirm(tr("Opravdu chceš vymazat celou sestavu bloků?","Clear the entire block build?")))return;
+  blocks=[];saveVisualDraft();generatedServerCode="";generatedClientCode="";
+  $("visualOutput").textContent=tr("-- Sestava byla vymazána. Přidej nové bloky.","-- Build cleared. Add new blocks.");
+  ["copyVisualServer","copyVisualClient"].forEach(id=>{const button=$(id);if(button)button.disabled=true;});
+  renderBlocks();
+ });
  $("generateVisual")?.addEventListener("click",()=>{
   const chosen=blocks.map(id=>visualMap.get(id)).filter(Boolean);
   if(!chosen.length){$("visualOutput").textContent=tr("-- Nejdřív přidej alespoň jeden blok.","-- Add at least one block first.");return;}
@@ -1702,12 +1724,15 @@ setupRoadmap();setupDeveloperConsole();updateNavPlanBadges();setupPlanGates();up
    const list=chosen.filter(item=>item.context===context);if(!list.length)return "";
    const client=context==="client";
    const header=client?"-- LOCAL SCRIPT — place in StarterPlayerScripts or StarterGui\nlocal Players = game:GetService(\"Players\")\n\n":"-- SERVER SCRIPT — place in ServerScriptService\nlocal Players = game:GetService(\"Players\")\n\n";
-   return header+list.map((item,index)=>"-- "+(index+1)+". "+blockLabel(item)+" ["+groupLabel(item.group)+"]\ndo\n"+item.code+"\nend").join("\n\n");
+   return header+list.map((item,index)=>"-- "+(index+1)+". "+blockLabel(item)+" ["+groupLabel(item.group)+"]\ntask.spawn(function()\n"+item.code+"\nend)").join("\n\n");
   };
-  const server=section("server"),client=section("client");
-  $("visualOutput").textContent=["-- Generated by Roblox Toolkit Visual Script Builder","-- Review object names and test each section in Roblox Studio.","-- SERVER and LOCAL sections must be saved as separate scripts.","",server,client].filter(Boolean).join("\n\n");
+  generatedServerCode=section("server");generatedClientCode=section("client");
+  $("visualOutput").textContent=["-- Generated by Roblox Toolkit 2.0","-- Each block runs in its own task, so a yielding loop will not stop later blocks.","-- Review object names and test each section in Roblox Studio.","",generatedServerCode,generatedClientCode].filter(Boolean).join("\n\n");
+  const serverCopy=$("copyVisualServer"),clientCopy=$("copyVisualClient");if(serverCopy)serverCopy.disabled=!generatedServerCode;if(clientCopy)clientCopy.disabled=!generatedClientCode;
  });
  $("copyVisual")?.addEventListener("click",()=>copy($("visualOutput").textContent));
+ $("copyVisualServer")?.addEventListener("click",()=>generatedServerCode&&copy(generatedServerCode));
+ $("copyVisualClient")?.addEventListener("click",()=>generatedClientCode&&copy(generatedClientCode));
  renderVisualOptions();renderBlocks();
  window.refreshVisualBlocksLanguage=()=>{renderVisualOptions();renderBlocks();};
  const studioIds=["studioElement","studioName","studioText","studioImage","studioWidth","studioHeight","studioShape","studioRadius","studioTransparency","studioColor","studioTextColor","studioStrokeEnabled","studioStroke","studioStrokeColor","studioGradientEnabled","studioGradientColor","studioGradientRotation","studioTextSize","studioFont","studioTextAlign","studioRotation","studioPosX","studioPosY","studioCenter","studioAutoButton"];
