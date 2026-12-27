@@ -1244,7 +1244,70 @@ setupRoadmap();setupDeveloperConsole();setupPlanGates();updatePlanUI();
   items.forEach((item,index)=>{const row=document.createElement("div");row.className="workspace-item";const info=document.createElement("div");const title=document.createElement("strong");title.textContent=item.name;const meta=document.createElement("small");meta.textContent=new Date(item.updated||Date.now()).toLocaleString();info.append(title,meta);const actions=document.createElement("div");actions.className="button-row";const open=document.createElement("button");open.className="secondary-button small";open.textContent=msg("Otevřít","Open");open.onclick=()=>{$("luaFileName").value=item.name;$("luaEditor").value=item.code;showPage("editor")};const dl=document.createElement("button");dl.className="secondary-button small";dl.textContent="↓ .lua";dl.onclick=()=>download(item.name.endsWith(".lua")?item.name:item.name+".lua",item.code);const del=document.createElement("button");del.className="remove-button";del.textContent="×";del.title=msg("Smazat","Delete");del.onclick=()=>{const next=readScripts();next.splice(index,1);writeScripts(next);renderWorkspace()};actions.append(open,dl,del);row.append(info,actions);host.append(row)});
  }
  $("saveLua")?.addEventListener("click",()=>{const code=$("luaEditor").value;if(!code.trim()){ $("luaAnalysis").textContent=msg("Nejdřív napiš nebo vlož kód.","Write or paste code first.");return;}const name=safeName($("luaFileName").value);const items=readScripts();const found=items.findIndex(x=>x.name===name);const record={name,code,updated:Date.now()};if(found>=0)items[found]=record;else items.unshift(record);writeScripts(items);renderWorkspace();$("luaAnalysis").textContent=msg("Skript byl uložen do Mého pracovního prostoru.","Script saved to My Workspace.")});
- $("analyzeLua")?.addEventListener("click",()=>{const code=$("luaEditor").value;const issues=[];const pairs=[["function","end"],["if","end"],["for","end"],["while","end"],["do","end"]];const words=code.match(/\b(function|if|for|while|do|end)\b/g)||[];let depth=0;words.forEach(w=>{if(["function","if","for","while","do"].includes(w))depth++;if(w==="end")depth=Math.max(0,depth-1)});if(depth>0)issues.push(msg("Možná chybí "+depth+"× end. Ověř bloky function/if/for/while.","Possibly missing "+depth+" end statement(s). Check function/if/for/while blocks."));if(/while\s+true\s+do/.test(code)&&!/(task\.wait|wait\s*\()/.test(code))issues.push(msg("Smyčka while true nemá zjevné čekání; může zbytečně zatížit hru.","A while true loop has no obvious yield; it may consume resources."));if(/\.OnServerEvent:Connect/.test(code)&&/FireServer/.test(code)&&!/typeof|math\.clamp|IsA|FindFirstChild/.test(code))issues.push(msg("RemoteEvent: zkontroluj serverovou validaci vstupů od klienta.","RemoteEvent: validate all client-supplied input on the server."));if(/GetAsync|SetAsync|UpdateAsync/.test(code)&&!/pcall/.test(code))issues.push(msg("DataStore volání by mělo být chráněné pomocí pcall a řešit chyby.","DataStore calls should be protected with pcall and handle failures."));if(/game\.Players\.LocalPlayer/.test(code)&&/ServerScriptService/.test(code))issues.push(msg("LocalPlayer není dostupný v běžném serverovém Scriptu.","LocalPlayer is not available in a normal server Script."));const result=$("luaAnalysis");result.innerHTML="";const title=document.createElement("strong");title.textContent=issues.length?msg("Nalezené věci ke kontrole:","Things to review:"):msg("Základní kontrola dokončena.","Basic checks completed.");result.append(title);if(!issues.length){const p=document.createElement("p");p.textContent=msg("Nenašel jsem známé varovné vzory. Neznamená to, že je skript bez chyb — otestuj ho v Roblox Studiu.","No known warning patterns found. This does not guarantee the script is error-free — test it in Roblox Studio.");result.append(p)}else{const ul=document.createElement("ul");issues.forEach(x=>{const li=document.createElement("li");li.textContent=x;ul.append(li)});result.append(ul)}});
+ let latestLuaReport="";
+ $("analyzeLua")?.addEventListener("click",()=>{
+  const code=$("luaEditor").value, findings=[];
+  const add=(severity,line,cs,en)=>findings.push({severity,line,cs,en});
+  if(!code.trim()){$("luaAnalysis").textContent=msg("Nejdřív napiš nebo vlož kód.","Write or paste code first.");latestLuaReport="";return;}
+  const masked=code.replace(/--\[\[[\s\S]*?\]\]|--[^\r\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\[\[[\s\S]*?\]\]/g,part=>part.replace(/[^\r\n]/g," "));
+  const tokens=[...masked.matchAll(/\b(function|if|for|while|do|repeat|until|end|else|elseif)\b/g)], stack=[];
+  const lineAt=index=>masked.slice(0,index).split("\n").length;
+  for(const token of tokens){
+   const word=token[0],line=lineAt(token.index);
+   if(word==="function"||word==="if"||word==="repeat")stack.push({word,line});
+   else if(word==="do")stack.push({word:"do",line});
+   else if(word==="end"){
+    if(!stack.length)add("error",line,"Přebývá end – nenašel jsem odpovídající otevřený blok.","Extra end – no matching open block was found.");
+    else if(stack[stack.length-1].word==="repeat")add("error",line,"Blok repeat se uzavírá pomocí until, ne end.","A repeat block closes with until, not end.");
+    else stack.pop();
+   }else if(word==="until"){
+    if(stack.length&&stack[stack.length-1].word==="repeat")stack.pop();
+    else add("error",line,"until nemá odpovídající blok repeat.","until has no matching repeat block.");
+   }else if((word==="else"||word==="elseif")&&(!stack.length||stack[stack.length-1].word!=="if"))add("warning",line,"else / elseif se zdá být mimo odpovídající blok if.","else / elseif appears outside a matching if block.");
+  }
+  stack.forEach(item=>add("error",item.line,"Blok "+item.word+" nemá odpovídající uzavření.","The "+item.word+" block is not closed."));
+  const clean=masked, hasYield=/\b(task\.wait|wait)\s*\(/.test(clean);
+  if(/\bwhile\s+true\s+do\b/.test(clean)&&!hasYield)add("warning",1,"Smyčka while true nemá zjevné čekání. Může zbytečně vytížit server nebo klienta.","The while true loop has no obvious yield and may consume resources.");
+  if(/\bloadstring\s*\(/.test(clean))add("high",lineAt(clean.search(/\bloadstring\s*\(/)),"loadstring spouští dynamický kód. Prověř zdroj a důvod použití.","loadstring executes dynamic code. Verify its source and necessity.");
+  if(/\brequire\s*\(\s*\d+\s*\)/.test(clean))add("warning",lineAt(clean.search(/\brequire\s*\(\s*\d+\s*\)/)),"require(ID) načítá externí asset. Používej jen důvěryhodný a zkontrolovaný obsah.","require(ID) loads an external asset. Use only trusted, reviewed content.");
+  if(/\b(GetAsync|SetAsync|UpdateAsync)\s*\(/.test(clean)&&!/\bpcall\s*\(/.test(clean))add("high",lineAt(clean.search(/\b(GetAsync|SetAsync|UpdateAsync)\s*\(/)),"DataStore volání není zjevně chráněné přes pcall. Ošetři chyby, limity a opakování.","DataStore calls are not obviously protected with pcall. Handle errors, throttling and retries.");
+  if(/\bOnServerEvent\s*:\s*Connect/.test(clean)&&!/\b(typeof|math\.clamp|tonumber|IsA|FindFirstChild|assert)\b/.test(clean))add("high",lineAt(clean.search(/\bOnServerEvent\s*:\s*Connect/)),"Server přijímá RemoteEvent, ale nenašel jsem běžnou validaci vstupů. Ověř typ, rozsah, oprávnění i stav hráče.","The server handles a RemoteEvent, but no common input validation was detected. Validate type, range, permissions and player state.");
+  if(/\bFireServer\s*\(/.test(clean)&&/\b(leaderstats|Coins|Cash|Money|Currency)\b/.test(clean)&&/\.Value\s*(\+|-|=)/.test(clean))add("high",lineAt(clean.search(/\bFireServer\s*\(/)),"Kód kombinuje klientský požadavek s úpravou měny/statistik. Důležité hodnoty měň výhradně na serveru.","This code combines a client request with currency/stat changes. Change important values on the server only.");
+  if(/\b(wait|spawn|delay)\s*\(/.test(clean))add("info",lineAt(clean.search(/\b(wait|spawn|delay)\s*\(/)),"Používáš starší wait / spawn / delay. V novém kódu preferuj task.wait, task.spawn a task.delay.","Legacy wait / spawn / delay detected. Prefer task.wait, task.spawn and task.delay in new code.");
+  if(/\bTouched\s*:\s*Connect/.test(clean)&&!/\bdebounce\b/i.test(clean))add("info",lineAt(clean.search(/\bTouched\s*:\s*Connect/)),"Událost Touched může spustit funkci opakovaně. Zvaž debounce nebo kontrolu stavu.","Touched can fire repeatedly. Consider a debounce or state check.");
+  if(/\bgame\.Players\.LocalPlayer\b/.test(clean)&&/\bServerScriptService\b/.test(clean))add("error",lineAt(clean.search(/\bgame\.Players\.LocalPlayer\b/)),"LocalPlayer není dostupný v běžném serverovém Scriptu. Použij klientský LocalScript.","LocalPlayer is not available in a normal server Script. Use a client LocalScript.");
+  const order={error:0,high:1,warning:2,info:3};
+  findings.sort((x,y)=>order[x.severity]-order[y.severity]||x.line-y.line);
+  const counts={error:findings.filter(x=>x.severity==="error").length,high:findings.filter(x=>x.severity==="high").length,warning:findings.filter(x=>x.severity==="warning").length,info:findings.filter(x=>x.severity==="info").length};
+  const labels=language==="en"?{error:"Errors",high:"High risk",warning:"Warnings",info:"Suggestions"}:{error:"Chyby",high:"Vysoké riziko",warning:"Upozornění",info:"Tipy"};
+  const report=[msg("ROBLOX TOOLKIT – KONTROLA LUAU","ROBLOX TOOLKIT – LUAU CHECK"),msg("Souhrn: ","Summary: ")+Object.entries(counts).map(([k,v])=>labels[k]+": "+v).join(" · "),""];
+  if(findings.length)findings.forEach(x=>report.push("["+x.severity.toUpperCase()+"] "+msg("řádek ","line ")+x.line+" – "+msg(x.cs,x.en)));
+  else report.push(msg("Nebyly nalezeny známé varovné vzory.","No known warning patterns were detected."));
+  report.push("",msg("Automatická statická kontrola není plnohodnotný Luau parser ani záruka bezchybnosti. Vždy testuj v Roblox Studiu.","Automated static checks are not a full Luau parser or a correctness guarantee. Always test in Roblox Studio."));
+  latestLuaReport=report.join("\n");
+  const host=$("luaAnalysis");host.innerHTML="";
+  const summary=document.createElement("div");summary.className="lua-scan-summary";
+  summary.textContent=msg("Kontrola dokončena · ","Scan complete · ")+Object.entries(counts).map(([k,v])=>labels[k]+": "+v).join(" · ");host.append(summary);
+  if(findings.length){
+   const list=document.createElement("div");list.className="lua-findings";
+   findings.forEach(item=>{
+    const row=document.createElement("div");row.className="lua-finding lua-"+item.severity;
+    const meta=document.createElement("span");meta.className="lua-finding-meta";
+    meta.textContent=(item.severity==="error"?"CHYBA":item.severity==="high"?"RIZIKO":item.severity==="warning"?"UPOZORNĚNÍ":"TIP")+" · "+msg("ŘÁDEK ","LINE ")+item.line;
+    const detail=document.createElement("p");detail.textContent=msg(item.cs,item.en);row.append(meta,detail);list.append(row);
+   });host.append(list);
+  }else{const p=document.createElement("p");p.textContent=msg("Nenašel jsem známé varovné vzory. To ale není záruka, že je skript správný nebo bezpečný.","No known warning patterns were detected. This does not guarantee that the script is correct or secure.");host.append(p);}
+  const note=document.createElement("p");note.className="lua-scan-note";note.textContent=msg("Kontrola je orientační. Nenahrazuje Roblox Studio ani oficiální Luau analýzu.","Advisory only. This does not replace Roblox Studio or official Luau analysis.");host.append(note);
+ });
+ $("copyLuaReport")?.addEventListener("click",async()=>{
+  if(!latestLuaReport){$("luaAnalysis").textContent=msg("Nejdřív spusť kontrolu kódu.","Run the code check first.");return;}
+  try{await navigator.clipboard.writeText(latestLuaReport);$("luaReportStatus").textContent=msg("Report zkopírován.","Report copied.");}
+  catch{$("luaReportStatus").textContent=msg("Kopírování není dostupné. Označ výsledek a zkopíruj ho ručně.","Clipboard unavailable. Select and copy the report manually.");}
+ });
+ $("luaEditor")?.addEventListener("keydown",event=>{
+  if((event.ctrlKey||event.metaKey)&&event.key==="Enter"){event.preventDefault();$("analyzeLua")?.click();}
+  if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="s"){event.preventDefault();$("saveLua")?.click();}
+ });
  $("formatLua")?.addEventListener("click",()=>{const lines=$("luaEditor").value.replace(/\t/g,"    ").split("\n");let level=0;const out=lines.map(line=>{const s=line.trim();if(!s)return"";if(/^(end|until\b|else\b|elseif\b)/.test(s))level=Math.max(0,level-1);const formatted="    ".repeat(level)+s;if(/\b(function|then|do|repeat)\s*(--.*)?$/.test(s)&&!/^local function/.test(s)===false){}if(/\b(function|then|do|repeat)\b/.test(s)&&!/^--/.test(s))level++;if(/^else\b|^elseif\b/.test(s))level++;return formatted});$("luaEditor").value=out.join("\n")});
  $("buildEconomy")?.addEventListener("click",()=>{const start=Math.max(0,Number($("ecoStart").value)||0),growth=Math.max(0,Math.min(500,Number($("ecoGrowth").value)||0))/100,count=Math.max(1,Math.min(20,Number($("ecoLevels").value)||1));const rows=Array.from({length:count},(_,i)=>Math.round(start*Math.pow(1+growth,i)));$("economyOutput").innerHTML="<strong>"+msg("Navržené ceny","Suggested costs")+"</strong>"+rows.map((v,i)=>"<div><span>"+msg("Úroveň","Level")+" "+(i+1)+"</span><b>"+v.toLocaleString()+"</b></div>").join("")});
  const updateGui=()=>{const w=Math.max(40,Math.min(600,Number($("guiWidth").value)||200)),h=Math.max(24,Math.min(200,Number($("guiHeight").value)||50));$("guiPreview").textContent=$("guiText").value||"Button";$("guiPreview").style.width=w+"px";$("guiPreview").style.height=h+"px"};["guiText","guiWidth","guiHeight"].forEach(id=>$(id)?.addEventListener("input",updateGui));updateGui();
