@@ -1,5 +1,5 @@
 {
-  "version": "0.9.7",
-  "releaseDate": "2026-12-26",
-  "notes": "Completed English translations across all code generator cards, labels, descriptions, inputs and copy controls. Updated generator defaults to English. Release 0.9.7."
+  "version": "1.0.0",
+  "releaseDate": "2026-12-27",
+  "notes": "Major platform expansion: Luau editor with advisory analyzer and formatter, game economy/UI/DataStore/quest designers, Roblox Academy with progress tracking, and a local project workspace with script saving and export. Czech and English interface."
 }
