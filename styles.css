@@ -245,3 +245,14 @@ body{overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
  #page-visual .visual-block-actions{margin-left:auto}
  #page-visual .result-code{max-width:100%;white-space:pre;overflow-x:auto}
 }
+
+
+/* 1.1.5 — readable Luau analyzer results */
+.lua-scan-summary{font-weight:800;font-size:12px;line-height:1.7;color:#e3e8f4;padding:10px 12px;border:1px solid #39465d;border-radius:9px;background:#151e2c}
+.lua-findings{display:grid;gap:8px;margin-top:12px}
+.lua-finding{padding:11px 12px;border:1px solid #3b465b;border-left:3px solid #8490a6;border-radius:8px;background:#141b27}
+.lua-finding-meta{display:block;font-size:9px;font-weight:900;letter-spacing:.08em;color:#c6d0e0}
+.lua-finding p{margin:6px 0 0;color:#d4dceb;font-size:11px;line-height:1.65}
+.lua-error{border-left-color:#f06d7b}.lua-high{border-left-color:#ed9a56}.lua-warning{border-left-color:#e2c46d}.lua-info{border-left-color:#8b9cf5}
+.lua-scan-note{margin:12px 0 0;color:#8996aa;font-size:10px;line-height:1.6}
+@media(max-width:760px){#page-editor .button-row>*{flex:1 1 100%;min-height:42px}.lua-finding{padding:10px}}
