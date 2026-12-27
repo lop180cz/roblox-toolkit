@@ -883,6 +883,10 @@ function getCurrentPlan(){
 function hasPlan(required="free"){
  return PLAN_LEVELS[getCurrentPlan()]>= (PLAN_LEVELS[required]??99);
 }
+function requiredPlanForExample(example){
+ const plan=String(example?.plan||"free").toLowerCase();
+ return plan==="proplus"?"proplus":plan==="pro"?"pro":"free";
+}
 function showPlanNotice(required,feature){
  const notice=document.getElementById("planAccessNotice");if(!notice)return;
  const name=PLAN_NAMES[required]||"PRO";
@@ -1128,7 +1132,7 @@ function renderExamples(query="",resetScroll=false){
    const meta=document.createElement("span");
    meta.className="script-item-meta";
    meta.textContent=libraryGroupLabel(libraryGroup(s.category))+" · "+(s.type||"Script");
-   const required=s.plan==="proplus"?"proplus":s.plan==="pro"?"pro":"free";
+   const required=requiredPlanForExample(s);
    const unlocked=hasPlan(required);
    const tag=document.createElement("span");
    tag.className="plan-tag "+(required==="free"?"free-tag":required==="proplus"?"proplus-tag":"pro-tag");
@@ -1144,7 +1148,7 @@ function renderExamples(query="",resetScroll=false){
    host.appendChild(button);
   });
  }
- const unlockedExamples=found.filter(s=>hasPlan(s.plan==="proplus"?"proplus":s.plan==="pro"?"pro":"free"));
+ const unlockedExamples=found.filter(s=>hasPlan(requiredPlanForExample(s)));
  if(!unlockedExamples.length){
   document.getElementById("codeTitle").textContent=language==="en"?"No unlocked scripts in this filter":"V tomto filtru nemáš odemčené skripty";
   document.getElementById("codeContent").textContent=language==="en"?"The scripts in this filter require a higher plan. Choose another filter or review the plans.":"Skripty v tomto filtru vyžadují vyšší tarif. Zvol jiný filtr nebo si prohlédni tarify.";
@@ -1201,7 +1205,7 @@ function renderExampleGuide(s){
 }
 
 function selectExample(s){
- const required=s.plan==="proplus"?"proplus":s.plan==="pro"?"pro":"free";
+ const required=requiredPlanForExample(s);
  if(!hasPlan(required)){
   showPlanNotice(required,localizedName(s));
   showPage("pro");
@@ -1217,7 +1221,7 @@ function selectExample(s){
 }
 function updateFavoriteButton(){const b=document.getElementById("favoriteExample");if(!b)return;const saved=favorites.includes(selectedExample.name);b.textContent=saved?(language==="en"?"★ Saved":"★ Uloženo"):(language==="en"?"☆ Save":"☆ Uložit");b.classList.toggle("is-favorite",saved)}
 function toggleFavorite(name){if(favorites.includes(name))favorites=favorites.filter(x=>x!==name);else favorites.push(name);localStorage.setItem("rt-favorites",JSON.stringify(favorites));updateFavoriteButton();renderFavorites()}
-function renderFavorites(){const host=document.getElementById("favoritesList");if(!host)return;host.innerHTML="";const saved=examples.filter(s=>favorites.includes(s.name)&&s.plan!=="pro");if(!saved.length){host.innerHTML='<div class="empty-state panel"><div class="empty-icon">☆</div><h3>'+(language==="en"?"Nothing saved yet":"Zatím tu nic není")+'</h3><p>'+(language==="en"?"Save an example from the library and it will appear here.":"V knihovně klikni na „Uložit“ a skript se objeví tady.")+'</p></div>';return;}saved.forEach(s=>{const card=document.createElement("div");card.className="favorite-card panel";const title=document.createElement("strong");title.textContent=localizedName(s);const open=document.createElement("button");open.className="secondary-button small";open.textContent=language==="en"?"Open":"Otevřít";open.addEventListener("click",()=>{showPage("library");selectExample(s)});const remove=document.createElement("button");remove.className="remove-button";remove.textContent="×";remove.title=language==="en"?"Remove from favorites":"Odebrat z oblíbených";remove.addEventListener("click",()=>toggleFavorite(s.name));card.append(title,open,remove);host.appendChild(card)})}
+function renderFavorites(){const host=document.getElementById("favoritesList");if(!host)return;host.innerHTML="";const saved=examples.filter(s=>favorites.includes(s.name)&&hasPlan(requiredPlanForExample(s)));if(!saved.length){host.innerHTML='<div class="empty-state panel"><div class="empty-icon">☆</div><h3>'+(language==="en"?"Nothing saved yet":"Zatím tu nic není")+'</h3><p>'+(language==="en"?"Save an example from the library and it will appear here.":"V knihovně klikni na „Uložit“ a skript se objeví tady.")+'</p></div>';return;}saved.forEach(s=>{const card=document.createElement("div");card.className="favorite-card panel";const title=document.createElement("strong");title.textContent=localizedName(s);const open=document.createElement("button");open.className="secondary-button small";open.textContent=language==="en"?"Open":"Otevřít";open.addEventListener("click",()=>{showPage("library");selectExample(s)});const remove=document.createElement("button");remove.className="remove-button";remove.textContent="×";remove.title=language==="en"?"Remove from favorites":"Odebrat z oblíbených";remove.addEventListener("click",()=>toggleFavorite(s.name));card.append(title,open,remove);host.appendChild(card)})}
 document.getElementById("favoriteExample").addEventListener("click",()=>toggleFavorite(selectedExample.name));
 document.getElementById("scriptSearch").addEventListener("input",e=>renderExamples(e.target.value,true));
 const apiItems=[
