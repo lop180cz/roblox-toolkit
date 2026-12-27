@@ -857,7 +857,7 @@ function applyLanguage(){
 const PLAN_LEVELS={free:0,pro:1,proplus:2};
 const PLAN_NAMES={free:"FREE",pro:"PRO",proplus:"PRO+"};
 const NAV_PLAN_REQUIREMENTS={
- home:["free"],leaderstats:["free"],library:["free"],tools:["free"],generators:["free","pro","proplus"],roadmap:["free"],pro:["free"],account:["free"],editor:["free"],designer:["free"],academy:["free"],workspace:["free"],visual:["pro"],"gui-studio":["pro"],security:["pro"],projects:["proplus"],favorites:["free"],settings:["free"]
+ home:["free"],leaderstats:["free"],library:["free"],tools:["free"],generators:["free","pro","proplus"],roadmap:["free"],pro:["free"],account:["free"],editor:["free"],designer:["free"],academy:["free"],workspace:["free"],visual:["proplus"],"gui-studio":["pro"],security:["pro"],projects:["proplus"],favorites:["free"],settings:["free"]
 };
 const DEV_CODE_SHA256="9fd07aecc49aa1b2b28fb4051173b471867d092dd00d883923a7364f2c8146d0";
 function localizedText(cs,en){return language==="en"?en:cs;}
@@ -964,7 +964,7 @@ function updatePlanUI(){
  const select=document.getElementById("developerPlanSelect");
  if(select)select.value=plan;
  document.querySelectorAll("[data-plan-card]").forEach(card=>card.classList.toggle("plan-card-current",card.dataset.planCard===plan));
- updateNavPlanBadges();setupPlanGates();
+ updateNavPlanBadges();setupPlanGates();if(typeof updateRoadmapProgress==="function")updateRoadmapProgress();
 }
 document.querySelectorAll(".nav-item[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 const languageSelect=document.getElementById("languageSelect");if(languageSelect)languageSelect.addEventListener("change",()=>{language=languageSelect.value==="en"?"en":"cs";localStorage.setItem("rt-language",language);applyLanguage();});
@@ -1092,32 +1092,31 @@ function renderExamples(query="",resetScroll=false){
    const meta=document.createElement("span");
    meta.className="script-item-meta";
    meta.textContent=localizedCategory(s)+" · "+(s.type||"Script");
-   if(s.plan==="pro"){
+   const required=s.plan==="proplus"?"proplus":s.plan==="pro"?"pro":"free";
+   const unlocked=hasPlan(required);
+   const tag=document.createElement("span");
+   tag.className="plan-tag "+(required==="free"?"free-tag":required==="proplus"?"proplus-tag":"pro-tag");
+   tag.textContent=required==="free"?(language==="en"?"FREE":"ZDARMA"):required==="proplus"?"✦ PRO+":"✦ PRO";
+   button.append(title,meta,tag);
+   if(!unlocked){
     button.classList.add("pro-locked");
-    const lock=document.createElement("span");
-    lock.className="plan-tag pro-tag";
-    lock.textContent=language==="en"?"✦ PRO VERSION":"✦ PLNÁ VERZE";
-    button.append(title,meta,lock);
-    button.addEventListener("click",()=>showPage("pro"));
+    button.setAttribute("aria-label",localizedText("Uzamčeno: "+localizedName(s)+" · "+PLAN_NAMES[required],"Locked: "+localizedName(s)+" · "+PLAN_NAMES[required]));
+    button.addEventListener("click",()=>{showPlanNotice(required,localizedName(s));showPage("pro");const notice=document.getElementById("planAccessNotice");if(notice)notice.hidden=false;});
    }else{
-    const free=document.createElement("span");
-    free.className="plan-tag free-tag";
-    free.textContent=language==="en"?"FREE":"ZDARMA";
-    button.append(title,meta,free);
     button.addEventListener("click",()=>selectExample(s));
    }
    host.appendChild(button);
   });
  }
- const freeExamples=found.filter(s=>s.plan!=="pro");
- if(!freeExamples.length){
-  document.getElementById("codeTitle").textContent=language==="en"?"No free scripts in this filter":"V tomto filtru nejsou bezplatné skripty";
-  document.getElementById("codeContent").textContent=language==="en"?"The selected items are part of the Pro version. You can view them on the Pro overview page.":"Vybrané položky patří do Plné verze. Můžeš si je prohlédnout v přehledu Plné verze.";
+ const unlockedExamples=found.filter(s=>hasPlan(s.plan==="proplus"?"proplus":s.plan==="pro"?"pro":"free"));
+ if(!unlockedExamples.length){
+  document.getElementById("codeTitle").textContent=language==="en"?"No unlocked scripts in this filter":"V tomto filtru nemáš odemčené skripty";
+  document.getElementById("codeContent").textContent=language==="en"?"The scripts in this filter require a higher plan. Choose another filter or review the plans.":"Skripty v tomto filtru vyžadují vyšší tarif. Zvol jiný filtr nebo si prohlédni tarify.";
   document.getElementById("exampleGuide").innerHTML="";
   document.getElementById("favoriteExample").disabled=true;
  }else{
   document.getElementById("favoriteExample").disabled=false;
-  if(!freeExamples.includes(selectedExample))selectExample(freeExamples[0]);
+  if(!unlockedExamples.includes(selectedExample))selectExample(unlockedExamples[0]);
   else selectExample(selectedExample);
  }
  if(listPanel)requestAnimationFrame(()=>{listPanel.scrollTop=Math.min(previousScroll,listPanel.scrollHeight-listPanel.clientHeight);});
@@ -1365,7 +1364,7 @@ function setupRoadmap(){
  let saved={};try{saved=JSON.parse(localStorage.getItem(key)||"{}")}catch{}
  const boxes=[...document.querySelectorAll("[data-roadmap]")];
  boxes.forEach(box=>{box.checked=!!saved[box.dataset.roadmap];box.addEventListener("change",()=>{saved[box.dataset.roadmap]=box.checked;localStorage.setItem(key,JSON.stringify(saved));updateRoadmapProgress()})});
- function updateRoadmapProgress(){const done=boxes.filter(x=>x.checked).length;const label=document.getElementById("roadmapProgress");const bar=document.getElementById("roadmapBar");if(label)label.textContent=done+" / "+boxes.length+" dokončeno";if(bar)bar.style.width=(boxes.length?done/boxes.length*100:0)+"%";}
+ function updateRoadmapProgress(){const available=boxes.filter(x=>{const card=x.closest("[data-plan]");if(!card)return true;const required=card.dataset.plan==="proplus"?"proplus":card.dataset.plan==="free"?"free":"pro";return hasPlan(required)});const done=available.filter(x=>x.checked).length;const label=document.getElementById("roadmapProgress");const bar=document.getElementById("roadmapBar");if(label)label.textContent=language==="en"?done+" / "+available.length+" completed":done+" / "+available.length+" dokončeno";if(bar)bar.style.width=(available.length?done/available.length*100:0)+"%";}
  updateRoadmapProgress();
 }
 function setupPlanGates(){
