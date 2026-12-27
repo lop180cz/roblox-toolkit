@@ -1338,7 +1338,7 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http"))addEvent
 
 // ROBLOX TOOLKIT LIVE RELEASE CHECKER + ONE-CLICK UPDATER
 (() => {
- const CURRENT_VERSION="1.5.0", VERSION_URL="./version.json";
+ const CURRENT_VERSION="2.0.0", VERSION_URL="./version.json";
  const button=document.getElementById("updateButton"), label=document.getElementById("updateLabel");
  if(!button||!label)return;
  let checking=false,updating=false,updateAvailable=false,remoteVersion=CURRENT_VERSION,releaseNotes="";
