@@ -1709,18 +1709,22 @@ setupRoadmap();setupDeveloperConsole();updateNavPlanBadges();setupPlanGates();up
  const studioNum=(id,fallback,min,max)=>Math.max(min,Math.min(max,Number(studioVal(id))||fallback));
  const studioRgb=hex=>{const m=String(hex||"#ffffff").match(/[0-9a-f]{2}/gi)||["ff","ff","ff"];return m.slice(0,3).map(v=>parseInt(v,16))};
  const studioLuaString=value=>JSON.stringify(String(value??""));
- const studioConfig=()=>({
-  type:studioVal("studioElement"),name:String(studioVal("studioName")||"UIElement").replace(/[^A-Za-z0-9_]/g,"")||"UIElement",
-  text:studioVal("studioText")||"",image:String(studioVal("studioImage")||"").trim(),
-  w:studioNum("studioWidth",220,1,1200),h:studioNum("studioHeight",60,1,900),shape:studioVal("studioShape"),
-  radius:studioNum("studioRadius",12,0,500),transparency:studioNum("studioTransparency",0,0,1),
-  color:studioVal("studioColor"),textColor:studioVal("studioTextColor"),stroke:!!studioVal("studioStrokeEnabled"),
-  strokeWidth:studioNum("studioStroke",2,0,20),strokeColor:studioVal("studioStrokeColor"),
-  gradient:!!studioVal("studioGradientEnabled"),gradientColor:studioVal("studioGradientColor"),gradientRotation:studioNum("studioGradientRotation",45,0,360),
-  textSize:studioNum("studioTextSize",24,8,100),font:studioVal("studioFont"),align:studioVal("studioTextAlign"),
-  rotation:studioNum("studioRotation",0,-180,180),x:studioNum("studioPosX",.5,0,1),y:studioNum("studioPosY",.5,0,1),
-  center:!!studioVal("studioCenter"),autoButton:!!studioVal("studioAutoButton")
- });
+ const studioConfig=()=>{
+  const c={
+   type:studioVal("studioElement"),name:String(studioVal("studioName")||"UIElement").replace(/[^A-Za-z0-9_]/g,"")||"UIElement",
+   text:studioVal("studioText")||"",image:String(studioVal("studioImage")||"").trim(),
+   w:studioNum("studioWidth",220,1,1200),h:studioNum("studioHeight",60,1,900),shape:studioVal("studioShape"),
+   radius:studioNum("studioRadius",12,0,500),transparency:studioNum("studioTransparency",0,0,1),
+   color:studioVal("studioColor"),textColor:studioVal("studioTextColor"),stroke:!!studioVal("studioStrokeEnabled"),
+   strokeWidth:studioNum("studioStroke",2,0,20),strokeColor:studioVal("studioStrokeColor"),
+   gradient:!!studioVal("studioGradientEnabled"),gradientColor:studioVal("studioGradientColor"),gradientRotation:studioNum("studioGradientRotation",45,0,360),
+   textSize:studioNum("studioTextSize",24,8,100),font:studioVal("studioFont"),align:studioVal("studioTextAlign"),
+   rotation:studioNum("studioRotation",0,-180,180),x:studioNum("studioPosX",.5,0,1),y:studioNum("studioPosY",.5,0,1),
+   center:!!studioVal("studioCenter"),autoButton:!!studioVal("studioAutoButton")
+  };
+  if(c.shape==="circle"){const diameter=Math.min(c.w,c.h);c.w=diameter;c.h=diameter;}
+  return c;
+ };
  const studioHasText=type=>["TextButton","TextLabel","TextBox"].includes(type);
  const updateStudio=()=>{
   const preview=$("studioPreview");if(!preview)return;
@@ -1775,7 +1779,7 @@ setupRoadmap();setupDeveloperConsole();updateNavPlanBadges();setupPlanGates();up
   }
   if(c.type==="ScrollingFrame")lines.push("element.CanvasSize = UDim2.new(0, 0, 0, 500)","element.ScrollBarThickness = 6","element.AutomaticCanvasSize = Enum.AutomaticSize.Y");
   lines.push("element.Parent = screenGui","");
-  if(c.shape!=="square"||c.radius>0){
+  if(c.shape!=="square"&&(c.shape==="circle"||c.shape==="pill"||c.radius>0)){
    const corner=c.shape==="circle"||c.shape==="pill"?"UDim.new(1, 0)":"UDim.new(0, "+c.radius+")";
    lines.push("local corner = Instance.new(\"UICorner\")","corner.CornerRadius = "+corner,"corner.Parent = element","");
   }
