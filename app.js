@@ -1113,7 +1113,7 @@ function renderExamples(query="",resetScroll=false){
   (localizedName(s)+" "+s.name+" "+localizedCategory(s)+" "+s.code).toLocaleLowerCase().includes(q)
  );
  const count=document.getElementById("libraryCount");
- if(count)count.textContent=language==="en"?found.length+" of "+examples.length+" scripts · "+categories.length+" groups":found.length+" z "+examples.length+" skriptů · "+categories.length+" skupin";
+ if(count)count.textContent=language==="en"?found.length+" of "+examples.length+" scripts · "+(categories.length-1)+" groups":found.length+" z "+examples.length+" skriptů · "+(categories.length-1)+" skupin";
  if(!found.length){
   host.innerHTML='<div class="library-empty">'+(language==="en"?"No scripts match your search. Try another keyword or filter.":"Žádný skript neodpovídá hledání. Zkus jiné slovo nebo filtr.")+'</div>';
  }else{
