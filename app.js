@@ -544,6 +544,9 @@ const englishStaticText={
 };
 Object.assign(englishStaticText, {
   "Lua Editor": "Lua Editor",
+  "Projekty": "Projects",
+  "Barva": "Color",
+  "-- bezpečné ukládání dat hráče": "-- safe player data saving",
   "Návrhář hry": "Game Designer",
   "Akademie": "Academy",
   "Můj pracovní prostor": "My Workspace",
