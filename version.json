@@ -1,5 +1,5 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "releaseDate": "2026-12-27",
-  "notes": "Expanded the script library from 289 to 327 examples across all major Roblox development areas; added more FREE, PRO and PRO+ examples including data stores, networking, security, responsive UI, audio, animation, interaction, player systems, inventory, economy, world tools, building, modules, performance and round management."
+  "notes": "GUI Studio redesigned as an advanced responsive builder: multiple Roblox UI instance types, circles and pill shapes, adjustable corner radius, transparency, UIStroke, UIGradient, text styling, images, position, rotation, live preview and full Luau generation."
 }
