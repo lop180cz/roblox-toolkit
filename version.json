@@ -1,5 +1,5 @@
 {
-  "version": "1.1.6",
+  "version": "1.2.0",
   "releaseDate": "2026-12-27",
-  "notes": "Added clear FREE, PRO and PRO+ badges to sidebar navigation and paid tools, localized plan lock overlays, expanded Czech-English interface translations and translated accessibility labels and placeholders."
+  "notes": "Fixed plan-aware library access so PRO+ includes PRO scripts; moved Visual Script Builder to PRO+; expanded the PRO+ game planner with advanced system checklists; improved mobile navigation, touch targets, safe areas and responsive layouts."
 }
