@@ -1,5 +1,5 @@
 {
-  "version": "1.1.2",
+  "version": "1.1.3",
   "releaseDate": "2026-12-27",
-  "notes": "Added a developer console with a hashed test access code and local FREE/PRO/PRO+ switching; dynamic access gates for PRO and PRO+ tools and pages; a working PRO+ batch Part generator; unlimited local project creation for PRO/PRO+ test tiers; active plan indicators and pricing highlights. The plan gate matrix was checked for FREE, PRO and PRO+. Developer mode is browser-side testing only. Real subscriptions and server-side entitlement checks remain inactive."
+  "notes": "Improved mobile layout and vertical page scrolling, especially the Settings and developer console on phones. Updated the hashed developer test code. The developer console remains client-side testing only; the code hash is visible to anyone inspecting the public JavaScript and is not secure authentication. Real server-side verification and subscriptions are not active."
 }
