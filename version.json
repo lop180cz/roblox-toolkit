@@ -1,7 +1,7 @@
 {
-  "version": "1.4.1",
+  "version": "1.5.0",
   "releaseDate": "2026-12-27",
-  "releaseName": "Release 1.4.1",
-  "notesCs": "Přehlednější GUI Studio s rozbalovacími sekcemi, lepším přepínáním češtiny a angličtiny a rychlejší kontrolou vydaných aktualizací.",
-  "notesEn": "Clearer GUI Studio with collapsible sections, improved Czech and English localization, and faster release update checks."
+  "releaseName": "Release 1.5.0",
+  "notesCs": "Knihovna rozšířena o 100 nových Luau ukázek. Visual Script Builder nyní obsahuje 100 bloků v kategoriích Pohyb, Události, Hráč, Podmínky, Smyčky, GUI, Data, Interakce, Síť a Herní systémy. Opraven anglický nadpis PRO+.",
+  "notesEn": "Added 100 new Luau library examples. Visual Script Builder now contains 100 blocks across Movement, Events, Player, Conditions, Loops, GUI, Data, Interaction, Networking and Game Systems. Fixed the PRO+ heading localization."
 }
