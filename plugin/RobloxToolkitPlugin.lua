@@ -140,6 +140,7 @@ selectedInfo.TextYAlignment = Enum.TextYAlignment.Top
 local codePreview = textBox(libraryPage, "Náhled kódu", 180, true)
 codePreview.TextEditable = false
 local destinationRow = make("Frame", {BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 36)}, libraryPage)
+make("UIListLayout", {FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 8)}, destinationRow)
 local destination = button(destinationRow, "ServerScriptService", 190)
 local insertExample = button(destinationRow, "Vložit skript", 120)
 local function refreshLibrary()
@@ -151,7 +152,7 @@ local function refreshLibrary()
         local hay = string.lower(table.concat({name, item.name or "", item.category or "", item.where or ""}, " "))
         if query == "" or string.find(hay, query, 1, true) then
             shown += 1
-            if shown <= 100 then
+            if true then
                 local b = make("TextButton", {
                     BackgroundColor3 = selectedExample == item and COLORS.accent or COLORS.panel2,
                     Text = name .. "  •  " .. (item.category or "Ostatní"),
@@ -168,7 +169,7 @@ local function refreshLibrary()
             end
         end
     end
-    libraryList.CanvasSize = UDim2.fromOffset(0, math.min(shown, 100) * 36 + 12)
+    libraryList.CanvasSize = UDim2.fromOffset(0, shown * 36 + 12)
     if shown == 0 then selectedInfo.Text = "Nic jsme nenašli." end
 end
 librarySearch:GetPropertyChangedSignal("Text"):Connect(refreshLibrary)
@@ -211,6 +212,7 @@ local visualOutput = textBox(visualPage, "Sestavený Luau kód", 180, true)
 visualOutput.TextEditable = false
 local visualStatus = label(visualPage, "Vybrané bloky: 0", 11, COLORS.muted, 22)
 local visualButtons = make("Frame", {BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 36)}, visualPage)
+make("UIListLayout", {FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 8)}, visualButtons)
 local clearVisual = button(visualButtons, "Vymazat", 90)
 local insertVisual = button(visualButtons, "Vložit kód", 110)
 local function renderVisual()
@@ -223,7 +225,7 @@ local function renderVisual()
         local hay = string.lower(table.concat({name, item.en or "", item.group or "", item.context or ""}, " "))
         if (q == "" or string.find(hay, q, 1, true)) and (cat == "" or cat == "vše" or string.find(string.lower(item.group or ""), cat, 1, true)) then
             shown += 1
-            if shown <= 100 then
+            if true then
                 local b = make("TextButton", {
                     BackgroundColor3 = COLORS.panel2, Text = "+  " .. name .. "  [" .. (item.group or "Other") .. "]",
                     TextColor3 = COLORS.text, Font = Enum.Font.Gotham, TextSize = 11,
@@ -243,7 +245,7 @@ local function renderVisual()
             end
         end
     end
-    visualList.CanvasSize = UDim2.fromOffset(0, math.min(shown, 100) * 36 + 12)
+    visualList.CanvasSize = UDim2.fromOffset(0, shown * 36 + 12)
 end
 visualSearch:GetPropertyChangedSignal("Text"):Connect(renderVisual)
 visualCategory:GetPropertyChangedSignal("Text"):Connect(renderVisual)
