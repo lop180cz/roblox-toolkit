@@ -18,7 +18,7 @@ toggleButton.ClickableWhenViewportHidden = true
 local widgetInfo = DockWidgetPluginGuiInfo.new(
     Enum.InitialDockState.Right, false, false, 520, 680, 360, 420
 )
-local widget = plugin:CreateDockWidgetPluginGui("RobloxToolkit_2_0_0", widgetInfo)
+local widget = plugin:CreateDockWidgetPluginGuiAsync("RobloxToolkit_2_0_0", widgetInfo)
 widget.Title = "Roblox Toolkit 2.0.0 — FREE"
 
 toggleButton.Click:Connect(function()

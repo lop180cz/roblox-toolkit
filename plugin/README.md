@@ -9,13 +9,15 @@ Everything in this plugin is free. There are no PRO/PRO+ gates, subscriptions, l
 - Basic ScreenGui generator for StarterGui.
 - Dark dockable Studio interface.
 
-## Install locally
-1. Open Roblox Studio.
-2. In Explorer, create a **Script** under the **Plugins** folder (or use a local plugin workflow supported by your Studio installation).
-3. Open `RobloxToolkitPlugin.lua`, copy its entire contents, and paste into that Script.
-4. Save the place. The **Roblox Toolkit** toolbar button should appear in Studio's Plugins tab.
+## Install as a local plugin
+1. Open Roblox Studio and enable **Plugin Debugging Enabled** in Studio Settings if you want to debug/reload it.
+2. In Explorer, insert a **Script** inside **ServerStorage** and name it RobloxToolkit.
+3. Open RobloxToolkitPlugin.lua from this repository, copy its entire contents, and paste it into that Script.
+4. Select the Script in Explorer.
+5. In Studio's **Plugins** menu, choose **Save as Local Plugin** and confirm **Save**.
+6. The plugin should appear in Studio's Plugins toolbar. You can now delete the temporary Script from ServerStorage.
 
-For public distribution, select the plugin Script and use **Plugins → Publish as Plugin**. Follow Roblox Creator Hub's current publishing requirements.
+Official Roblox instructions: https://create.roblox.com/docs/studio/plugins
 
 ## Important
 - Review generated code before running it. Some examples expect named objects or RemoteEvents to already exist.
