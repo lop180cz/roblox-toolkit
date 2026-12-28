@@ -153,6 +153,8 @@ local libraryPage = page("Knihovna")
 local visualPage = page("Visual Builder")
 local guiPage = page("GUI Studio")
 local placeholderPage = page("Sekce")
+local mapFlowPage = page("MapFlow")
+local designerPage = page("UI Designer")
 local navButtons = {}
 local navItems = {
     {"⌂","Přehled","home"}, {"▤","Editor statistik","other"},
@@ -161,11 +163,11 @@ local navItems = {
     {"✦","Plná verze","other"}, {"◎","Můj účet","other"},
     {"⌨","Lua Editor","other"}, {"◇","Návrhář hry","other"},
     {"▣","Akademie","other"}, {"▦","Můj pracovní prostor","other"},
-    {"⌘","Visual Script Builder","visual"}, {"▣","GUI Studio","gui"},
+    {"⌘","Visual Script Builder","visual"}, {"▣","GUI Studio","gui"}, {"↗","MapFlow – stavba cest","mapflow"}, {"✦","UI Designer – návrh GUI","designer"},
     {"⛨","Security Center","other"}, {"▦","Projekty","other"},
     {"☆","Oblíbené","other"}, {"⚙","Nastavení","other"},
 }
-local pageTitles = {home="Přehled",library="Knihovna",visual="Visual Script Builder",gui="GUI Studio",other="Roblox Toolkit"}
+local pageTitles = {home="Přehled",library="Knihovna",visual="Visual Script Builder",gui="GUI Studio",mapflow="MapFlow",designer="UI Designer",other="Roblox Toolkit"}
 local function showPage(name)
     local key = name
     if key == "library" then pages["Knihovna"].Visible = true
@@ -174,7 +176,7 @@ local function showPage(name)
     elseif key == "home" then pages["Přehled"].Visible = true
     else pages["Sekce"].Visible = true end
     for pageName, p in pairs(pages) do
-        if pageName ~= (key=="library" and "Knihovna" or key=="visual" and "Visual Builder" or key=="gui" and "GUI Studio" or key=="home" and "Přehled" or "Sekce") then p.Visible=false end
+        if pageName ~= (key=="library" and "Knihovna" or key=="visual" and "Visual Builder" or key=="gui" and "GUI Studio" or key=="mapflow" and "MapFlow" or key=="designer" and "UI Designer" or key=="home" and "Přehled" or "Sekce") then p.Visible=false end
     end
     for navKey, b in pairs(navButtons) do
         b.BackgroundColor3 = navKey == name and Color3.fromRGB(36,40,58) or COLORS.sidebar
@@ -432,6 +434,162 @@ createGui.MouseButton1Click:Connect(function()
     Selection:Set({screen})
     ChangeHistoryService:SetWaypoint("Roblox Toolkit: create GUI")
     guiStatus.Text = "Hotovo! ScreenGui bylo vytvořeno ve StarterGui. Přidej vlastní LocalScript pro funkčnost tlačítka."
+end)
+
+
+
+-- MAPFLOW — create modular paths/roads between selected marker Parts.
+label(mapFlowPage, "MapFlow", 20, COLORS.text, 30).Font = Enum.Font.GothamBold
+label(mapFlowPage, "Postav cestu nebo chodník mezi vybranými body. Vyber v mapě alespoň 2 Parts v pořadí trasy.", 11, COLORS.muted, 48)
+local mapInfo = label(mapFlowPage, "Vybrané body: 0", 11, COLORS.text, 25)
+local mapWidth = textBox(mapFlowPage, "Šířka cesty (např. 12)", 36, false); mapWidth.Text = "12"
+local mapThickness = textBox(mapFlowPage, "Tloušťka (např. 1)", 36, false); mapThickness.Text = "1"
+local mapSegment = textBox(mapFlowPage, "Délka segmentu (např. 8)", 36, false); mapSegment.Text = "8"
+local mapColor = button(mapFlowPage, "Barva: asfalt", 140)
+local mapColors = {
+    {name="asfalt", color=Color3.fromRGB(48,52,62), material=Enum.Material.Asphalt},
+    {name="kámen", color=Color3.fromRGB(130,132,138), material=Enum.Material.Concrete},
+    {name="písek", color=Color3.fromRGB(194,170,119), material=Enum.Material.Sand},
+    {name="tráva", color=Color3.fromRGB(73,132,82), material=Enum.Material.Grass},
+}
+local mapColorIndex = 1
+mapColor.MouseButton1Click:Connect(function()
+    mapColorIndex = mapColorIndex % #mapColors + 1
+    mapColor.Text = "Barva: " .. mapColors[mapColorIndex].name
+end)
+local mapRefresh = button(mapFlowPage, "Obnovit výběr", 145)
+local mapBuild = button(mapFlowPage, "Vytvořit cestu", 160)
+local mapStatus = label(mapFlowPage, "Tip: body vybírej postupně v pořadí, kudy má cesta vést.", 11, COLORS.muted, 48)
+local function getMapPoints()
+    local points = {}
+    for _, obj in ipairs(Selection:Get()) do
+        if obj:IsA("BasePart") then table.insert(points, obj.Position) end
+    end
+    return points
+end
+mapRefresh.MouseButton1Click:Connect(function()
+    mapInfo.Text = "Vybrané body: " .. #getMapPoints()
+end)
+Selection.SelectionChanged:Connect(function()
+    mapInfo.Text = "Vybrané body: " .. #getMapPoints()
+end)
+mapBuild.MouseButton1Click:Connect(function()
+    local points = getMapPoints()
+    local width = tonumber(mapWidth.Text)
+    local thickness = tonumber(mapThickness.Text)
+    local segmentLength = tonumber(mapSegment.Text)
+    if #points < 2 then mapStatus.Text = "Vyber alespoň 2 BaseParts jako body trasy."; return end
+    if not width or width < 1 or width > 200 or not thickness or thickness < 0.2 or thickness > 20 or not segmentLength or segmentLength < 2 or segmentLength > 100 then
+        mapStatus.Text = "Zadej platné hodnoty: šířka 1–200, tloušťka 0,2–20, segment 2–100."; return
+    end
+    local old = workspace:FindFirstChild("MapFlow_Generated")
+    if old then old:Destroy() end
+    local folder = Instance.new("Folder"); folder.Name = "MapFlow_Generated"; folder.Parent = workspace
+    local colorData = mapColors[mapColorIndex]
+    local count = 0
+    for i=1,#points-1 do
+        local a, b = points[i], points[i+1]
+        local delta = b-a
+        local distance = delta.Magnitude
+        local steps = math.max(1, math.ceil(distance/segmentLength))
+        for step=1,steps do
+            local p0 = a:Lerp(b,(step-1)/steps)
+            local p1 = a:Lerp(b,step/steps)
+            local mid = (p0+p1)/2
+            local length = (p1-p0).Magnitude
+            local part = Instance.new("Part")
+            part.Name = "RoadSegment_" .. tostring(count+1)
+            part.Anchored = true
+            part.CanCollide = true
+            part.Size = Vector3.new(width,thickness,length+0.12)
+            part.CFrame = CFrame.lookAt(mid, p1) * CFrame.Angles(0,math.rad(90),0)
+            part.Color = colorData.color
+            part.Material = colorData.material
+            part.TopSurface = Enum.SurfaceType.Smooth
+            part.BottomSurface = Enum.SurfaceType.Smooth
+            part.Parent = folder
+            count += 1
+        end
+    end
+    Selection:Set({folder})
+    ChangeHistoryService:SetWaypoint("MapFlow: create route")
+    mapStatus.Text = "Hotovo: vytvořeno " .. count .. " segmentů v Workspace/MapFlow_Generated. Původní výběr bodů zůstal beze změny."
+end)
+
+-- UI DESIGNER — live preview + editable presets + direct ScreenGui generation.
+label(designerPage, "UI Designer", 20, COLORS.text, 30).Font = Enum.Font.GothamBold
+label(designerPage, "Navrhni rozhraní, prohlédni si náhled a potom ho jedním kliknutím vlož do StarterGui.", 11, COLORS.muted, 42)
+local designerTemplate = button(designerPage, "Šablona: hlavní menu", 210)
+local templates = {"Hlavní menu","Obchod","Nastavení","HUD","Oznámení"}
+local templateIndex = 1
+local designerTitle = textBox(designerPage, "Nadpis rozhraní", 34, false); designerTitle.Text = "Vítej ve hře"
+local designerSubtitle = textBox(designerPage, "Podnadpis", 34, false); designerSubtitle.Text = "Vyber, co chceš dělat"
+local designerAction = textBox(designerPage, "Text hlavního tlačítka", 34, false); designerAction.Text = "Hrát"
+local designerSecond = textBox(designerPage, "Text druhého tlačítka", 34, false); designerSecond.Text = "Nastavení"
+local designerAccent = button(designerPage, "Akcent: fialová", 150)
+local palettes = {
+    {name="fialová", color=Color3.fromRGB(126,104,245), bg=Color3.fromRGB(24,27,42)},
+    {name="modrá", color=Color3.fromRGB(55,139,245), bg=Color3.fromRGB(19,31,48)},
+    {name="zelená", color=Color3.fromRGB(42,184,132), bg=Color3.fromRGB(20,36,35)},
+    {name="oranžová", color=Color3.fromRGB(244,145,67), bg=Color3.fromRGB(42,30,25)},
+    {name="růžová", color=Color3.fromRGB(231,91,157), bg=Color3.fromRGB(42,25,39)},
+}
+local paletteIndex = 1
+local preview = make("Frame", {BackgroundColor3=Color3.fromRGB(18,20,30), Size=UDim2.new(1,-4,0,245)}, designerPage)
+round(preview,14); stroke(preview)
+local previewCard = make("Frame", {AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.fromScale(0.5,0.5),Size=UDim2.fromScale(0.78,0.82),BackgroundColor3=palettes[1].bg},preview)
+round(previewCard,14)
+local previewTitle = make("TextLabel",{BackgroundTransparency=1,Position=UDim2.fromScale(0.08,0.10),Size=UDim2.fromScale(0.84,0.18),Text="Vítej ve hře",TextColor3=Color3.fromRGB(248,249,255),Font=Enum.Font.GothamBold,TextScaled=true},previewCard)
+local previewSubtitle = make("TextLabel",{BackgroundTransparency=1,Position=UDim2.fromScale(0.08,0.30),Size=UDim2.fromScale(0.84,0.12),Text="Vyber, co chceš dělat",TextColor3=Color3.fromRGB(174,180,199),Font=Enum.Font.Gotham,TextScaled=true},previewCard)
+local previewButton1 = make("TextLabel",{Position=UDim2.fromScale(0.16,0.51),Size=UDim2.fromScale(0.68,0.17),BackgroundColor3=palettes[1].color,Text="Hrát",TextColor3=Color3.new(1,1,1),Font=Enum.Font.GothamBold,TextScaled=true},previewCard); round(previewButton1,9)
+local previewButton2 = make("TextLabel",{Position=UDim2.fromScale(0.16,0.72),Size=UDim2.fromScale(0.68,0.14),BackgroundColor3=Color3.fromRGB(54,59,76),Text="Nastavení",TextColor3=Color3.new(1,1,1),Font=Enum.Font.GothamMedium,TextScaled=true},previewCard); round(previewButton2,9)
+local function updatePreview()
+    previewTitle.Text = designerTitle.Text
+    previewSubtitle.Text = designerSubtitle.Text
+    previewButton1.Text = designerAction.Text
+    previewButton2.Text = designerSecond.Text
+    previewCard.BackgroundColor3 = palettes[paletteIndex].bg
+    previewButton1.BackgroundColor3 = palettes[paletteIndex].color
+end
+local function applyTemplate()
+    local t=templates[templateIndex]
+    designerTemplate.Text="Šablona: "..string.lower(t)
+    if t=="Hlavní menu" then designerTitle.Text="Vítej ve hře"; designerSubtitle.Text="Vyber, co chceš dělat"; designerAction.Text="Hrát"; designerSecond.Text="Nastavení"
+    elseif t=="Obchod" then designerTitle.Text="Obchod"; designerSubtitle.Text="Vylepši si své vybavení"; designerAction.Text="Koupit"; designerSecond.Text="Zpět"
+    elseif t=="Nastavení" then designerTitle.Text="Nastavení"; designerSubtitle.Text="Uprav si hru podle sebe"; designerAction.Text="Uložit"; designerSecond.Text="Zpět"
+    elseif t=="HUD" then designerTitle.Text="Úroveň 1  •  250 mincí"; designerSubtitle.Text="Tvoje statistiky"; designerAction.Text="Inventář"; designerSecond.Text="Obchod"
+    else designerTitle.Text="Nová zpráva"; designerSubtitle.Text="Odměna byla úspěšně připsána"; designerAction.Text="Pokračovat"; designerSecond.Text="Zavřít" end
+    updatePreview()
+end
+designerTemplate.MouseButton1Click:Connect(function() templateIndex=templateIndex%#templates+1; applyTemplate() end)
+designerAccent.MouseButton1Click:Connect(function()
+    paletteIndex=paletteIndex%#palettes+1
+    designerAccent.Text="Akcent: "..palettes[paletteIndex].name
+    updatePreview()
+end)
+for _, box in ipairs({designerTitle,designerSubtitle,designerAction,designerSecond}) do box:GetPropertyChangedSignal("Text"):Connect(updatePreview) end
+local designerCreate = button(designerPage,"Vložit navržené GUI do StarterGui",250)
+local designerStatus = label(designerPage,"Náhled je pouze editor. Tlačítka ve vytvořeném GUI dostanou názvy a vzhled; herní funkce jim můžeš doplnit skriptem.",11,COLORS.muted,48)
+designerCreate.MouseButton1Click:Connect(function()
+    local StarterGui=game:GetService("StarterGui")
+    local screen=Instance.new("ScreenGui"); screen.Name="Designed_"..string.gsub(templates[templateIndex],"[^%w]",""); screen.ResetOnSpawn=false; screen.IgnoreGuiInset=false
+    local card=Instance.new("Frame"); card.Name="MainPanel"; card.AnchorPoint=Vector2.new(0.5,0.5); card.Position=UDim2.fromScale(0.5,0.5); card.Size=UDim2.fromScale(0.42,0.48); card.BackgroundColor3=palettes[paletteIndex].bg; card.BorderSizePixel=0; card.Parent=screen
+    local c=Instance.new("UICorner"); c.CornerRadius=UDim.new(0,18); c.Parent=card
+    local constraint=Instance.new("UISizeConstraint"); constraint.MinSize=Vector2.new(280,220); constraint.MaxSize=Vector2.new(620,520); constraint.Parent=card
+    local aspect=Instance.new("UIAspectRatioConstraint"); aspect.AspectRatio=1.35; aspect.DominantAxis=Enum.DominantAxis.Width; aspect.Parent=card
+    local title=Instance.new("TextLabel"); title.Name="Title"; title.BackgroundTransparency=1; title.Position=UDim2.fromScale(0.08,0.10); title.Size=UDim2.fromScale(0.84,0.18); title.Text=designerTitle.Text; title.TextColor3=Color3.fromRGB(248,249,255); title.Font=Enum.Font.GothamBold; title.TextScaled=true; title.Parent=card
+    local subtitle=Instance.new("TextLabel"); subtitle.Name="Subtitle"; subtitle.BackgroundTransparency=1; subtitle.Position=UDim2.fromScale(0.08,0.30); subtitle.Size=UDim2.fromScale(0.84,0.12); subtitle.Text=designerSubtitle.Text; subtitle.TextColor3=Color3.fromRGB(174,180,199); subtitle.Font=Enum.Font.Gotham; subtitle.TextScaled=true; subtitle.Parent=card
+    local function addButton(name,txt,y,primary)
+        local b=Instance.new("TextButton"); b.Name=name; b.Position=UDim2.fromScale(0.16,y); b.Size=UDim2.fromScale(0.68,primary and 0.17 or 0.14); b.BackgroundColor3=primary and palettes[paletteIndex].color or Color3.fromRGB(54,59,76); b.BorderSizePixel=0; b.Text=txt; b.TextColor3=Color3.new(1,1,1); b.Font=Enum.Font.GothamBold; b.TextScaled=true; b.Parent=card
+        local corner=Instance.new("UICorner"); corner.CornerRadius=UDim.new(0,9); corner.Parent=b
+        return b
+    end
+    addButton("PrimaryButton",designerAction.Text,0.51,true)
+    addButton("SecondaryButton",designerSecond.Text,0.72,false)
+    screen.Parent=StarterGui
+    Selection:Set({screen})
+    ChangeHistoryService:SetWaypoint("UI Designer: insert GUI")
+    designerStatus.Text="Hotovo! GUI je ve StarterGui. Vyber ho v Exploreru a uprav texty, rozměry nebo přidej LocalScript pro funkčnost."
 end)
 
 showPage("home")
