@@ -173,6 +173,8 @@ local function showPage(name)
     if key == "library" then pages["Knihovna"].Visible = true
     elseif key == "visual" then pages["Visual Builder"].Visible = true
     elseif key == "gui" then pages["GUI Studio"].Visible = true
+    elseif key == "mapflow" then pages["MapFlow"].Visible = true
+    elseif key == "designer" then pages["UI Designer"].Visible = true
     elseif key == "home" then pages["Přehled"].Visible = true
     else pages["Sekce"].Visible = true end
     for pageName, p in pairs(pages) do
@@ -502,7 +504,7 @@ mapBuild.MouseButton1Click:Connect(function()
             part.Anchored = true
             part.CanCollide = true
             part.Size = Vector3.new(width,thickness,length+0.12)
-            part.CFrame = CFrame.lookAt(mid, p1) * CFrame.Angles(0,math.rad(90),0)
+            part.CFrame = CFrame.lookAt(mid, p1)
             part.Color = colorData.color
             part.Material = colorData.material
             part.TopSurface = Enum.SurfaceType.Smooth
