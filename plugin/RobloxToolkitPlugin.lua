@@ -16,24 +16,26 @@ local toggleButton = toolbar:CreateButton("RobloxToolkit", "Open Roblox Toolkit 
 toggleButton.ClickableWhenViewportHidden = true
 
 local widgetInfo = DockWidgetPluginGuiInfo.new(
-    Enum.InitialDockState.Right, false, false, 520, 680, 360, 420
+    Enum.InitialDockState.Right, false, false, 900, 720, 680, 520
 )
 local widget = plugin:CreateDockWidgetPluginGuiAsync("RobloxToolkit_2_0_0", widgetInfo)
-widget.Title = "Roblox Toolkit 2.0.0 — FREE"
+widget.Title = "Roblox Toolkit 2.0.0"
 
 toggleButton.Click:Connect(function()
     widget.Enabled = not widget.Enabled
 end)
 
 local COLORS = {
-    bg = Color3.fromRGB(17, 21, 31),
+    bg = Color3.fromRGB(16, 19, 27),
+    sidebar = Color3.fromRGB(20, 24, 34),
     panel = Color3.fromRGB(25, 31, 44),
     panel2 = Color3.fromRGB(31, 39, 55),
-    border = Color3.fromRGB(55, 66, 88),
+    border = Color3.fromRGB(42, 48, 66),
     text = Color3.fromRGB(235, 240, 250),
-    muted = Color3.fromRGB(160, 173, 194),
-    accent = Color3.fromRGB(132, 117, 245),
-    green = Color3.fromRGB(69, 190, 137),
+    muted = Color3.fromRGB(157, 167, 185),
+    accent = Color3.fromRGB(130, 116, 255),
+    green = Color3.fromRGB(85, 214, 154),
+    blue = Color3.fromRGB(101, 184, 255),
 }
 local function make(className, props, parent)
     local obj = Instance.new(className)
@@ -45,7 +47,7 @@ local function round(parent, radius)
     make("UICorner", {CornerRadius = UDim.new(0, radius or 9)}, parent)
 end
 local function stroke(parent)
-    make("UIStroke", {Color = COLORS.border, Transparency = 0.25, Thickness = 1}, parent)
+    make("UIStroke", {Color = COLORS.border, Transparency = 0.18, Thickness = 1}, parent)
 end
 local function label(parent, text, size, color, height)
     return make("TextLabel", {
@@ -78,50 +80,167 @@ local function textBox(parent, placeholder, height, multi)
     return box
 end
 
+-- The plugin mirrors the website's shell: narrow left navigation, top breadcrumb,
+-- dark cards, matching violet/blue accent and a scrollable main workspace.
 local root = make("Frame", {BackgroundColor3 = COLORS.bg, Size = UDim2.fromScale(1, 1)}, widget)
-local rootPadding = make("UIPadding", {PaddingTop = UDim.new(0, 12), PaddingBottom = UDim.new(0, 12), PaddingLeft = UDim.new(0, 12), PaddingRight = UDim.new(0, 12)}, root)
-local header = make("Frame", {BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 62)}, root)
-label(header, "ROBLOX TOOLKIT", 17, COLORS.text, 25).Font = Enum.Font.GothamBold
-local sub = label(header, "2.0.0  •  VŠECHNO ZDARMA / ALL FREE", 10, COLORS.green, 20)
-sub.Position = UDim2.fromOffset(0, 28)
+local sidebar = make("Frame", {
+    BackgroundColor3 = COLORS.sidebar, BorderSizePixel = 0,
+    Size = UDim2.new(0, 205, 1, 0),
+}, root)
+make("UIStroke", {Color = COLORS.border, Transparency = 0.2, Thickness = 1}, sidebar)
+local brandRow = make("Frame", {BackgroundTransparency = 1, Position = UDim2.fromOffset(14, 16), Size = UDim2.new(1, -28, 0, 42)}, sidebar)
+local brandMark = make("TextLabel", {
+    BackgroundColor3 = COLORS.accent, Text = "R", TextColor3 = Color3.new(1,1,1),
+    Font = Enum.Font.GothamBold, TextSize = 20, Size = UDim2.fromOffset(34, 34),
+}, brandRow)
+round(brandMark, 10)
+local brandText = label(brandRow, "ROBLOX TOOLKIT", 12, COLORS.text, 34)
+brandText.Position = UDim2.fromOffset(43, 0); brandText.Font = Enum.Font.GothamBold
+local navCaption = label(sidebar, "PRACOVNÍ PROSTOR", 9, COLORS.muted, 22)
+navCaption.Position = UDim2.fromOffset(15, 70)
+local navScroll = make("ScrollingFrame", {
+    BackgroundTransparency = 1, BorderSizePixel = 0,
+    Position = UDim2.fromOffset(9, 96), Size = UDim2.new(1, -18, 1, -154),
+    CanvasSize = UDim2.new(), ScrollBarThickness = 4,
+    ScrollBarImageColor3 = COLORS.accent,
+}, sidebar)
+local navLayout = make("UIListLayout", {Padding = UDim.new(0, 5), SortOrder = Enum.SortOrder.LayoutOrder}, navScroll)
+make("UIPadding", {PaddingBottom = UDim.new(0, 8)}, navScroll)
+local account = make("Frame", {
+    BackgroundColor3 = COLORS.panel, Position = UDim2.new(0, 10, 1, -49),
+    Size = UDim2.new(1, -20, 0, 38),
+}, sidebar)
+round(account, 9)
+local avatar = make("TextLabel", {BackgroundColor3 = Color3.fromRGB(52,48,79), Text = "RT", TextColor3 = Color3.fromRGB(197,189,255), Font = Enum.Font.GothamBold, TextSize = 11, Position = UDim2.fromOffset(5,4), Size = UDim2.fromOffset(30,30)}, account)
+round(avatar, 16)
+local accountText = label(account, "Host  •  FREE", 10, COLORS.muted, 30)
+accountText.Position = UDim2.fromOffset(42, 2)
 
-local tabs = make("Frame", {BackgroundTransparency = 1, Position = UDim2.fromOffset(0, 66), Size = UDim2.new(1, 0, 0, 38)}, root)
-local tabLayout = make("UIListLayout", {FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 7), SortOrder = Enum.SortOrder.LayoutOrder}, tabs)
-local content = make("Frame", {BackgroundTransparency = 1, Position = UDim2.fromOffset(0, 110), Size = UDim2.new(1, 0, 1, -110)}, root)
+local main = make("Frame", {
+    BackgroundTransparency = 1, Position = UDim2.fromOffset(205, 0),
+    Size = UDim2.new(1, -205, 1, 0),
+}, root)
+local topbar = make("Frame", {BackgroundTransparency = 1, Size = UDim2.new(1, -36, 0, 62), Position = UDim2.fromOffset(18, 0)}, main)
+local breadcrumb = label(topbar, "Pracovní prostor   /   Přehled", 11, COLORS.muted, 62)
+local topStatus = label(topbar, "●  VŠE ZDARMA     •     2.0.0", 10, COLORS.green, 62)
+topStatus.Size = UDim2.new(0, 190, 0, 62)
+topStatus.Position = UDim2.new(1, -190, 0, 0)
+topStatus.TextXAlignment = Enum.TextXAlignment.Right
+make("Frame", {BackgroundColor3 = COLORS.border, BorderSizePixel = 0, Position = UDim2.fromOffset(18, 61), Size = UDim2.new(1, -36, 0, 1)}, main)
 
+local content = make("Frame", {
+    BackgroundTransparency = 1, Position = UDim2.fromOffset(18, 76),
+    Size = UDim2.new(1, -36, 1, -90),
+}, main)
 local pages = {}
 local function page(name)
     local p = make("ScrollingFrame", {
         Name = name, BackgroundTransparency = 1, BorderSizePixel = 0,
         Size = UDim2.fromScale(1, 1), CanvasSize = UDim2.new(),
-        ScrollBarThickness = 6, ScrollBarImageColor3 = COLORS.accent,
+        ScrollBarThickness = 5, ScrollBarImageColor3 = COLORS.accent,
         Visible = false,
     }, content)
-    local layout = make("UIListLayout", {Padding = UDim.new(0, 9), SortOrder = Enum.SortOrder.LayoutOrder}, p)
+    local layout = make("UIListLayout", {Padding = UDim.new(0, 10), SortOrder = Enum.SortOrder.LayoutOrder}, p)
     layout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
-        p.CanvasSize = UDim2.fromOffset(0, layout.AbsoluteContentSize.Y + 12)
+        p.CanvasSize = UDim2.fromOffset(0, layout.AbsoluteContentSize.Y + 14)
     end)
-    make("UIPadding", {PaddingBottom = UDim.new(0, 10), PaddingRight = UDim.new(0, 5)}, p)
+    make("UIPadding", {PaddingBottom = UDim.new(0, 12), PaddingRight = UDim.new(0, 6)}, p)
     pages[name] = p
     return p
 end
+local homePage = page("Přehled")
 local libraryPage = page("Knihovna")
 local visualPage = page("Visual Builder")
-local guiPage = page("GUI Generator")
-
-local tabButtons = {}
+local guiPage = page("GUI Studio")
+local placeholderPage = page("Sekce")
+local navButtons = {}
+local navItems = {
+    {"⌂","Přehled","home"}, {"▤","Editor statistik","other"},
+    {"⌘","Knihovna","library"}, {"⚒","Nástroje","other"},
+    {"✦","Generátory","other"}, {"☑","Plánovač hry","other"},
+    {"✦","Plná verze","other"}, {"◎","Můj účet","other"},
+    {"⌨","Lua Editor","other"}, {"◇","Návrhář hry","other"},
+    {"▣","Akademie","other"}, {"▦","Můj pracovní prostor","other"},
+    {"⌘","Visual Script Builder","visual"}, {"▣","GUI Studio","gui"},
+    {"⛨","Security Center","other"}, {"▦","Projekty","other"},
+    {"☆","Oblíbené","other"}, {"⚙","Nastavení","other"},
+}
+local pageTitles = {home="Přehled",library="Knihovna",visual="Visual Script Builder",gui="GUI Studio",other="Roblox Toolkit"}
 local function showPage(name)
-    for pageName, p in pairs(pages) do p.Visible = pageName == name end
-    for pageName, b in pairs(tabButtons) do
-        b.BackgroundColor3 = pageName == name and COLORS.accent or COLORS.panel2
+    local key = name
+    if key == "library" then pages["Knihovna"].Visible = true
+    elseif key == "visual" then pages["Visual Builder"].Visible = true
+    elseif key == "gui" then pages["GUI Studio"].Visible = true
+    elseif key == "home" then pages["Přehled"].Visible = true
+    else pages["Sekce"].Visible = true end
+    for pageName, p in pairs(pages) do
+        if pageName ~= (key=="library" and "Knihovna" or key=="visual" and "Visual Builder" or key=="gui" and "GUI Studio" or key=="home" and "Přehled" or "Sekce") then p.Visible=false end
+    end
+    for navKey, b in pairs(navButtons) do
+        b.BackgroundColor3 = navKey == name and Color3.fromRGB(36,40,58) or COLORS.sidebar
+        b.TextColor3 = navKey == name and COLORS.text or COLORS.muted
+    end
+    breadcrumb.Text = "Pracovní prostor   /   " .. (pageTitles[name] or "Roblox Toolkit")
+    if name == "other" then
+        local p = pages["Sekce"]
+        for _, child in ipairs(p:GetChildren()) do if child:IsA("GuiObject") then child:Destroy() end end
+        label(p, "Roblox Toolkit", 20, COLORS.text, 36).Font = Enum.Font.GothamBold
+        label(p, "Tato sekce je součástí webového Toolkitu. Přenos její funkčnosti do Studio pluginu bude následovat. Všechny dostupné nástroje pluginu jsou zdarma.", 12, COLORS.muted, 60)
     end
 end
-for i, name in ipairs({"Knihovna", "Visual Builder", "GUI Generator"}) do
-    local b = button(tabs, name, 132)
-    b.LayoutOrder = i
-    tabButtons[name] = b
-    b.MouseButton1Click:Connect(function() showPage(name) end)
+for i, item in ipairs(navItems) do
+    local b = make("TextButton", {
+        Name = item[3] .. "_" .. i, BackgroundColor3 = COLORS.sidebar,
+        Text = item[1] .. "    " .. item[2], TextColor3 = COLORS.muted,
+        Font = Enum.Font.GothamMedium, TextSize = 11,
+        TextXAlignment = Enum.TextXAlignment.Left, Size = UDim2.new(1, -2, 0, 34),
+        LayoutOrder = i,
+    }, navScroll)
+    round(b, 8)
+    navButtons[item[3] .. "_" .. i] = b
+    b.MouseButton1Click:Connect(function() showPage(item[3]) end)
 end
+navLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+    navScroll.CanvasSize = UDim2.fromOffset(0, navLayout.AbsoluteContentSize.Y + 10)
+end)
+
+-- HOME PAGE — same hero/card hierarchy as the web dashboard.
+local hero = make("Frame", {
+    BackgroundColor3 = Color3.fromRGB(27,30,46), Size = UDim2.new(1, -4, 0, 205),
+}, homePage)
+round(hero, 16); stroke(hero)
+local heroEyebrow = label(hero, "✦  TVŮJ TVŮRČÍ PROSTOR", 9, COLORS.muted, 18)
+heroEyebrow.Position = UDim2.fromOffset(22, 18)
+local heroTitle = label(hero, "Vytvářej víc.\nBez zbytečné práce.", 25, COLORS.text, 68)
+heroTitle.Position = UDim2.fromOffset(22, 43); heroTitle.Font = Enum.Font.GothamBold
+local heroDescription = label(hero, "Jedno místo pro Roblox vývoj, užitečné nástroje a vlastní skripty.", 11, COLORS.muted, 40)
+heroDescription.Position = UDim2.fromOffset(22, 116)
+local heroButton = button(hero, "Otevřít knihovnu  →", 160)
+heroButton.Position = UDim2.fromOffset(22, 162)
+heroButton.BackgroundColor3 = COLORS.accent
+
+local homeHeading = label(homePage, "RYCHLÝ PŘÍSTUP", 10, COLORS.muted, 22)
+homeHeading.Font = Enum.Font.GothamBold
+local homeCards = make("Frame", {BackgroundTransparency = 1, Size = UDim2.new(1, -4, 0, 190)}, homePage)
+local homeGrid = make("UIGridLayout", {CellSize = UDim2.new(0.5, -7, 0, 84), CellPadding = UDim2.fromOffset(12, 10), SortOrder = Enum.SortOrder.LayoutOrder}, homeCards)
+local function homeCard(title, detail, target, order)
+    local card = make("TextButton", {
+        BackgroundColor3 = COLORS.panel, Text = title .. "\n" .. detail,
+        TextColor3 = COLORS.text, Font = Enum.Font.GothamMedium, TextSize = 11,
+        TextXAlignment = Enum.TextXAlignment.Left, Size = UDim2.new(0, 180, 0, 84),
+        LayoutOrder = order,
+    }, homeCards)
+    round(card, 11); stroke(card)
+    card.MouseButton1Click:Connect(function() showPage(target) end)
+end
+homeCard("⌘  Knihovna skriptů", "289 hotových ukázek", "library", 1)
+homeCard("▦  Visual Builder", "100 bloků • 10 kategorií", "visual", 2)
+homeCard("✦  GUI Generator", "Vytvoření ScreenGui", "gui", 3)
+homeCard("⚙  Vše zdarma", "Bez PRO / PRO+ omezení", "home", 4)
+heroButton.MouseButton1Click:Connect(function() showPage("library") end)
+
+local tabs = {}
+local function showTab(name) showPage(name) end
 
 -- LIBRARY
 label(libraryPage, "Knihovna skriptů", 15, COLORS.text, 26).Font = Enum.Font.GothamBold
@@ -140,6 +259,7 @@ selectedInfo.TextYAlignment = Enum.TextYAlignment.Top
 local codePreview = textBox(libraryPage, "Náhled kódu", 180, true)
 codePreview.TextEditable = false
 local destinationRow = make("Frame", {BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 36)}, libraryPage)
+make("UIListLayout", {FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 8)}, destinationRow)
 make("UIListLayout", {FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 8)}, destinationRow)
 local destination = button(destinationRow, "ServerScriptService", 190)
 local insertExample = button(destinationRow, "Vložit skript", 120)
@@ -212,6 +332,7 @@ local visualOutput = textBox(visualPage, "Sestavený Luau kód", 180, true)
 visualOutput.TextEditable = false
 local visualStatus = label(visualPage, "Vybrané bloky: 0", 11, COLORS.muted, 22)
 local visualButtons = make("Frame", {BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 36)}, visualPage)
+make("UIListLayout", {FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 8)}, visualButtons)
 make("UIListLayout", {FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 8)}, visualButtons)
 local clearVisual = button(visualButtons, "Vymazat", 90)
 local insertVisual = button(visualButtons, "Vložit kód", 110)
@@ -313,5 +434,5 @@ createGui.MouseButton1Click:Connect(function()
     guiStatus.Text = "Hotovo! ScreenGui bylo vytvořeno ve StarterGui. Přidej vlastní LocalScript pro funkčnost tlačítka."
 end)
 
-showPage("Knihovna")
+showPage("home")
 print("Roblox Toolkit 2.0.0 loaded. All features are free.")
